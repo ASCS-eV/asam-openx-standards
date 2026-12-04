@@ -30,7 +30,7 @@ See [LICENSE](LICENSE) for full details. Copyright remains with ASAM e.V.
 | `standards/asam-openscenario-xml/` | ASAM OpenSCENARIO® XML | v1.4.0 (2026-06-02) | **XSD schema** + **UML model** | [Spec](https://publications.pages.asam.net/standards/ASAM_OpenSCENARIO/ASAM_OpenSCENARIO_XML/latest/) |
 | `standards/asam-openscenario-dsl/` | ASAM OpenSCENARIO® DSL | v2.2.0 (2026-03-19) | Markdown (from HTML) | [Spec](https://publications.pages.asam.net/standards/ASAM_OpenSCENARIO/ASAM_OpenSCENARIO_DSL/latest/) |
 | `standards/asam-openodd/` | ASAM OpenODD® | v1.0.0 (2025-04-03) | Markdown (from HTML) | [Spec](https://publications.pages.asam.net/standards/ASAM_OpenODD/ASAM_OpenODD/latest/specification/) |
-| `standards/asam-openlabel/` | ASAM OpenLABEL® | v1.0.0 | Markdown + JSON Schema | [Schema](https://openlabel.asam.net/V1-0-0/schema/openlabel_json_schema.json) |
+| `standards/asam-openlabel/` | ASAM OpenLABEL® | v1.0.0 (2021-11-12) | Markdown (from HTML) + **JSON Schema** + **Turtle ontology**, full release | [Spec](https://www.asam.net/standards/detail/openlabel/) |
 | `standards/asam-openmaterial-3d/` | ASAM OpenMATERIAL® 3D | BS 1.0.0 (2025-04-03) | Markdown (from HTML) | [Spec](https://asam-ev.github.io/OpenMATERIAL-3D/asamopenmaterial/latest/specification/) |
 | `standards/asam-opencrg/` | ASAM OpenCRG® | v1.2 | Overview + submodule | [GitHub](https://github.com/ASAM-ev/OpenCRG) |
 | `standards/asam-osi/` | ASAM OSI® | v3.7+ | Overview + submodule | [GitHub](https://github.com/OpenSimulationInterface/open-simulation-interface) |
@@ -122,7 +122,8 @@ asam-openx-standards/
 │   ├── xsd_content_model.py            # Content-model comparison oracle
 │   ├── check_toolchain_lock.py         # Lock <-> provenance consistency (CI)
 │   ├── check_canonical.py              # Canonical-form check (CI)
-│   └── download_asam_specs.py          # Refreshes the markdown library
+│   ├── download_asam_specs.py          # Refreshes the markdown library
+│   └── import_openlabel_release.py     # Imports the OpenLABEL release zip
 ├── standards/                 # Spec text as markdown (one dir per standard)
 │   ├── asam-opendrive/        # 95 chapters
 │   │   ├── schema/            # Normative XSD (V1.9.0), byte-exact + checksummed
@@ -132,7 +133,7 @@ asam-openx-standards/
 │   ├── asam-openscenario-dsl/ # 60 chapters
 │   ├── asam-openodd/          # 67 chapters
 │   ├── asam-openmaterial-3d/  # 27 chapters
-│   ├── asam-openlabel/        # Overview + JSON schema reference
+│   ├── asam-openlabel/        # 13 chapters + release files (V1.0.0), checked against SHA256SUMS
 │   ├── asam-opencrg/          # Overview
 │   ├── asam-osi/              # Overview
 │   ├── asam-traffic-participants/ # Overview
@@ -199,8 +200,9 @@ JDK the lock pins. It does build ShapeChange, to measure how far the generated X
 ASAM's normative one ([`measure-gap.yml`](.github/workflows/measure-gap.yml), which publishes
 the four verdict counts on every run). Alongside that it verifies the cheap invariants:
 canonical form of the committed artifacts, lock↔provenance consistency, the recorded
-serialization versions, the self-tests of the lock and content-model oracles, and the checksums
-of the redistributed models, ASAM's schemas and the EA projects.
+serialization versions, the self-tests of the lock and content-model oracles, the checksums
+of the redistributed models, ASAM's schemas and the EA projects, and the OpenLABEL files
+against `SHA256SUMS` and the importer's output.
 
 ## Refreshing Standards
 
@@ -209,6 +211,12 @@ python scripts/download_asam_specs.py --all --no-verify
 ```
 
 Use `--standard <name>` for individual updates. See `--help` for options.
+
+ASAM gives out the OpenLABEL 1.0.0 release as a zip through a download form, which
+`scripts/download_asam_specs.py` cannot fill in. `scripts/import_openlabel_release.py` imports
+the zip and the public release slides.
+[`standards/asam-openlabel/DELIVERABLES.md`](standards/asam-openlabel/DELIVERABLES.md) says
+how to import a new release.
 
 ## About
 

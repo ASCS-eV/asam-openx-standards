@@ -15,42 +15,42 @@ and ISO 345xx. Use it to find where a concept is defined in each standard.
 |---------|---------------|--------------|----------------|-----------|
 | Road type | `e_roadType` (A.6.2) | scenery module | `DrivableAreaType` | Clause 8 |
 | Lane type | `e_laneType` (A.3.7) | — | `LaneSpecificationType` | — |
-| Lane direction | `e_lane_direction` (A.3.11) | — | `LaneSpecificationTravelDirection` | — |
-| Traffic direction | `@rule` LHT/RHT (§11) | — | — | — |
+| Lane direction | `e_lane_direction` (A.3.11) | — | — | — |
+| Traffic direction | `@rule` LHT/RHT (§11) | — | `LaneSpecificationTravelDirection` | — |
 | Junction/intersection | `e_junction_type` (A.2.1) | — | `JunctionIntersection`, `JunctionRoundabout` | — |
-| Road surface | `e_objectType: roadSurface` (A.4.5) | scenery surfaces | `DrivableAreaSurfaceCondition` | Clause 8 |
-| Road marking | `e_roadMarkType` (A.3.4) | — | — | — |
+| Road surface | `e_objectType: roadSurface` (A.4.5) | scenery surfaces | `DrivableAreaSurfaceFeature`, `DrivableAreaSurfaceType` | Clause 8 |
+| Road marking | `e_roadMarkType` (A.3.4) | — | `LaneSpecificationMarking`, `EdgeLineMarkers` | — |
 | Speed limit | `<type>` element (§6) | — | — | — |
-| Elevation profile | `<elevationProfile>` (§10) | — | — | — |
+| Elevation profile | `<elevationProfile>` (§10) | — | `GeometryLongitudinal` | — |
 
 ## Object & Signal Concepts
 
 | Concept | OpenDRIVE v1.9 | OpenODD v1.0 | OpenLABEL v1.0 | OpenSCENARIO v2.2 |
 |---------|---------------|--------------|----------------|-------------------|
-| Object types | `e_objectType` (A.4.5) | scenery objects | — | entity types |
+| Object types | `e_objectType` (A.4.5) | scenery objects | `SceneryFixedStructure`, `SceneryTemporaryStructure` | entity types |
 | Traffic signal | `<signal>` (§14) | — | — | `trafficSignalController` |
-| Traffic sign | `<signal>` (§14) | — | — | — |
-| Bridge/tunnel | `e_bridgeType` (A.4.6) | — | — | — |
-| Barrier/railing | `e_objectType: barrier` | — | — | — |
-| Pedestrian crossing | `e_objectType: crosswalk` | — | — | — |
+| Traffic sign | `<signal>` (§14) | — | `DrivableAreaSigns` | — |
+| Bridge/tunnel | `e_bridgeType` (A.4.6) | — | `SpecialStructureBridge`, `SpecialStructureTunnel` | — |
+| Barrier/railing | `e_objectType: barrier` | — | `EdgeSolidBarriers`, `TransverseBarriers` | — |
+| Pedestrian crossing | `e_objectType: crosswalk` | — | `SpecialStructurePedestrianCrossing` | — |
 
 ## Environmental Conditions
 
 | Concept | OpenODD v1.0 | OpenLABEL v1.0 | ISO 34503 | OpenSCENARIO v2.2 |
 |---------|--------------|----------------|-----------|-------------------|
-| Weather (rain) | Annex B, weather module | `WeatherType` | Clause 10.2 | `weather` action |
-| Weather (fog) | Annex B, weather module | `WeatherType` | Clause 10.2 | `weather` action |
-| Illumination | Annex B, lighting | `IlluminationType` | Clause 10.1 | `timeOfDay` |
-| Wind | — | — | Clause 10.3 | — |
+| Weather (rain) | Annex B, weather module | `WeatherRain` | Clause 10.2 | `weather` action |
+| Weather (fog) | Annex B, weather module | `ParticulatesWater` | Clause 10.2 | `weather` action |
+| Illumination | Annex B, lighting | `EnvironmentIllumination` | Clause 10.1 | `timeOfDay` |
+| Wind | — | `WeatherWind` | Clause 10.3 | — |
 | Road condition | Annex B, surface | `DrivableAreaSurfaceCondition` | Clause 8 | — |
 
 ## Traffic Participants / Road Users
 
 | Concept | OpenDRIVE v1.9 | OpenODD v1.0 | OpenLABEL v1.0 | OpenSCENARIO v2.2 | TrafficParticipants v1.0 |
 |---------|---------------|--------------|----------------|-------------------|--------------------------|
-| Vehicle categories | `e_vehicleCategory` (A.7.7) | Clause 7 | `RoadUserType` | `vehicle` entity | vehicle taxonomy |
-| Pedestrian | `e_personCategory` (A.7.6) | Clause 7 | `RoadUserType` | `pedestrian` entity | pedestrian types |
-| Cyclist | — | Clause 7 | `RoadUserType` | `vehicle` (bicycle) | cyclist types |
+| Vehicle categories | `e_vehicleCategory` (A.7.7) | Clause 7 | `RoadUserVehicle` | `vehicle` entity | vehicle taxonomy |
+| Pedestrian | `e_personCategory` (A.7.6) | Clause 7 | `HumanPedestrian` | `pedestrian` entity | pedestrian types |
+| Cyclist | — | Clause 7 | `HumanCyclist`, `VehicleCycle` | `vehicle` (bicycle) | cyclist types |
 
 ## Geometry & Coordinate Systems
 

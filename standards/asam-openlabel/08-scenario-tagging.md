@@ -2,12 +2,12 @@
 
 - **Source**: ASAM_OpenLABEL_BS_V1-0-0.html
 - **Version**: v1.0.0
-- **Date**: November 9, 2021
-- **License**: Restricted distribution (ASAM e.V. member access)
+- **Date**: 2021-11-12
+- **License**: Unrestricted distribution (ASAM e.V.)
 
 ---
 
-## 8. Scenario tagging
+## <a id="top-403cdd8e-a755-4fef-9026-8e52bb3d7a28"></a>8. Scenario tagging
 
 
 ### 8.1. Introduction
@@ -28,19 +28,19 @@ This chapter covers scenario tagging in detail, including the following topics:
 - The mechanisms that govern the reference to external knowledge repositories, such as ontologies, that organize and define the semantics of the labels.
 
 
-_Related deliverables_
+<ins>Related deliverables</ins>
 
 
-- openlabel_json_schema.json
-- openlabel_ontology_scenario_tags.ttl
+- [openlabel_json_schema.json](https://openlabel.asam.net/V1-0-0/schema/openlabel_json_schema.json)
+- [openlabel_ontology_scenario_tags.ttl](https://openlabel.asam.net/V1-0-0/ontologies/openlabel_ontology_scenario_tags.ttl)
 
 
-_Related topics_
+<ins>Related topics</ins>
 
 
-- Introduction
-- Scope
-- Conceptual overview
+- [Introduction](02-introduction.md#top-a22b146f-185f-4e6c-9de3-56c4e241c20c)
+- [Scope](03-scope.md#top-ce564081-e363-48f8-a1d4-99b401282eb7)
+- [Conceptual overview](06-conceptual-overview.md#top-c73c3376-7628-4190-ab79-0e407310822f)
 
 
 #### 8.1.1. Raw data sources for scenario tagging
@@ -74,22 +74,22 @@ This section provides the following:
 The ASAM OpenLABEL tags are the reference set of tags used to provide a summary of the content of a scenario which may be represented as a scenario definition in some Scenario Definition Language (SDL) or some sensor data.
 
 
-Scenario tagging provides a summary of the scenario and is not intended to be used for identifying individual objects or actors within a scenario. Tagging at this level of detail is provided by ASAM OpenLABEL Multi-sensor data labeling.
+Scenario tagging provides a summary of the scenario and is not intended to be used for identifying individual objects or actors within a scenario. Tagging at this level of detail is provided by ASAM OpenLABEL [Multi-sensor data labeling](07-multi-sensor-data-labeling.md#top-189cec98-56ed-4d52-b015-fa96db2915f2).
 
 
 The ASAM OpenLABEL tags are organized into three categories which can be used to describe different aspects of a scenario.
 
 
-- Operational Design Domain (ODD) tags: ODD tags describe the environmental conditions and road features present in a scenario, such as rainfall and junction. The ASAM OpenLABEL ODD tags are aligned with and share their definitions with the BSI PAS 1883 ODD Taxonomy [10].
-- Behavior tags: Behavior tags describe the types of road users and the behaviors exhibited by them in a scenario, such as a pedestrian who is walking.
-- Administration tags: Administration tags describe the qualities of a scenario which cannot or may not easily be derived from a scenario, such as the creation date of a scenario.
+- **Operational Design Domain (ODD) tags**: ODD tags describe the environmental conditions and road features present in a scenario, such as rainfall and junction. The ASAM OpenLABEL ODD tags are aligned with and share their definitions with the BSI PAS 1883 ODD Taxonomy [[10](12-bibliography.md#pas1883)].
+- **Behavior tags**: Behavior tags describe the types of road users and the behaviors exhibited by them in a scenario, such as a pedestrian who is walking.
+- **Administration tags**: Administration tags describe the qualities of a scenario which cannot or may not easily be derived from a scenario, such as the creation date of a scenario.
 
 
-_Related topics_
+<ins>Related topics</ins>
 
 
-- Scenario Tagging
-- Normative references
+- [Scenario Tagging](03-scope.md#sec-cf3d9292-2ad1-4e17-883b-f0bae11d94b6)
+- [Normative references](04-normative-references.md#top-840739b1-f879-4aea-bf48-bf511931abe3)
 
 
 ##### Tag structure
@@ -127,7 +127,7 @@ The minimal set does not include any tag that may be inferred from any other tag
 The ASAM OpenLABEL tags and relations between them form the ASAM OpenLABEL scenario tagging ontology. The ASAM OpenLABEL scenario tagging ontology is available as a machine-readable form which uses the RDF turtle format, but which still manages to be human-readable.
 
 
-The RDF turtle format is a W3C Recommendation and is a textual syntax that allows an RDF graph to be completely written in a compact and natural text form [20]. It provides levels of compatibility with the N-Triples [N-TRIPLES] format as well as the triple pattern syntax of the SPARQL W3C Recommendation [21].
+The RDF turtle format is a W3C Recommendation and is a textual syntax that allows an RDF graph to be completely written in a compact and natural text form [[20](12-bibliography.md#turtle)]. It provides levels of compatibility with the N-Triples [N-TRIPLES] format as well as the triple pattern syntax of the SPARQL W3C Recommendation [[21](12-bibliography.md#sparql)].
 
 
 The RDF turtle definition of the ASAM OpenLABEL scenario tagging ontology provides compatibility with a variety of RDF tools and toolkits that, in turn, offer inference and querying functionalities.
@@ -136,7 +136,7 @@ The RDF turtle definition of the ASAM OpenLABEL scenario tagging ontology provid
 The tag hierarchy is replicated in the ASAM OpenLABEL scenario tagging ontology through the use of subclassing. The following is an excerpt from the ASAM OpenLABEL scenario tagging ontology which shows the definitions for the `Intersection` and `Roundabout` tags and how they are related to the more general `Junction` tag through a sub-class relationship, with the `Odd` tag being the root of the hierarchy for the ODD tags, and all tags being a sub-class of `Tag`.
 
 
-_RDF turtle example_
+<ins>RDF turtle example</ins>
 
 
 ```turtle
@@ -185,7 +185,7 @@ _RDF turtle example_
 Administration tags represent values which characterize a scenario rather than being things which a scenario contains and as such, they are defined as RDF properties which relate values to scenarios. The following excerpt from the ASAM OpenLABEL scenario tagging ontology is for the `Scenario name` administration tag, which defines a textual property that allows a scenario to be assigned a name.
 
 
-_RDF turtle example_
+<ins>RDF turtle example</ins>
 
 
 ```turtle
@@ -209,10 +209,10 @@ Tag names in the ontology shall be unique and to avoid ambiguity, the names of t
 ##### Tagging instance ontology usage
 
 
-When creating an ASAM OpenLABEL tagging instance, the instance shall reference the ASAM OpenLABEL scenario tagging ontology to give meaning to the tags used in the instance. This is achieved by referencing the ASAM OpenLABEL scenario tagging ontology from the ontologies section in the instance using the `https://openlabel.asam.net/V1-0-0/ontologies/openlabel_ontology_scenario_tags.ttl`, and by specifying the ontology to which the tags belong.
+When creating an ASAM OpenLABEL tagging instance, the instance shall reference the ASAM OpenLABEL scenario tagging ontology to give meaning to the tags used in the instance. This is achieved by referencing the ASAM OpenLABEL scenario tagging ontology from the ontologies section in the instance using the [`https://openlabel.asam.net/V1-0-0/ontologies/openlabel_ontology_scenario_tags.ttl`](https://openlabel.asam.net/V1-0-0/ontologies/openlabel_ontology_scenario_tags.ttl), and by specifying the ontology to which the tags belong.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -240,11 +240,11 @@ _JSON example_
 The example shows how the ASAM OpenLABEL scenario tagging ontology is referenced and that it has been assigned `0` as the ontology identifier. Each ontology in the ontologies section shall be given a unique identifier. This is then referred to by the `SpecialStructurePedestrianCrossing` tag by its `ontology_uid` element to indicate that the tag is a member of the ontology.
 
 
-_Related topics_
+<ins>Related topics</ins>
 
 
-- Tags
-- Ontologies
+- [Tags](#sec-ca13c3e9-98e6-446c-9807-23cf4be6e8ea)
+- [Ontologies](#sec-6f088016-23ff-4c82-b7bd-458e71849f43)
 
 
 #### 8.2.2. Tagging subsets
@@ -255,7 +255,7 @@ When tagging scenarios, it may be that not all of the available tags in an ontol
 
 For example, if a tagging technician wants to tag a collected dataset for lane detection purposes, they only annotate lane-related features, such as the lane dimensions and lane marking types. Other types of features are ignored.
 
-[Image: fig tagging boundary.drawio]
+<a id="fig-f306fb60-119a-437d-9563-55341aed91d5"></a>![fig tagging boundary.drawio](figures/figure-063.svg)
 
 *Figure 63. Scenario tagging ontology*
 
@@ -308,7 +308,7 @@ If no boundary is specified, the entire set of tags from the ontology forms the 
 In the tagging schema, the tagging boundary is specified for an ontology using the `boundary_list` element, and `boundary_mode` is used to determine whether the inclusion or exclusion method should be used be setting it to `include` or `exclude` respectively.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -344,11 +344,11 @@ In implementation, scenario querying systems shall not allow the querying of sce
 > **NOTE**: Administration tags shall not need to be included in the tagging subset.
 
 
-_Related topics_
+<ins>Related topics</ins>
 
 
-- Tags
-- Ontologies
+- [Tags](#sec-ca13c3e9-98e6-446c-9807-23cf4be6e8ea)
+- [Ontologies](#sec-6f088016-23ff-4c82-b7bd-458e71849f43)
 
 
 #### 8.2.3. Tagging extensions
@@ -360,7 +360,7 @@ There may be situations in which the ASAM OpenLABEL tags do not meet the precise
 For example, in the UK, there are different types of pedestrian crossings, such as a `Toucan Crossing` which is a crossing for pedestrians and cycles. ASAM OpenLABEL allows the ASAM OpenLABEL `Pedestrian Crossing` tag to be extended with this more specific type of crossing.
 
 
-_RDF turtle example_
+<ins>RDF turtle example</ins>
 
 
 ```turtle
@@ -390,15 +390,15 @@ The class name of new tags should follow the tag naming convention described els
 When creating a new tag, the following properties shall be defined:
 
 
-- rdfs:label: Should be a short, human friendly name for the tag.
-- rdfs:comment: Should be a short description conveying the meaning of the tag.
-- rdfs:seeAlso: Should be a URL to a resource that contains a definition of the tag.
+- **rdfs:label**: Should be a short, human friendly name for the tag.
+- **rdfs:comment**: Should be a short description conveying the meaning of the tag.
+- **rdfs:seeAlso**: Should be a URL to a resource that contains a definition of the tag.
 
 
 The following example shows how a new ontology shall be referenced from the ontologies section of the ASAM OpenLABEL instance. The new `ToucanCrossing` tag may be added then.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -429,7 +429,7 @@ _JSON example_
 A new tag which does not extend the ASAM OpenLABEL scenario tagging ontology shall be defined such that the new tag is a subclass of the base rdfs class and is therefore not related to the ASAM OpenLABEL scenario tagging ontology.
 
 
-_RDF turtle example_
+<ins>RDF turtle example</ins>
 
 
 ```turtle
@@ -450,18 +450,18 @@ ex:ScenarioStatus a rdfs:Class ;
 > **NOTE**: Enumerations should be avoided as they are not extensible, and values should be defined as subclasses instead.
 
 
-_Rules_
+<ins>Rules</ins>
 
 
 - Ontologies shall have a unique URI so that they can be uniquely identified.
 
 
-_Related topics_
+<ins>Related topics</ins>
 
 
-- Structure
-- Tags
-- Ontologies
+- [Structure](#sec-09942af8-a5d9-41b9-b1e4-baf794afdd50)
+- [Tags](#sec-ca13c3e9-98e6-446c-9807-23cf4be6e8ea)
+- [Ontologies](#sec-6f088016-23ff-4c82-b7bd-458e71849f43)
 
 
 #### 8.2.4. Tagging values
@@ -473,7 +473,7 @@ For some classes of scenario content, it is desirable to be able to include quan
 The following example shows the definition for the `Rainfall` tag and its associated `Rainfall Intensity` property. Note that the domain of the property is the tag. Tag properties are named by convention as being the associated tag name converted to camel case with the suffix 'Value' appended.
 
 
-_RDF turtle example_
+<ins>RDF turtle example</ins>
 
 
 ```turtle
@@ -504,7 +504,7 @@ Within an ASAM OpenLABEL instance, values associated with a tag are specified by
 The following example specifies rainfall with a value of `3.1`. Note that the metric and units for the value are specified in the ontology and not repeated in the instance.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -525,7 +525,7 @@ _JSON example_
 ```
 
 
-Refer to Data types (generic) for more detail on the `tag_data` element and the different types of data that are supported.
+Refer to [Data types (generic)](#top-c2f490cc-8030-4b34-a927-49f7011a0984) for more detail on the `tag_data` element and the different types of data that are supported.
 
 
 Where a tag can have a value specified it should not be mandatory as it may be that the value is not known or cannot be determined. For example, it may be possible to detect that a scenario contains rainfall but not the amount of rain, in which case it is still desirable to tag the scenario for rainfall but not to specify the amount.
@@ -534,11 +534,11 @@ Where a tag can have a value specified it should not be mandatory as it may be t
 Similarly, when querying scenarios, it might be desirable to include or exclude scenarios containing rain, in which case they would query using the rainfall tag without specifying an amount.
 
 
-_Related topics_
+<ins>Related topics</ins>
 
 
-- Tags
-- Data types (generic)
+- [Tags](#sec-ca13c3e9-98e6-446c-9807-23cf4be6e8ea)
+- [Data types (generic)](#top-c2f490cc-8030-4b34-a927-49f7011a0984)
 
 
 #### 8.2.5. Tagging multiple values
@@ -556,7 +556,7 @@ Ranges are particularly suitable for describing quantities measured using non-in
 A range can be specified by indicating the upper and lower bounds of the set of possible values as in the following example:
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -575,7 +575,7 @@ _JSON example_
 It is also possible to specify a range with only the upper or lower bound, as in the two following examples, in which case the limit on the possible range of values is determined by the definition of the tag.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -593,7 +593,7 @@ _JSON example_
 The example shows a range specified with only a lower bound.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -614,7 +614,7 @@ The example shows a range specified with an upper bound.
 For situations where there is a discontinuous range, it is possible to specify this using multiple ranges as follows.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -635,7 +635,7 @@ _JSON example_
 For tags where a discrete value is appropriate, such as `Number of lanes`, multiple values can be supplied together as a set for the same tag, as shown in the following example:
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -653,18 +653,18 @@ _JSON example_
 The example shows a set of values.
 
 
-_Rule_
+<ins>Rule</ins>
 
 
 - Repeating a tag in a ASAM OpenLABEL instance shall not be allowed.
 - Specified ranges should not overlap.
 
 
-_Related topics_
+<ins>Related topics</ins>
 
 
-- Tags
-- Data types (generic)
+- [Tags](#sec-ca13c3e9-98e6-446c-9807-23cf4be6e8ea)
+- [Data types (generic)](#top-c2f490cc-8030-4b34-a927-49f7011a0984)
 
 
 ### 8.3. Annotation schema
@@ -673,7 +673,7 @@ _Related topics_
 The annotation schema defines the structure of annotations, data types, and conventions needed to unambiguously interpret the annotations. The annotation data format specifies how the annotation data is encoded for storage in computer files.
 
 
-The annotation schema is described and formatted as a JSON schema. It defines the shape which valid JSON annotation instances shall conform to. The structure of the ASAM OpenLABEL annotation schema is serialized in the [ASAM OpenLABEL JSON schema file](https://openlabel.asam.net/V1-0-0/schema/openlabel_json_schema.json). The annotation schema itself conforms to the JSON schema Draft 7 specification [13].
+The annotation schema is described and formatted as a JSON schema. It defines the shape which valid JSON annotation instances shall conform to. The structure of the ASAM OpenLABEL annotation schema is serialized in the [ASAM OpenLABEL JSON schema file](https://openlabel.asam.net/V1-0-0/schema/openlabel_json_schema.json). The annotation schema itself conforms to the JSON schema Draft 7 specification [[13](12-bibliography.md#json)].
 
 
 The annotation schema of ASAM OpenLABEL addresses the following general features related to scenario tagging:
@@ -689,15 +689,15 @@ The annotation schema of ASAM OpenLABEL addresses the following general features
 The annotation schema defines three main characteristic aspects of annotation data:
 
 
-- Structure: How data is organized, using hierarchies and key-value dictionaries.
-- Types: Primitive data types for key-value items.
-- Conventions: Documented interpretation of data values.
+- **Structure**: How data is organized, using hierarchies and key-value dictionaries.
+- **Types**: Primitive data types for key-value items.
+- **Conventions**: Documented interpretation of data values.
 
 
-The annotation schema for scenario tagging follows the same principles of the annotation schema for multi-sensor data labeling, meaning JSON and JSON schema, as described in chapter Multi-sensor data labeling.
+The annotation schema for scenario tagging follows the same principles of the annotation schema for multi-sensor data labeling, meaning JSON and JSON schema, as described in chapter [Multi-sensor data labeling](07-multi-sensor-data-labeling.md#top-189cec98-56ed-4d52-b015-fa96db2915f2).
 
 
-### 8.4. Structure
+### <a id="sec-09942af8-a5d9-41b9-b1e4-baf794afdd50"></a>8.4. Structure
 
 
 The ASAM OpenLABEL annotation schema for scenario tagging is structured as a dictionary and can be described from top to bottom. This section contains diagrams intended to visualize the structure. The details of the structure can all be consulted at the ASAM OpenLABEL JSON schema file.
@@ -706,7 +706,7 @@ The ASAM OpenLABEL annotation schema for scenario tagging is structured as a dic
 Any ASAM OpenLABEL JSON data shall have a root key named `openlabel`. Its value is a dictionary containing the rest of the structure as described in the next sections. The version of the schema shall be defined inside the `metadata` structure, under the key `schema_version`. All other entries are optional.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -723,7 +723,7 @@ _JSON example_
 The following example shows a JSON payload corresponding to the first level items inside the root `openlabel` value, which are related to scenario tagging.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -739,15 +739,15 @@ _JSON example_
 
 For scenario tagging, the ASAM OpenLABEL structure defines dictionaries for the `tags`. Each entry of the dictionary is a key-value pair where the key is a unique identifier of the `tag`. The value is the container of its static information. Supporting structures define the used `ontologies` to provide linkage to external semantic definitions of terms.
 
-[Image: fig openlabel format tagging.drawio]
+<a id="fig-abba6e52-de4f-4789-96f0-c92313d11aaa"></a>![fig openlabel format tagging.drawio](figures/figure-064.svg)
 
 *Figure 64. ASAM OpenLABEL tagging structure*
 
 
-Figure 64 shows the ASAM OpenLABEL data structure for scenario tagging.
+[Figure 64](#fig-abba6e52-de4f-4789-96f0-c92313d11aaa) shows the ASAM OpenLABEL data structure for scenario tagging.
 
 
-_Class_
+<ins>Class</ins>
 
 
 ```
@@ -758,41 +758,42 @@ openlabel
 The OpenLABEL root JSON object, which contains all other JSON objects.
 
 
-| Additional properties: | false |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | false |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-c703c6a7-90db-402c-8fc6-fbccef4c591b"></a>![Diagram](figures/figure-065.svg)
 
 *Figure 65. Diagram of the openlabel class*
 
 
-*Table 25. Properties of the openlabel class*
+*<a id="tab-f095b76f-28c0-401f-8b3e-078935bd2955"></a>Table 25. Properties of the openlabel class*
 
 | Name | Type | Required | Additional properties | Reference | Description |
 | --- | --- | --- | --- | --- | --- |
-| actions | object |  | false | #/definitions/action | This is the JSON object of OpenLABEL actions. Action keys are strings containing numerical UIDs or 32 bytes UUIDs. |
-| contexts | object |  | false | #/definitions/context | This is the JSON object of OpenLABEL contexts. Context keys are strings containing numerical UIDs or 32 bytes UUIDs. |
-| coordinate_systems |  |  |  | #/definitions/coordinate_systems | This is a JSON object which contains OpenLABEL coordinate systems. Coordinate system keys can be any string, for example, a friendly coordinate system name. |
-| events | object |  | false | #/definitions/event | This is the JSON object of OpenLABEL events. Event keys are strings containing numerical UIDs or 32 bytes UUIDs. |
-| frame_intervals | array |  |  | #/definitions/frame_interval | This is an array of frame intervals. |
-| frames | object |  | false | #/definitions/frame | This is the JSON object of frames that contain the dynamic, timewise, annotations. Keys are strings containing numerical frame identifiers, which are denoted as master frame numbers. |
-| metadata |  | true |  | #/definitions/metadata | This JSON object contains information, that is, metadata, about the annotation file itself. |
-| objects | object |  | false | #/definitions/object | This is the JSON object of OpenLABEL objects. Object keys are strings containing numerical UIDs or 32 bytes UUIDs. |
-| ontologies |  |  |  | #/definitions/ontologies | This is the JSON object of OpenLABEL ontologies. Ontology keys are strings containing numerical UIDs or 32 bytes UUIDs. Ontology values may be strings, for example, encoding a URI. JSON objects containing a URI string and optional lists of included and excluded terms. |
-| relations | object |  | false | #/definitions/relation | This is the JSON object of OpenLABEL relations. Relation keys are strings containing numerical UIDs or 32 bytes UUIDs. |
-| resources |  |  |  | #/definitions/resources | This is the JSON object of OpenLABEL resources. Resource keys are strings containing numerical UIDs or 32 bytes UUIDs. Resource values are strings that describe an external resource, for example, file name, URLs, that may be used to link data of the OpenLABEL annotation content with external existing content. |
-| streams |  |  |  | #/definitions/streams | This is a JSON object which contains OpenLABEL streams. Stream keys can be any string, for example, a friendly stream name. |
-| tags | object |  | false | #/definitions/tag | This is the JSON object of tags. Tag keys are strings containing numerical UIDs or 32 bytes UUIDs. |
+| [actions](09-references.md#top-391077c8-a9ea-484d-87de-ce2b72172b7d) | object |  | false | #/definitions/action | This is the JSON object of OpenLABEL actions. Action keys are strings containing numerical UIDs or 32 bytes UUIDs. |
+| [contexts](09-references.md#top-899e7e03-66c8-4881-a138-311114a973e2) | object |  | false | #/definitions/context | This is the JSON object of OpenLABEL contexts. Context keys are strings containing numerical UIDs or 32 bytes UUIDs. |
+| [coordinate_systems](07-multi-sensor-data-labeling.md#top-01d29b6b-3ec7-47a6-99c1-c9d3bc11225b) |  |  |  | #/definitions/coordinate_systems | This is a JSON object which contains OpenLABEL coordinate systems. Coordinate system keys can be any string, for example, a friendly coordinate system name. |
+| [events](09-references.md#top-fe423ce2-e598-4855-bd43-a27a20d5bc95) | object |  | false | #/definitions/event | This is the JSON object of OpenLABEL events. Event keys are strings containing numerical UIDs or 32 bytes UUIDs. |
+| [frame_intervals](07-multi-sensor-data-labeling.md#top-823a028e-58a1-4a8a-ab38-10419a947850) | array |  |  | #/definitions/frame_interval | This is an array of frame intervals. |
+| [frames](07-multi-sensor-data-labeling.md#top-bbb4ad22-e46b-41b8-a5bf-525768b6e59c) | object |  | false | #/definitions/frame | This is the JSON object of frames that contain the dynamic, timewise, annotations. Keys are strings containing numerical frame identifiers, which are denoted as master frame numbers. |
+| [metadata](06-conceptual-overview.md#top-8088106d-f5d5-4326-9e63-a4bc663fcfff) |  | true |  | #/definitions/metadata | This JSON object contains information, that is, metadata, about the annotation file itself. |
+| [objects](09-references.md#top-17152733-35ec-4b85-9d9e-07aeec7e6656) | object |  | false | #/definitions/object | This is the JSON object of OpenLABEL objects. Object keys are strings containing numerical UIDs or 32 bytes UUIDs. |
+| [ontologies](07-multi-sensor-data-labeling.md#top-f81b9c06-5f7a-4e92-b9a0-b3f9a230b3e5) |  |  |  | #/definitions/ontologies | This is the JSON object of OpenLABEL ontologies. Ontology keys are strings containing numerical UIDs or 32 bytes UUIDs. Ontology values may be strings, for example, encoding a URI. JSON objects containing a URI string and optional lists of included and excluded terms. |
+| [relations](09-references.md#top-f23afe69-6f6c-445e-87e2-244078a01722) | object |  | false | #/definitions/relation | This is the JSON object of OpenLABEL relations. Relation keys are strings containing numerical UIDs or 32 bytes UUIDs. |
+| [resources](07-multi-sensor-data-labeling.md#top-43118ee0-c4aa-4acc-b314-b53d478030d3) |  |  |  | #/definitions/resources | This is the JSON object of OpenLABEL resources. Resource keys are strings containing numerical UIDs or 32 bytes UUIDs. Resource values are strings that describe an external resource, for example, file name, URLs, that may be used to link data of the OpenLABEL annotation content with external existing content. |
+| [streams](07-multi-sensor-data-labeling.md#top-e7b4190f-2e21-4fa7-a85e-175321c0492b) |  |  |  | #/definitions/streams | This is a JSON object which contains OpenLABEL streams. Stream keys can be any string, for example, a friendly stream name. |
+| [tags](#top-f27d343d-0070-4e6c-bc20-73219b83e0d6) | object |  | false | #/definitions/tag | This is the JSON object of tags. Tag keys are strings containing numerical UIDs or 32 bytes UUIDs. |
 
 
-### 8.5. Tags
+### <a id="sec-ca13c3e9-98e6-446c-9807-23cf4be6e8ea"></a>8.5. Tags
 
 
 Tags are used to provide information about a certain data file, which may be specified at the `metadata` entry in the JSON file.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -807,15 +808,17 @@ _JSON example_
 ```
 
 
-Similarly to `object_data`, `tags` may have `tag_data` in the form of generic data types (that is, `num`, `vec`, `text`, `boolean`). See Data types (generic) for details.
+Similarly to `object_data`, `tags` may have `tag_data` in the form of generic data types (that is, `num`, `vec`, `text`, `boolean`). See [Data types (generic)](#top-c2f490cc-8030-4b34-a927-49f7011a0984) for details.
 
-[Image: fig openlabel format attributes generic.drawio]
+<a id="fig-f18cbd65-31bb-43fb-8b9c-671880823996"></a>![fig openlabel format attributes generic.drawio](figures/figure-066.svg)
 
 *Figure 66. ASAM OpenLABEL attributes*
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-f27d343d-0070-4e6c-bc20-73219b83e0d6"></a>
 
 ```
 tag
@@ -825,24 +828,27 @@ tag
 A tag is a special type of label that can be attached to any type of content, such as images, data containers, folders. In ASAM OpenLABEL the main purpose of a tag is to allow adding metadata to scenario descriptions.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-f27d343d-0070-4e6c-bc20-73219b83e0d6"></a>![Diagram](figures/figure-067.svg)
 
 *Figure 67. Diagram of the tag class*
 
 
-*Table 26. Properties of the tag class*
+*<a id="tab-8db21277-d1fc-4f3a-b4e2-1fcec50c5be6"></a>Table 26. Properties of the tag class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
 | ontology_uid | string | true |  | This is the UID of the ontology where the type of this tag is defined. |
-| resource_uid |  |  | #/definitions/resource_uid | This is a JSON object that contains links to external resources. Resource_uid keys are strings containing numerical UIDs or 32 bytes UUIDs. Resource_uid values are strings describing the identifier of the element in the external resource. |
-| tag_data |  |  | #/definitions/tag_data | Tag data can be a JSON object or a string which contains additional information about this tag. |
+| [resource_uid](09-references.md#top-921cf473-5282-4335-9f17-ebc23409159e) |  |  | #/definitions/resource_uid | This is a JSON object that contains links to external resources. Resource_uid keys are strings containing numerical UIDs or 32 bytes UUIDs. Resource_uid values are strings describing the identifier of the element in the external resource. |
+| [tag_data](#top-0c3f8ca6-1bf2-4e74-82aa-383d01e25c71) |  |  | #/definitions/tag_data | Tag data can be a JSON object or a string which contains additional information about this tag. |
 | type | string | true |  | The type of a tag defines the class the tag corresponds to. |
 
+
+<a id="top-0c3f8ca6-1bf2-4e74-82aa-383d01e25c71"></a>
 
 ```
 tag_data
@@ -851,12 +857,12 @@ tag_data
 
 Tag data can be a JSON object or a string which contains additional information about this tag.
 
-[Image: Diagram]
+<a id="fig-0c3f8ca6-1bf2-4e74-82aa-383d01e25c71"></a>![Diagram](figures/figure-068.svg)
 
 *Figure 68. Diagram of the tag data class*
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -974,13 +980,13 @@ _JSON example_
 ```
 
 
-### 8.6. Ontologies
+### <a id="sec-6f088016-23ff-4c82-b7bd-458e71849f43"></a>8.6. Ontologies
 
 
 Tags are particularly sensitive to precise definitions as they are mainly used for searching. As a consequence, tags may be defined in specific ontologies.
 
 
-_Class_
+<ins>Class</ins>
 
 
 ```
@@ -991,16 +997,17 @@ ontologies
 This is the JSON object of OpenLABEL ontologies. Ontology keys are strings containing numerical UIDs or 32 bytes UUIDs. Ontology values may be strings, for example, encoding a URI. JSON objects containing a URI string and optional lists of included and excluded terms.
 
 
-| Additional properties: | false |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | false |
+| **Type:** | object |
 
-[Image: Diagram]
+![Diagram](figures/figure-069.svg)
 
 *Figure 69. Diagram of the ontologies class*
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1027,13 +1034,13 @@ _JSON example_
 ```
 
 
-The example shows the referenced URL of an ontology `https://openlabel.asam.net/V1-0-0/ontologies/openlabel_ontology_scenario_tags.ttl` with id `0`. Within tag `0` this referenced ontology is defined for semantic verification by using the `ontology_uid` key to reference on the ontology by using the id `0` value.
+The example shows the referenced URL of an ontology [`https://openlabel.asam.net/V1-0-0/ontologies/openlabel_ontology_scenario_tags.ttl`](https://openlabel.asam.net/V1-0-0/ontologies/openlabel_ontology_scenario_tags.ttl) with id `0`. Within tag `0` this referenced ontology is defined for semantic verification by using the `ontology_uid` key to reference on the ontology by using the id `0` value.
 
 
 Tag subset inclusion and exclusion may be defined for each ontology.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1062,7 +1069,7 @@ _JSON example_
 The example shows tagging subset inclusion for the tags `RoadTypeMotorway` and `RoadTypeMinor` by using the `boundary_mode` inclusion key for the first ontology. It also shows tagging subset exclusion for the tag `JunctionRoundabout`, by using the `boundary_mode` exclusion key.
 
 
-### 8.7. Data types (generic)
+### <a id="top-c2f490cc-8030-4b34-a927-49f7011a0984"></a>8.7. Data types (generic)
 
 
 ASAM OpenLABEL defines geometric and non-geometric (generic) data types, which all together provide the flexibility needed to represent any kind of information on labels or tags.
@@ -1071,41 +1078,43 @@ ASAM OpenLABEL defines geometric and non-geometric (generic) data types, which a
 Non-geometric (generic) `tag_data` are primitive data types like the following:
 
 
-- Boolean: boolean
-- Number: May be a single number or a floating-point precision: num
-- Text: text
-- Vector. A vector is an array of numbers or strings.: vec
+- Boolean: `boolean`
+- Number: May be a single number or a floating-point precision: `num`
+- Text: `text`
+- Vector. A vector is an array of numbers or strings.: `vec`
 
 
 These are `attributes` that can be used freely to express any property of the `tag`.
 
 
-_Rules_
+<ins>Rules</ins>
 
 
 - For scenario tagging, only non-geometric (generic) data types are considered.
-- tags shall have a unique identifier.
-- tag_data shall have a unique name.
+- `tags` shall have a unique identifier.
+- `tag_data` shall have a unique `name`.
 
 
-_Related topics_
+<ins>Related topics</ins>
 
 
-- Data types (geometric)
-- Boolean
-- Number
-- Text
-- Vector
+- [Data types (geometric)](07-multi-sensor-data-labeling.md#top-6e2b9ca6-c0f5-4204-b869-97ee9dd222f5)
+- [Boolean](#sec-a387edf3-fa4f-491c-9707-7cc92bb1def5)
+- [Number](#sec-3857703a-59d2-49f2-8439-6e1ccbef0aa8)
+- [Text](#sec-fb809d05-d0b8-4fa5-ab05-6558b1a45ae7)
+- [Vector](#sec-469787ad-69f9-40bd-be35-6c55b61f4de1)
 
 
-#### 8.7.1. Boolean
+#### <a id="sec-a387edf3-fa4f-491c-9707-7cc92bb1def5"></a>8.7.1. Boolean
 
 
 A Boolean `object_data`. It has the same properties as the other generic attributes.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-20b83703-3fad-4693-92d1-2d59b57f72a3"></a>
 
 ```
 boolean
@@ -1115,27 +1124,28 @@ boolean
 A boolean.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-20b83703-3fad-4693-92d1-2d59b57f72a3"></a>![Diagram](figures/figure-070.svg)
 
 *Figure 70. Diagram of the boolean class*
 
 
-*Table 27. Properties of the boolean class*
+*<a id="tab-e299aa8a-1e9a-41ed-b1c8-4523b1ceaada"></a>Table 27. Properties of the boolean class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
-| attributes |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
+| [attributes](09-references.md#top-a25e09c7-61ad-40f9-b830-af20f685c14a) |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
 | coordinate_system | string |  |  | Name of the coordinate system in respect of which this object data is expressed. |
 | name | string |  |  | This is a string encoding the name of this object data. It is used as index inside the corresponding object data pointers. |
 | type | string |  |  | This attribute specifies how the boolean shall be considered. In this schema the only possible option is as a value. |
 | val | boolean | true |  | The boolean value. |
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1148,14 +1158,16 @@ _JSON example_
 ```
 
 
-#### 8.7.2. Number
+#### <a id="sec-3857703a-59d2-49f2-8439-6e1ccbef0aa8"></a>8.7.2. Number
 
 
 The most basic attribute or generic data type is `num`. It defines a floating-point number and is defined by a `name` key, and `val` key. Optional properties are `coordinate_system` and other nested `object_data` as `attributes`.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-1d2e3fa1-c071-4ab4-8f24-c899cb5c7ba4"></a>
 
 ```
 num
@@ -1165,27 +1177,28 @@ num
 A number.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-1d2e3fa1-c071-4ab4-8f24-c899cb5c7ba4"></a>![Diagram](figures/figure-071.svg)
 
 *Figure 71. Diagram of the num class*
 
 
-*Table 28. Properties of the num class*
+*<a id="tab-f6100f22-e37d-4934-b6db-bc8bfaed6676"></a>Table 28. Properties of the num class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
-| attributes |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
+| [attributes](09-references.md#top-a25e09c7-61ad-40f9-b830-af20f685c14a) |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
 | coordinate_system | string |  |  | Name of the coordinate system in respect of which this object data is expressed. |
 | name | string |  |  | This is a string encoding the name of this object data. It is used as index inside the corresponding object data pointers. |
 | type | string |  |  | This attribute specifies whether the number shall be considered as a value, a minimum, or a maximum in its context. |
 | val | number | true |  | The numerical value of the number. |
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1204,7 +1217,7 @@ The value of the key `num` is an array. Any element, for example `object`, may h
 Nesting generic data types, for example `text`, into other generic data type, for example `num`, can be done infinitely. ASAM OpenLABEL does not limit the hierarchy depth.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1226,14 +1239,16 @@ _JSON example_
 ```
 
 
-#### 8.7.3. Text
+#### <a id="sec-fb809d05-d0b8-4fa5-ab05-6558b1a45ae7"></a>8.7.3. Text
 
 
 A `text` is a string or chain of characters which represent textual information. It has the same properties as the other generic attributes.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-bdbf3ec5-dfab-4024-b0f6-f6abaf6eb0f1"></a>
 
 ```
 text
@@ -1243,27 +1258,28 @@ text
 A text.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-bdbf3ec5-dfab-4024-b0f6-f6abaf6eb0f1"></a>![Diagram](figures/figure-072.svg)
 
 *Figure 72. Diagram of the text class*
 
 
-*Table 29. Properties of the text class*
+*<a id="tab-2ebc6877-08f5-40b8-a6a7-e8add8823bb6"></a>Table 29. Properties of the text class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
-| attributes |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
+| [attributes](09-references.md#top-a25e09c7-61ad-40f9-b830-af20f685c14a) |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
 | coordinate_system | string |  |  | Name of the coordinate system in respect of which this object data is expressed. |
 | name | string |  |  | This is a string encoding the name of this object data. It is used as index inside the corresponding object data pointers. |
 | type | string |  |  | This attribute specifies how the text shall be considered. The only possible option is as a value. |
 | val | string | true |  | The characters of the text. |
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1276,14 +1292,16 @@ _JSON example_
 ```
 
 
-#### 8.7.4. Vector
+#### <a id="sec-469787ad-69f9-40bd-be35-6c55b61f4de1"></a>8.7.4. Vector
 
 
 Arrays of `text` or `num` can be created under `vec`. It has the same properties as the other generic attributes.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-141b90f8-898e-4ab5-ace4-cc923cf77027"></a>
 
 ```
 vec
@@ -1293,27 +1311,28 @@ vec
 A vector (list) of numbers or strings.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-141b90f8-898e-4ab5-ace4-cc923cf77027"></a>![Diagram](figures/figure-073.svg)
 
 *Figure 73. Diagram of the vec class*
 
 
-*Table 30. Properties of the vec class*
+*<a id="tab-cf30a954-eb0f-401c-a8b9-5bdc963f292a"></a>Table 30. Properties of the vec class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
-| attributes |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
+| [attributes](09-references.md#top-a25e09c7-61ad-40f9-b830-af20f685c14a) |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
 | coordinate_system | string |  |  | Name of the coordinate system in respect of which this object data is expressed. |
 | name | string |  |  | This is a string encoding the name of this object data. It is used as index inside the corresponding object data pointers. |
 | type | string |  |  | This attribute specifies whether the vector shall be considered as a descriptor of individual values or as a definition of a range. |
 | val | array | true |  | The numerical values of the vector (list) of numbers. |
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1329,7 +1348,7 @@ _JSON example_
 The example shows an array of numbers.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1353,7 +1372,7 @@ The example shows an array of strings.
 
 The following example shows an ASAM OpenLABEL instance which has been used to tag an OpenSCENARIO 1.x file.
 
-[Image: fig crossroads scenario]
+<a id="fig-0fbbfd7a-0fbb-4e88-8876-eded0c96d014"></a>![fig crossroads scenario](figures/figure-074.png)
 
 *Figure 74. Crossroad scenario*
 
@@ -1364,7 +1383,7 @@ The example contains ODD tags summarizing the road features present in the scena
 The scenario is contained in a separate file `scenario123.osc` and is referenced using the `tagged_file` element.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1510,7 +1529,7 @@ Below is an example of how the ASAM OpenLABEL scenario tagging ontology may be e
 In the ASAM OpenLABEL scenario tagging ontology, administration tags are generally defined as properties which apply to the `Scenario` class. To add a new administration tag, a new property shall be defined.
 
 
-_RDF turtle example_
+<ins>RDF turtle example</ins>
 
 
 ```turtle
@@ -1533,8 +1552,8 @@ The example shows how a new property, `projectReference`, is defined in an RDF t
 Note the following:
 
 
-- The ASAM OpenLABEL scenario tagging ontology is referenced using the asam: prefix.
-- A new namespace specifies ex: for the ontology extension.
+- The ASAM OpenLABEL scenario tagging ontology is referenced using the `asam:` prefix.
+- A new namespace specifies `ex:` for the ontology extension.
 - The name for the new property follows the convention of using camel case.
 
 
@@ -1544,7 +1563,7 @@ Having created the ontology extension, it can be used from a tagging instance by
 > **NOTE**: The new ontology should be made available for download from the specified URI to enable users of the tagging instance to process the file.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1591,7 +1610,7 @@ The following is an example of how a scenario definition can be embedded in a ta
 When embedding a scenario definition, the `scenarioDefinitionLanguageURI` tag should be used to specify which scenario definition language has been used for the scenario definition.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1657,7 +1676,7 @@ _JSON example_
 When processing a tagging instance, the ASAM OpenLABEL scenario tagging ontology may be used to help create a model of the scenario which can be loaded into a reasoning engine in order to determine inferred tags.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1707,7 +1726,7 @@ _JSON example_
 The example shows a tagging instance of a scenario and is followed by a corresponding model of the scenario in RDF turtle format.
 
 
-_RDF turtle example_
+<ins>RDF turtle example</ins>
 
 
 ```turtle

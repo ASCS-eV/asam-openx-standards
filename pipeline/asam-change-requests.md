@@ -1,8 +1,9 @@
 # Change requests to ASAM
 
 Defects and questions about ASAM's normative Enterprise Architect models, found by generating
-open artifacts from them. This file is the authoritative list: it is version-controlled,
-reviewable, and every claim in it is reproducible from files committed in this repository.
+open artifacts from them, and about the OpenLABEL 1.0.0 release, found by importing it. This
+file is the authoritative list: it is version-controlled, reviewable, and every claim in it is
+reproducible from files committed in this repository.
 
 Tracked in [#6](https://github.com/ASCS-eV/asam-openx-standards/issues/6).
 
@@ -18,7 +19,9 @@ sqlite3 standards/asam-opendrive/uml/source/ASAM_OpenDRIVE.qeax \
 ```
 
 Claims about the *export* are reproducible from the committed `standards/*/uml/*.scxml`, which
-is plain XML. Each entry below states which of the two it rests on.
+is plain XML. Claims about OpenLABEL rest on ASAM's release files in `standards/asam-openlabel/`.
+`standards/asam-openlabel/SHA256SUMS` records their hashes, and CI checks the files against it.
+Each entry below states which source it rests on.
 
 ## Status
 
@@ -38,6 +41,11 @@ turned out to describe defects in our own pipeline.
 | [8](#8-do-all-seven-sub-packages-need-the-same-targetnamespace) | OpenDRIVE | Question | Seven packages share one `targetNamespace` |
 | [9](#9-does-openscenario-xml-intend-to-carry-no-constraints) | OpenSCENARIO | Question | No constraints, where OpenDRIVE has 24 |
 | [10](#10-seven-union-classes-carry-a-property-outside-the-choice) | OpenSCENARIO | Defect | 7 `«union»` classes mix a property with the choice; 4 are unsatisfiable |
+| [11](#11-openlabel-declares-its-properties-as-rdfsproperty) | OpenLABEL | Defect | 33 properties typed with a term that RDFS does not define |
+| [12](#12-the-openlabel-roundabout-labels-contradict-the-class-names) | OpenLABEL | Defect | 10 roundabout labels say the opposite of the class name |
+| [13](#13-openlabel-misspells-a-class-name-and-joins-words-in-18-labels) | OpenLABEL | Defect | A misspelled class name and label, and 18 labels with joined words |
+| [14](#14-openlabel-listings-contradict-the-schema-and-the-ontology) | OpenLABEL | Defect | Listings in 14 sections are not valid JSON, fail the schema, or use the wrong namespace |
+| [15](#15-the-openlabel-schema-checks-nothing-inside-stream_properties) | OpenLABEL | Defect | The schema applies none of its rules inside `stream_properties` |
 
 Two further requests have been **withdrawn** after they turned out to describe defects in our own
 pipeline rather than in ASAM's models — see [Withdrawn](#withdrawn). Read that section before
@@ -277,6 +285,129 @@ and the generated OWL encodes these seven unions exactly as the model describes 
 unsatisfiable disjunctions included. Working around an ASAM modelling defect locally would hide
 it, and this register exists so it is visible instead. Tracked in
 [#47](https://github.com/ASCS-eV/asam-openx-standards/issues/47).
+
+## 11. OpenLABEL declares its properties as `rdfs:Property`
+
+**Source: the ontology.** `openlabel_ontology_scenario_tags.ttl` types all 33 of its
+properties as `rdfs:Property`. RDFS does not define that term.
+[RDF Schema 1.1, section 2.8](https://www.w3.org/TR/rdf-schema/#ch_property) names the class
+of RDF properties `rdf:Property`.
+
+**Why it matters.** A query for `?p a rdf:Property` over the file finds none of the 33. A
+reasoner recovers the type from each property's `rdfs:domain` only if it applies the RDFS
+axiomatic triples. owlrl does not apply them by default.
+
+**Requested change.** Replace `rdfs:Property` with `rdf:Property`.
+
+## 12. The OpenLABEL roundabout labels contradict the class names
+
+**Source: the ontology.** Each of the five roundabout sizes has a `Signal` and a `Nosignal`
+class. Every `Nosignal` class is labelled "Signalised" and cites item 1 of its PAS 1883
+section. Every `Signal` class is labelled "NonSignalised" and cites item 2:
+
+| Class | `rdfs:label` | `rdfs:comment` |
+|---|---|---|
+| `RoundaboutNormalNosignal` | Signalised | Refer to BSI PAS-1883 Section 5.2.4.a.1 |
+| `RoundaboutNormalSignal` | NonSignalised | Refer to BSI PAS-1883 Section 5.2.4.a.2 |
+
+The Compact (5.2.4.b), Double (5.2.4.c), Large (5.2.4.d) and Mini (5.2.4.e) pairs follow the
+same pattern.
+
+**Why it matters.** In all five pairs, the label says the opposite of the IRI. A labeller who
+picks a tag by its label annotates a signalised roundabout as `RoundaboutNormalNosignal`. The
+release cannot say which side is right, because it does not include PAS 1883.
+
+**Requested change.** Say which meaning each class has, and make its name, label and citation
+agree. Renaming a class changes its IRI and breaks existing annotations.
+
+## 13. OpenLABEL misspells a class name and joins words in 18 labels
+
+**Source: the ontology.**
+
+- `IntersectionGradeSeperated` misspells "Separated". Its label, "Grade separated", is correct.
+- `LongitudinalDownSlope` is labelled "Dow-slope (negativeGradient)", which misspells "Down".
+- 18 labels join two words and capitalize the second. They are "FullTime" on six traffic-sign
+  classes, "NonSignalised" on the five roundabout `Signal` classes, "TJunctions",
+  "YJunction", "GeoFenced areas", "Night or lowAmbient lighting condition",
+  "LowAmbient lighting", "Particulates (obscuration by nonPrecipitating water droplets and
+  other particulates)" and "Dow-slope (negativeGradient)".
+
+**Why it matters.** People read and search the labels. A label search for "full time" misses
+all six classes labelled "FullTime".
+
+**Requested change.** Correct the labels. Correcting the class name changes its IRI, so
+`IntersectionGradeSeperated` may have to stay as it is.
+
+## 14. OpenLABEL listings contradict the schema and the ontology
+
+**Source: the specification.** Listings in 14 sections do not work with the release's own
+schema or ontology. The count leaves out partial listings, such as a root without `metadata`,
+and the two outline listings in §6.2.2.
+
+Listings in six sections are not valid JSON:
+
+| Section | Defect |
+|---|---|
+| §6.2.2 | One closing brace too many |
+| §7.5.2 | Two trailing commas |
+| §7.5.4 | One trailing comma |
+| §7.10.4 | Two listings, one with 15 trailing commas and one with a single trailing comma |
+| §8.4 | One trailing comma |
+| §8.6 | One closing brace too many |
+
+Listings in six sections are valid JSON that the schema rejects:
+
+- §7.8 puts `raw_gps_data`, an array, and `status`, a string, inside
+  `frame_properties.transforms`. The schema allows only transform objects there.
+- §7.9 gives `ontology_uid` as integers. The schema requires a string.
+- §7.10.2 uses `object_data.string`. The schema has no `string` property. It names that
+  type `text`.
+- Four tags in §8.2.4, §8.5 and §8.8.4 give a `num` value as a string, for example
+  `"val": "1.2"`. The schema requires a number.
+
+Listings in two sections use the wrong namespace:
+
+- §8.2.1 and §8.2.3 use the namespace `https://openlabel.asam.net/V1-0-0/ontologies#`. The
+  ontology's `@base` is `https://openlabel.asam.net/V1-0-0/ontologies/`, so the listings name
+  terms that the ontology does not define. In §8.2.1, `<JunctionIntersection>` resolves to
+  `https://openlabel.asam.net/V1-0-0/JunctionIntersection`.
+
+**Why it matters.** Readers copy listings. A copied listing fails validation or tags data with
+IRIs that the ontology does not define.
+
+**Requested change.** Correct the listings, and validate each JSON listing against the schema
+before a release.
+
+## 15. The OpenLABEL schema checks nothing inside `stream_properties`
+
+**Source: the schema and the specification.** In `openlabel_json_schema.json`,
+`definitions.stream_properties` holds sub-schemas for `sync`, `intrinsics_pinhole`,
+`intrinsics_fisheye` and `intrinsics_custom`, but not under `properties`. `sync` sits next to
+`type`. The three `intrinsics_*` sit directly in the only item of `oneOf`. JSON Schema draft-07
+ignores keys that are not keywords. The `oneOf` item is therefore an empty schema, and none of
+the four sub-schemas applies. Both `streams` and `frame_properties.streams` use this definition.
+
+The schema accepts each of these `stream_properties` objects, although the sub-schema for its
+key rejects it:
+
+| `stream_properties` | The sub-schema requires |
+|---|---|
+| `{"sync": 5}` | An object |
+| `{"intrinsics_pinhole": {"camera_matrix": "x", "width_px": "wide"}}` | An array for `camera_matrix` and an integer for `width_px` |
+| `{"intrinsics_fisheye": {"lens_coeffs": "x"}}` | An array for `lens_coeffs` |
+
+The listings in §7.5.3 and §7.6 name the pinhole parameters `camera_matrix_3x4` and
+`distortion_coeffs_1xN`. The schema names them `camera_matrix` and `distortion_coeffs`. The
+pinhole sub-schema allows other properties and requires none. Even if the schema applied it, it
+would accept the listings' names without checking their values.
+
+**Why it matters.** A file with a camera matrix that is a string, or with a `sync` that is a
+number, passes the schema. A tool that reads the calibration or the frame sync then fails on a
+file that the schema accepted.
+
+**Requested change.** Move `sync` and the three `intrinsics_*` under `properties`. Use one name
+for each pinhole parameter in both the schema and the listings. Say whether a stream may carry
+more than one intrinsics model, and encode the answer in the schema.
 
 ---
 

@@ -13,10 +13,31 @@ on:
     paths:
       - "standards/*/uml/**"
       - "standards/*/schema/**"
+      - "standards/asam-openlabel/**"
+      - "scripts/import_openlabel_release.py"
       - ".gitattributes"
       - ".github/workflows/verify-models.yml"
 
 jobs:
+  openlabel-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The specification HTML is stored in Git LFS. Without the real file the importer
+          # stops with "is a Git LFS pointer".
+          lfs: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the importer's dependency
+        run: pip install beautifulsoup4==4.15.0
+
+      - name: Release files match SHA256SUMS, and the chapters and figures match the HTML
+        run: python scripts/import_openlabel_release.py --check
+
   scxml-matches-zip:
     runs-on: ubuntu-latest
     steps:
