@@ -2,12 +2,12 @@
 
 - **Source**: ASAM_OpenLABEL_BS_V1-0-0.html
 - **Version**: v1.0.0
-- **Date**: November 9, 2021
-- **License**: Restricted distribution (ASAM e.V. member access)
+- **Date**: 2021-11-12
+- **License**: Unrestricted distribution (ASAM e.V.)
 
 ---
 
-## 3. Scope
+## <a id="top-ce564081-e363-48f8-a1d4-99b401282eb7"></a>3. Scope
 
 
 ASAM OpenLABEL establishes the basic principles and methods for annotating multi-sensor data streams and for tagging test scenarios for automated driving development, validation, and verification.
@@ -39,7 +39,7 @@ The ASAM OpenLABEL standard
 > **NOTE**: An ASAM OpenLABEL multi-sensor data labeling instance shall follow the provided multi-sensor data labeling schema to be considered valid and compliant with ASAM OpenLABEL.
 
 
-### 3.2. Scenario tagging
+### <a id="sec-cf3d9292-2ad1-4e17-883b-f0bae11d94b6"></a>3.2. Scenario tagging
 
 
 The ASAM OpenLABEL standard
