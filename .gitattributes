@@ -30,6 +30,12 @@
 # documented checksums and misrepresent what was redistributed. This is the one place where
 # CRLF in the index is correct, and verify-models.yml fails if it is ever "fixed".
 standards/*/schema/**   -text
+# ASAM ships README.txt and the ontology with CRLF.
+standards/asam-openlabel/README.txt               -text
+standards/asam-openlabel/examples/**              -text
+standards/asam-openlabel/figures/**               -text
+standards/asam-openlabel/ontologies/**            -text
+standards/asam-openlabel/release_presentation/**  -text
 # ASAM's Enterprise Architect projects, redistributed verbatim under the same Unrestricted
 # Distribution Clause as the schemas above. They are opaque SQLite databases, so Git cannot
 # delta-compress them and every future ASAM revision would add its full compressed size to
