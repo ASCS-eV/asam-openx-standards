@@ -8,7 +8,10 @@ Usage:
     python scripts/download_asam_specs.py [--standard STANDARD] [--all]
 
 Standards available:
-    openodd, openlabel, opendrive, openscenario-dsl, osi, opencrg, openmaterial-3d, traffic-participants
+    openodd, opendrive, openscenario-dsl, osi, opencrg, openmaterial-3d, traffic-participants
+
+OpenLABEL 1.0.0 is not published there. scripts/import_openlabel_release.py imports it
+from ASAM's release zip and public release slides.
 
 Requirements:
     pip install requests beautifulsoup4 markdownify
@@ -45,7 +48,6 @@ OUTPUT_DIR = PROJECT_ROOT / "standards"
 # Display names with correct trademark styling
 DISPLAY_NAMES = {
     "openodd": "ASAM OpenODD®",
-    "openlabel": "ASAM OpenLABEL®",
     "opendrive": "ASAM OpenDRIVE®",
     "openscenario-dsl": "ASAM OpenSCENARIO® DSL",
     "traffic-participants": "ASAM TrafficParticipants",
@@ -61,13 +63,6 @@ STANDARDS = {
         "version": "v1.0.0",
         "date": "2025-04-03",
         "output_dir": "asam-openodd",
-        "license": "Unrestricted distribution (ASAM e.V.)",
-    },
-    "openlabel": {
-        "base_url": "https://publications.pages.asam.net/standards/ASAM_OpenLABEL/ASAM_OpenLABEL/latest/specification/",
-        "version": "v1.0.0",
-        "date": "2024-11-28",
-        "output_dir": "asam-openlabel",
         "license": "Unrestricted distribution (ASAM e.V.)",
     },
     "opendrive": {
@@ -200,7 +195,6 @@ def generate_filename(href: str) -> str:
 
     # Remove redundant standard-name prefixes
     name = re.sub(r"-openodd-", "-", name)
-    name = re.sub(r"-openlabel-", "-", name)
     name = re.sub(r"-opendrive-", "-", name)
 
     return f"{name}.md"
