@@ -3,10 +3,14 @@ ASAM OpenX® Standards — Redistribution Notice
 
 This repository contains material from ASAM OpenX® standards, redistributed
 under the "unrestricted distribution" clause that ASAM e.V. applies to its
-publicly published simulation standards. Three kinds of material are covered:
+publicly published simulation standards. Four kinds of material are covered:
 
-- specification texts, converted from the published HTML to Markdown;
-- normative machine-readable schemas, redistributed verbatim (XSD, JSON Schema);
+- specification texts, converted from the published HTML to Markdown, and the
+  figures embedded in the OpenLABEL HTML;
+- normative machine-readable files, redistributed verbatim (XSD, JSON Schema,
+  and the OpenLABEL ontology);
+- the other files of the OpenLABEL release, redistributed verbatim (the
+  specification HTML, the examples, the release slides and README.txt);
 - UML models of the standards, exported from ASAM's Enterprise Architect
   projects to the tool-neutral ShapeChange SCXML format.
 
@@ -15,7 +19,7 @@ Original source URLs:
 - OpenSCENARIO XML: https://publications.pages.asam.net/standards/ASAM_OpenSCENARIO/ASAM_OpenSCENARIO_XML/latest/
 - OpenSCENARIO DSL: https://publications.pages.asam.net/standards/ASAM_OpenSCENARIO/ASAM_OpenSCENARIO_DSL/latest/
 - OpenODD: https://publications.pages.asam.net/standards/ASAM_OpenODD/ASAM_OpenODD/latest/specification/
-- OpenLABEL: https://openlabel.asam.net/V1-0-0/schema/openlabel_json_schema.json
+- OpenLABEL: https://www.asam.net/standards/detail/openlabel/ (release zip and public downloads)
 - OpenMATERIAL 3D: https://asam-ev.github.io/OpenMATERIAL-3D/asamopenmaterial/latest/specification/
 - OSI: https://github.com/OpenSimulationInterface/open-simulation-interface (MPL-2.0)
 - OpenCRG: https://github.com/ASAM-ev/OpenCRG (Apache-2.0)
