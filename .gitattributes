@@ -47,3 +47,9 @@ standards/asam-openlabel/release_presentation/**  -text
 # identifies them, so a pointer file is detectable. CI must check out with `lfs: true` or
 # the checksum job hashes pointers and passes without checking anything.
 *.qeax     filter=lfs diff=lfs merge=lfs -text
+# ASAM's OpenLABEL specification HTML is 13 MB, 92% of it the 120 figures embedded as data
+# URIs. Compressed it is still 7 MB, which every clone would download from the Git history.
+# Readers use the chapters and figures converted from it. A clone without Git LFS gets a
+# pointer instead, and scripts/import_openlabel_release.py --check stops with "is a Git LFS
+# pointer".
+standards/asam-openlabel/specification/*.html  filter=lfs diff=lfs merge=lfs -text
