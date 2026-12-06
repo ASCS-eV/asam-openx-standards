@@ -2,12 +2,12 @@
 
 - **Source**: ASAM_OpenLABEL_BS_V1-0-0.html
 - **Version**: v1.0.0
-- **Date**: November 9, 2021
-- **License**: Restricted distribution (ASAM e.V. member access)
+- **Date**: 2021-11-12
+- **License**: Unrestricted distribution (ASAM e.V.)
 
 ---
 
-## 6. Conceptual overview
+## <a id="top-c73c3376-7628-4190-ab79-0e407310822f"></a>6. Conceptual overview
 
 
 ### 6.1. Data annotation in ASAM OpenLABEL
@@ -15,12 +15,12 @@
 
 Data annotation is the process of enriching raw data, for example, data streams from multiple sensors, such as cameras, LiDAR, radar, or test scenario artifacts with additional metadata. These metadata are related to the content of the raw data, for example, static or dynamic objects populating a video, actions they are performing, or environmental conditions. Additional information regarding the data may also be included.
 
-[Image: fig overview data annotation.drawio]
+<a id="fig-6a4e4230-f205-449e-aaf3-dc99ffad316e"></a>![fig overview data annotation.drawio](figures/figure-002.svg)
 
 *Figure 2. Relevant concepts for data annotation*
 
 
-Figure 2 shows the concept and terms related to data annotation.
+[Figure 2](#fig-6a4e4230-f205-449e-aaf3-dc99ffad316e) shows the concept and terms related to data annotation.
 
 
 Raw data is data that can be enriched with metadata. Raw data can take many forms, for example, individual files, file streams, or test scenario artifacts. Relevant examples of raw data for ASAM OpenLABEL are png images, frames in a video sequence, pcd point clouds, or OpenSCENARIO files.
@@ -40,12 +40,12 @@ ASAM OpenLABEL defines annotation schemas that are valid for specific use cases 
 
 #### 6.1.1. Multi-sensor data labeling
 
-[Image: fig overview multi sensor data labeling.drawio]
+<a id="fig-02ace90e-e6e3-4dc8-92fd-0ef5de47e602"></a>![fig overview multi sensor data labeling.drawio](figures/figure-003.svg)
 
 *Figure 3. Multi-sensor data labeling concept*
 
 
-Figure 3 shows the concepts related to data annotation as representation for multi-sensor data labeling. ASAM OpenLABEL covers the definition of the annotation schema for multi-sensor data labeling.
+[Figure 3](#fig-02ace90e-e6e3-4dc8-92fd-0ef5de47e602) shows the concepts related to data annotation as representation for multi-sensor data labeling. ASAM OpenLABEL covers the definition of the annotation schema for multi-sensor data labeling.
 
 
 Multi-sensor data labeling use cases focus on raw data that is the output of multiple sensors, for example, cameras, LiDAR, or radar. These sensors equip typical advanced driver assistance systems (ADAS) and autonomous driving (AD) systems. The format of such raw data is often pcd, png, other common image formats, point cloud, or video formats.
@@ -57,24 +57,24 @@ For this type of raw data, there is lots of semantic content that has to be anno
 Additional information included in this annotation use case encompass details about spatial calibration across sensors, temporal synchronizations, coordinate transforms, and consistent entity IDs across frames and sensor streams.
 
 
-_Example_
+<ins>Example</ins>
 
-[Image: fig example multi sensor data labeling.drawio]
+<a id="fig-341f50f0-02ee-4884-bd36-eeefb84c267f"></a>![fig example multi sensor data labeling.drawio](figures/figure-004.svg)
 
 *Figure 4. Multi-sensor data labeling example*
 
 
-Figure 4 shows an example using ASAM OpenLABEL for multi-sensor data labeling. The files `example.pcd`, `example.png` and `example.json` contain multiple raw sensor data streams that are annotated according to the ASAM OpenLABEL annotation schema. The ASAM OpenLABEL annotation schema is contained in the `openlabel_json_schema.json` file. The `example.json` file contains annotations of the `example.pcd`, `example.png` and `example.json` files. The annotations in the `example.json` file contain references to an external ontology in the `example.owl` file. The `example.json` file can be validated using the `openlabel_json_schema.json` file. The `example.owl` file is used to semantically enrich the annotations in the `example.json` file.
+[Figure 4](#fig-341f50f0-02ee-4884-bd36-eeefb84c267f) shows an example using ASAM OpenLABEL for multi-sensor data labeling. The files `example.pcd`, `example.png` and `example.json` contain multiple raw sensor data streams that are annotated according to the ASAM OpenLABEL annotation schema. The ASAM OpenLABEL annotation schema is contained in the `openlabel_json_schema.json` file. The `example.json` file contains annotations of the `example.pcd`, `example.png` and `example.json` files. The annotations in the `example.json` file contain references to an external ontology in the `example.owl` file. The `example.json` file can be validated using the `openlabel_json_schema.json` file. The `example.owl` file is used to semantically enrich the annotations in the `example.json` file.
 
 
 #### 6.1.2. Scenario tagging
 
-[Image: fig overview scenario tagging.drawio]
+<a id="fig-ca463cfa-ad17-40be-9fb5-8ff43e40d098"></a>![fig overview scenario tagging.drawio](figures/figure-005.svg)
 
 *Figure 5. Scenario tagging concept*
 
 
-Figure 5 shows the concepts related to data annotation as representation of scenario tagging. ASAM OpenLABEL covers the definition of the annotation schema for scenario tagging and an ontology for tags.
+[Figure 5](#fig-ca463cfa-ad17-40be-9fb5-8ff43e40d098) shows the concepts related to data annotation as representation of scenario tagging. ASAM OpenLABEL covers the definition of the annotation schema for scenario tagging and an ontology for tags.
 
 
 Scenario tagging use cases focus on raw data that is used in the development, testing, and validation process of ADAS and AD functions, for example, test scenarios or simulation scenarios. Often the format of such raw data is OpenSCENARIO, GEOscenario, M-SDL, or other domain specific languages or formats used to describe and store simulation and test scenarios.
@@ -89,14 +89,14 @@ Annotations for this type of data usually are not semantically dense, and consis
 Additional information included in this annotation use case encompass details about authorship, versioning, and other high-level administrative information related to the scenario.
 
 
-_Example_
+<ins>Example</ins>
 
-[Image: fig example scenario tagging.drawio]
+<a id="fig-914c4b37-b37c-475e-82da-b94c285fa7b8"></a>![fig example scenario tagging.drawio](figures/figure-006.svg)
 
 *Figure 6. Scenario tagging example*
 
 
-Figure 6 shows an example using ASAM OpenLABEL for tagging scenario files. The `example.xosc` file contains a scenario description that was annotated following the ASAM OpenLABEL annotation schema. The ASAM OpenLABEL annotation schema is contained in the `openlabel_json_schema.json` file. The annotations of the `example.xosc` file are contained in the `example.json` file. The annotations in the `example.json` file contain references to an external ontology in the `openlabel_ontology_scenario_tags.ttl` file. The `example.json` file can be validated using the `openlabel_json_schema.json` file. The `openlabel_ontology_scenario_tags.ttl` file is used to semantically enrich the annotations in the `example.json` file.
+[Figure 6](#fig-914c4b37-b37c-475e-82da-b94c285fa7b8) shows an example using ASAM OpenLABEL for tagging scenario files. The `example.xosc` file contains a scenario description that was annotated following the ASAM OpenLABEL annotation schema. The ASAM OpenLABEL annotation schema is contained in the `openlabel_json_schema.json` file. The annotations of the `example.xosc` file are contained in the `example.json` file. The annotations in the `example.json` file contain references to an external ontology in the `openlabel_ontology_scenario_tags.ttl` file. The `example.json` file can be validated using the `openlabel_json_schema.json` file. The `openlabel_ontology_scenario_tags.ttl` file is used to semantically enrich the annotations in the `example.json` file.
 
 
 ### 6.2. Annotation schema and its format
@@ -111,7 +111,7 @@ The annotation schema of ASAM OpenLABEL is designed to be flexible enough to tac
 #### 6.2.1. Annotation schema (JSON schema)
 
 
-The annotation schema is described and formatted as a JavaScript Object Notation schema (JSON schema). It defines the shape against which valid JSON annotation instances should conform to. The structure of ASAM OpenLABEL annotation schema is serialized in the [ASAM OpenLABEL JSON schema file](https://openlabel.asam.net/V1-0-0/schema/openlabel_json_schema.json). The annotation schema itself conforms to the JSON schema Draft 7 specification [13].
+The annotation schema is described and formatted as a JavaScript Object Notation schema (JSON schema). It defines the shape against which valid JSON annotation instances should conform to. The structure of ASAM OpenLABEL annotation schema is serialized in the [ASAM OpenLABEL JSON schema file](https://openlabel.asam.net/V1-0-0/schema/openlabel_json_schema.json). The annotation schema itself conforms to the JSON schema Draft 7 specification [[13](12-bibliography.md#json)].
 
 
 There are several software packages in different programming languages that can be used to validate a JSON payload against the JSON schema. A JSON schema validation asserts constraints on the structure of the instance JSON data.
@@ -126,7 +126,7 @@ The annotation schema data structure of ASAM OpenLABEL represents annotations as
 - Primitives (string, number, and Boolean)
 - Arrays of primitives
 - Dictionaries
-- null (A special type to denote the key exists but has no value.)
+- `null` (A special type to denote the key exists but has no value.)
 
 
 Keys, as strings, encode either keywords defined in the JSON schema, for example `object`, `coordinate_system`, `name`, `type`, or identifiers. Identifiers can be numerical, for example `0`, `5`, strings, for example `CAM`, `ODOM`, or unique identifiers, for example, `123e4567-e89b-12d3-a456-426614174000`. The JSON schema determines which pattern keys shall follow for different types of items, for example, regular expressions to determine that keys shall be string representations of numbers from 0 to 9.
@@ -144,7 +144,7 @@ Any ASAM OpenLABEL annotation instance can be expressed as JSON string payloads.
 A JSON file, for example, `openlabel_annotation.json`, can be created by storing the JSON string payload using any computer programming language that serializes it into a text file. In ASAM OpenLABEL, UTF-8 (8-bit Unicode Transformation Format) shall be used as the encoding format of characters.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -168,7 +168,7 @@ _JSON example_
 ```
 
 
-> **TIP**: JSON data can be shown clearly arranged using tabular spaces. Nevertheless, other representations are equally valid. They are preferred for reducing the size of the JSON files. See, for example, the above code: {"openlabel":{"metadata":{"schema_version":"1.0.0"},"objects":{"0":{"name":"object1","type":"car"},"1":{"name":"object2","type":"pedestrian"}}}}
+> **TIP**: JSON data can be shown clearly arranged using tabular spaces. Nevertheless, other representations are equally valid. They are preferred for reducing the size of the JSON files. See, for example, the above code: `{"openlabel":{"metadata":{"schema_version":"1.0.0"},"objects":{"0":{"name":"object1","type":"car"},"1":{"name":"object2","type":"pedestrian"}}}}`
 
 
 ##### JSON parsers
@@ -194,12 +194,12 @@ Nevertheless, other encoding formats may be considered for future versions of AS
 
 #### 6.2.2. Structure
 
-[Image: fig openlabel format highlevel.drawio]
+<a id="fig-3522438b-aff4-4632-9532-1dcb21e79cd3"></a>![fig openlabel format highlevel.drawio](figures/figure-007.svg)
 
 *Figure 7. ASAM OpenLABEL high-level annotation structure*
 
 
-Figure 7 shows the high-level structure of the ASAM OpenLABEL annotation schema. ASAM OpenLABEL can be used for labeling and tagging.
+[Figure 7](#fig-3522438b-aff4-4632-9532-1dcb21e79cd3) shows the high-level structure of the ASAM OpenLABEL annotation schema. ASAM OpenLABEL can be used for labeling and tagging.
 
 
 Labeling focuses on producing spatiotemporal descriptive information of data, such as images. Objects, actions, events, contexts, and relations provide flexibility and complex labels.
@@ -214,7 +214,7 @@ Additional structures provide details for metadata, ontologies, frames, and coor
 The following list shows all objects used in ASAM OpenLABEL.
 
 
-_JSON schema_
+<ins>JSON schema</ins>
 
 
 ```json
@@ -247,7 +247,7 @@ The annotation schema format is represented in the ASAM OpenLABEL JSON schema. T
 The following list shows all objects used in the domain of multi-sensor data labeling.
 
 
-_JSON schema_
+<ins>JSON schema</ins>
 
 
 ```json
@@ -275,7 +275,7 @@ _JSON schema_
 The following list shows all objects used in the domain of scenario tagging.
 
 
-_JSON schema_
+<ins>JSON schema</ins>
 
 
 ```json
@@ -294,11 +294,11 @@ _JSON schema_
 The specific annotation schema for multi-sensor data labeling and scenario tagging, including detailed descriptions of each object, can be found in each corresponding section.
 
 
-_Related topics_
+<ins>Related topics</ins>
 
 
-- Multi-sensor data labeling
-- Scenario tagging
+- [Multi-sensor data labeling](07-multi-sensor-data-labeling.md#top-189cec98-56ed-4d52-b015-fa96db2915f2)
+- [Scenario tagging](08-scenario-tagging.md#top-403cdd8e-a755-4fef-9026-8e52bb3d7a28)
 
 
 ### 6.3. Metadata
@@ -310,8 +310,10 @@ In ASAM OpenLABEL, metadata is understood as additional information about the la
 The information inside `metadata` shall be used for informative purposes by applications or humans managing ASAM OpenLABEL files.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-8088106d-f5d5-4326-9e63-a4bc663fcfff"></a>
 
 ```
 metadata
@@ -321,16 +323,17 @@ metadata
 This JSON object contains information, that is, metadata, about the annotation file itself.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-8088106d-f5d5-4326-9e63-a4bc663fcfff"></a>![Diagram](figures/figure-008.svg)
 
 *Figure 8. Diagram of the metadata class*
 
 
-*Table 5. Properties of the metadata class*
+*<a id="tab-c5277112-3410-434b-86b0-87820e01480e"></a>Table 5. Properties of the metadata class*
 
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -381,73 +384,73 @@ To accommodate for all these and more potential use cases, the ASAM OpenLABEL st
 In addition, the ASAM OpenLABEL standard provides a way to describe transforms that are fixed over time, transforms that vary occasionally at specific time instants, frames, and transforms that vary continuously.
 
 
-As specified in section Coordinate systems, users may define arbitrary names for coordinate systems. However, despite the ability to describe an arbitrary set of coordinate systems, a small set of names is reserved and refers to pre-defined coordinate systems specified in ASAM OpenLABEL as there are some coordinate systems that are commonly used in many systems and are standardized. The coordinate systems with standardized namespaces include:
+As specified in section [Coordinate systems](07-multi-sensor-data-labeling.md#sec-b81b2b4e-b174-4aad-baec-cc43fbf2eaa9), users may define arbitrary names for coordinate systems. However, despite the ability to describe an arbitrary set of coordinate systems, a small set of names is reserved and refers to pre-defined coordinate systems specified in ASAM OpenLABEL as there are some coordinate systems that are commonly used in many systems and are standardized. The coordinate systems with standardized namespaces include:
 
 
-- vehicle-iso8855
-- odom
-- map-UTM
-- geographic-wgs84
+- `vehicle-iso8855`
+- `odom`
+- `map-UTM`
+- `geographic-wgs84`
 
 
 Whenever these names are used for a coordinate system, they shall have the meaning defined in the related standard.
 
-[Image: fig coordinate systems with heading pitch roll]
+<a id="fig-3c3325e3-6709-42b4-867a-14abda26a909"></a>![fig coordinate systems with heading pitch roll](figures/figure-009.svg)
 
 *Figure 9. Coordinate systems with heading, pitch, and roll*
 
 
-- vehicle-iso8855 A right-handed coordinate system with the origin at the center of the rear axle projected down to ground level. Note that the origin is attached to the rigid body of the vehicle and not to an axle suspended between it and the body. It is at ground level when the vehicle is nominally loaded but it may be above or below ground level, depending on the actual load. Similarly, the axis pointing forward may point slightly upwards or downwards relative to ground level depending on the front to back loading of the vehicle. The x-axis is forward, the y-axis to the left, and the z-axis upwards. See also the ISO 8855 specification [11].
+- `vehicle-iso8855` A right-handed coordinate system with the origin at the center of the rear axle projected down to ground level. Note that the origin is attached to the rigid body of the vehicle and not to an axle suspended between it and the body. It is at ground level when the vehicle is nominally loaded but it may be above or below ground level, depending on the actual load. Similarly, the axis pointing forward may point slightly upwards or downwards relative to ground level depending on the front to back loading of the vehicle. The x-axis is forward, the y-axis to the left, and the z-axis upwards. See also the ISO 8855 specification [[11](12-bibliography.md#iso8855)].
 
-[Image: 600]
+<a id="fig-7e5c30b4-e0d9-40f7-9efc-a86e9754cd02"></a>![600](figures/figure-010.svg)
 
 *Figure 10. Vehicle coordinate system, ISO 8855*
 
 
-- odom A 3D cartesian coordinate system that is approximately fixed in the world. The transform between the vehicle-iso8855 coordinate system and odom is guaranteed to be continuous so that it varies smoothly over time.
+- `odom` A 3D cartesian coordinate system that is approximately fixed in the world. The transform between the `vehicle-iso8855` coordinate system and `odom` is guaranteed to be continuous so that it varies smoothly over time.
 
 
-> **NOTE**: The transform between odom and map-UTM may be discontinuous. That means there may be sudden jumps in the value of the transform. The odom origin is often the starting point of the vehicle at the time the system is switched on. See the ROS documentation [14].
+> **NOTE**: The transform between `odom` and `map-UTM` may be discontinuous. That means there may be sudden jumps in the value of the transform. The `odom` origin is often the starting point of the vehicle at the time the system is switched on. See the ROS documentation [[14](12-bibliography.md#ros)].
 
 
-- map-UTM A 3D cartesian coordinate system useful for mapping moderately sized regions of the Earth. It is locked to the Earth and is a set of slices of flat coordinates that cover the Earth. See the UTM specification [15].
-- geospatial-wgs84 A 3D ellipsoidal coordinate system used for GNSS systems, meaning latitude, longitude, and altitude. It is fixed to the Earth, which means that it ignores, for example, continental drift, and covers the entire Earth.
+- `map-UTM` A 3D cartesian coordinate system useful for mapping moderately sized regions of the Earth. It is locked to the Earth and is a set of slices of flat coordinates that cover the Earth. See the UTM specification [[15](12-bibliography.md#utm)].
+- `geospatial-wgs84` A 3D ellipsoidal coordinate system used for GNSS systems, meaning latitude, longitude, and altitude. It is fixed to the Earth, which means that it ignores, for example, continental drift, and covers the entire Earth.
 
 
-For common use cases, there may be several sets of coordinate systems (blue boxes) and transforms between them that are commonly used, as the following diagrams show.
+For common use cases, there may be several sets of coordinate systems (blue **boxes**) and transforms between them that are commonly used, as the following diagrams show.
 
-[Image: fig transform much.drawio]
+<a id="fig-5b5221fc-ace3-404f-a749-6d692b9f7681"></a>![fig transform much.drawio](figures/figure-011.svg)
 
 *Figure 11. Example of a transform of a multi-sensor setup into a geospatial coordinate system*
 
 
-Figure 11 shows an example of a Robot Operating System (ROS) based system.
+[Figure 11](#fig-5b5221fc-ace3-404f-a749-6d692b9f7681) shows an example of a Robot Operating System (ROS) based system.
 
 
 The sensors described in the example system in the introduction might have the following coordinate systems and transform tree.
 
-[Image: fig transform mid.drawio]
+<a id="fig-53afdddb-5d16-45a4-8be1-3b4ec365f12f"></a>![fig transform mid.drawio](figures/figure-012.svg)
 
 *Figure 12. Example of a transform of a camera and GPS sensor setup into a geospatial coordinate system*
 
 
-Figure 12 shows how a set of data captured from a dash-cam, a single camera including a GPS, might look like.
+[Figure 12](#fig-53afdddb-5d16-45a4-8be1-3b4ec365f12f) shows how a set of data captured from a dash-cam, a single camera including a GPS, might look like.
 
-[Image: fig transform low.drawio]
+<a id="fig-fdce30de-6fb6-4a4f-b821-a63af8040c29"></a>![fig transform low.drawio](figures/figure-013.svg)
 
 *Figure 13. Example of a transform of a camera setup into a odom coordinate system*
 
 
-Figure 13 shows how a single camera with no other data, with the movement of the camera deduced by structure from motion, might look like.
+[Figure 13](#fig-fdce30de-6fb6-4a4f-b821-a63af8040c29) shows how a single camera with no other data, with the movement of the camera deduced by structure from motion, might look like.
 
 
-_Related topics_
+<ins>Related topics</ins>
 
 
-- Coordinate Systems schema
+- [Coordinate Systems schema](07-multi-sensor-data-labeling.md#sec-b81b2b4e-b174-4aad-baec-cc43fbf2eaa9)
 
 
-### 6.5. Semantic segmentation
+### <a id="top-2fc0a4ec-92cf-4cfc-b380-d7a28766f973"></a>6.5. Semantic segmentation
 
 
 Semantic image segmentation, also called pixel-level classification, is the task of clustering those parts of an image together which belong to the same object class. Technically, it means assigning to each pixel a value/code corresponding to a certain class of interest (object/entity category).
@@ -471,34 +474,34 @@ In the 2D annotation space this method provides the highest accuracy of the obje
 Formally, semantic segmentation can be defined as follows:
 
 
-Let \(P={p_{1}, p_{2}, ... p_{p}}\) be the set of all the pixels in a given frame, for example, an image.
+Let $`P={p_{1}, p_{2}, ... p_{p}}`$ be the set of all the pixels in a given frame, for example, an image.
 
 
-Then, the cardinality \(|P|\) is equal to the number of pixels in such a frame.
+Then, the cardinality $`|P|`$ is equal to the number of pixels in such a frame.
 
 
-Let \(C={c_{1}, c_{2}, ... c_{c}}\) be the set of all the classes that are defined for a labeling task, for example, \(c_1=car, c_2=pedestrian\).
+Let $`C={c_{1}, c_{2}, ... c_{c}}`$ be the set of all the classes that are defined for a labeling task, for example, $`c_1=car, c_2=pedestrian`$.
 
 
-Then, the cardinality \(|C|\) is equal to the number of classes that are defined for such a task.
+Then, the cardinality $`|C|`$ is equal to the number of classes that are defined for such a task.
 
 
-To perform semantic segmentation labeling on an image, it means establishing a relation that is valid when a pixel \(p_{x}\) represents a portion of an object belonging to one of the defined classes \(c_{y}\).
+To perform semantic segmentation labeling on an image, it means establishing a relation that is valid when a pixel $`p_{x}`$ represents a portion of an object belonging to one of the defined classes $`c_{y}`$.
 
 
-\(R_{seg}\) can be defined as a relation between the sets \(P\) and \(C\). Formally, this means defining a subset of the cartesian product \(R_{seg} \subset P \times C\), where \(P \times C = { (p_{1},c_{1}), (p_{1},c_{2}), ... (p_{n},c_{m}) }\)
+$`R_{seg}`$ can be defined as a relation between the sets $`P`$ and $`C`$. Formally, this means defining a subset of the cartesian product $`R_{seg} \subset P \times C`$, where $`P \times C = { (p_{1},c_{1}), (p_{1},c_{2}), ... (p_{n},c_{m}) }`$
 
 
-Let \(D \subseteq P\) be the domain of the semantic segmentation relation \(R_{seg}\), the following taxonomy is produced:
+Let $`D \subseteq P`$ be the domain of the semantic segmentation relation $`R_{seg}`$, the following taxonomy is produced:
 
 
 **Semantic segmentation taxonomy**
 
 
-- Partial scene segmentation when \(\exists p_{x} \in P: (p_{x}, c_{y}) \notin R_{seg}\). There are some pixels that have no classes associated with them. In this case \(D \subset P\).
-- Full scene segmentation when \(\forall p_{x} \in P, \exists c_{y} \in C : (p_{x},c_{y}) \in R_{seg}\). All pixels have a class associated. In this case \(D\) coincides with \(P\). Note that in the use case, despite the class unlabeled or other indicating all pixels outside of the real classes of interest, there is still a form of full scene segmentation performed.
-- Single-class per pixel segmentation when \(\forall p_{x} \in D, \exists! c_{y} \in C: (p_{x},c_{y}) \in R_{seg}\). This is the case when each labeled pixel is associated with exactly one class.
-- Multi-class per pixel segmentation when \(\exists p_{x} \in D, \exists c_{1}, c_{2}... c_{k} \in C: (p_{x},c_{1}), (p_{x},c_{2}), ...(p_x,c_{k}) \in R_{seg}\). This is the case when at least one labeled pixel is associated with more than one class.
+- Partial scene segmentation when $`\exists p_{x} \in P: (p_{x}, c_{y}) \notin R_{seg}`$. There are some pixels that have no classes associated with them. In this case $`D \subset P`$.
+- Full scene segmentation when $`\forall p_{x} \in P, \exists c_{y} \in C : (p_{x},c_{y}) \in R_{seg}`$. All pixels have a class associated. In this case $`D`$ coincides with $`P`$. Note that in the use case, despite the class `unlabeled` or `other` indicating all pixels outside of the real classes of interest, there is still a form of full scene segmentation performed.
+- Single-class per pixel segmentation when $`\forall p_{x} \in D, \exists! c_{y} \in C: (p_{x},c_{y}) \in R_{seg}`$. This is the case when each labeled pixel is associated with exactly one class.
+- Multi-class per pixel segmentation when $`\exists p_{x} \in D, \exists c_{1}, c_{2}... c_{k} \in C: (p_{x},c_{1}), (p_{x},c_{2}), ...(p_x,c_{k}) \in R_{seg}`$. This is the case when at least one labeled pixel is associated with more than one class.
 
 
 #### 6.5.2. Instance segmentation
@@ -513,26 +516,26 @@ Instance segmentation enriches the semantic segmentation information, adding a s
 Formally, instance segmentation can be defined as an extension of semantic segmentation as follows:
 
 
-- Let \(I={i_{1}, i_{2}, ...i_{n}}\) be the set of all the instances of countable objects in the scene (image).
-- Then the cardinality of the set \(|I|\) is equal to the total number of object instances that populate the scene.
-- To perform instance segmentation labeling on an image, it means establishing a ternary relation \(I_{seg} \in P \times C \times I\) that is valid when a pixel \(p_{x}\) represents a portion of an object belonging to one of the defined classes \(c_{y}\) and to a specific object instance \(i_{z}\). \(P \times C \times I = { (p_{1},c_{1},i_{1}), (p_{1},c_{1},i_{2}), ... (p_{n},c_{m},i_{l}) }\)
+- Let $`I={i_{1}, i_{2}, ...i_{n}}`$ be the set of all the instances of countable objects in the scene (image).
+- Then the cardinality of the set $`|I|`$ is equal to the total number of object instances that populate the scene.
+- To perform instance segmentation labeling on an image, it means establishing a ternary relation $`I_{seg} \in P \times C \times I`$ that is valid when a pixel $`p_{x}`$ represents a portion of an object belonging to one of the defined classes $`c_{y}`$ and to a specific object instance $`i_{z}`$. $`P \times C \times I = { (p_{1},c_{1},i_{1}), (p_{1},c_{1},i_{2}), ... (p_{n},c_{m},i_{l}) }`$
 
 
 > **NOTE**: Instance awareness may be added to any kind of semantic segmentation described before by extending the relation to an additional instance set.
 
 
-Let \(D_{in} \subseteq P\) be the domain of the instance segmentation relation \(I_{seg}\).
+Let $`D_{in} \subseteq P`$ be the domain of the instance segmentation relation $`I_{seg}`$.
 
 
-- Instance unique segmentation when \(\forall p_{x} \in D_{in}, \exists! c_{y} \in C, \exists! i_{z} \in I: (p_{x},c_{y},i_{z}) \in I_{seg}\). This is the case when each labeled pixel is associated with exactly one class and exactly one instance of that class.
-- Multi-class multi-instance segmentation when \(\exists p_{x} \in D_{in}, \exists c_{1},c_{2}, ... c_{c} \in C, \exists i_{1},i_{2},... i_{i} \in I : (p_{x},c_{1},i_{1}),(p_{x},c_{1},i_{2})... (p_{x},c_{c},i_{i}) \in I_{seg}\). This is the case when each labeled pixel may be associated with more than one class and with more than one instance of those classes.
+- Instance unique segmentation when $`\forall p_{x} \in D_{in}, \exists! c_{y} \in C, \exists! i_{z} \in I: (p_{x},c_{y},i_{z}) \in I_{seg}`$. This is the case when each labeled pixel is associated with exactly one class and exactly one instance of that class.
+- Multi-class multi-instance segmentation when $`\exists p_{x} \in D_{in}, \exists c_{1},c_{2}, ... c_{c} \in C, \exists i_{1},i_{2},... i_{i} \in I : (p_{x},c_{1},i_{1}),(p_{x},c_{1},i_{2})... (p_{x},c_{c},i_{i}) \in I_{seg}`$. This is the case when each labeled pixel may be associated with more than one class and with more than one instance of those classes.
 
 
 > **NOTE**: Starting from this general definition, all possible particular cases, permutations, or ways to construct semantic and instance segmentation labeling can be covered.
 
 
-_Related topics_
+<ins>Related topics</ins>
 
 
-- Semantic segmentation schema
-- Semantic segmentation examples
+- [Semantic segmentation schema](07-multi-sensor-data-labeling.md#sec-3f303678-e799-4624-8eb6-fd39d681dc36)
+- [Semantic segmentation examples](07-multi-sensor-data-labeling.md#sec-ba6ba4a0-9887-46bd-9fba-506f31a08295)

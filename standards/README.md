@@ -17,7 +17,7 @@ All ASAM OpenX standards included here are distributed under ASAM's unrestricted
 docs/specs/references/
 ├── README.md                          # This file
 ├── asam-openodd/                      # ASAM OpenODD® v1.0.0 (2025-04-03)
-├── asam-openlabel/                    # ASAM OpenLABEL v1.0.0
+├── asam-openlabel/                    # ASAM OpenLABEL v1.0.0 (2021-11-12)
 ├── asam-opendrive/                    # ASAM OpenDRIVE® v1.9.0 (2026-05-08)
 ├── asam-openscenario-dsl/             # ASAM OpenSCENARIO® DSL v2.2.0 (2026-03-19)
 ├── asam-osi/                          # ASAM OSI (Open Simulation Interface)
@@ -32,7 +32,7 @@ docs/specs/references/
 | Directory | Standard | Version | Organization | License | Source URL |
 |-----------|----------|---------|--------------|---------|-----------|
 | `asam-openodd/` | ASAM OpenODD® | v1.0.0 (2025-04-03) | ASAM e.V. | Unrestricted | [Spec](https://publications.pages.asam.net/standards/ASAM_OpenODD/ASAM_OpenODD/latest/specification/index.html) |
-| `asam-openlabel/` | ASAM OpenLABEL | v1.0.0 | ASAM e.V. | Unrestricted | [Spec](https://www.asam.net/standards/detail/openlabel/) |
+| `asam-openlabel/` | ASAM OpenLABEL | v1.0.0 (2021-11-12) | ASAM e.V. | Unrestricted | [Spec](https://www.asam.net/standards/detail/openlabel/) |
 | `asam-opendrive/` | ASAM OpenDRIVE® | v1.9.0 (2026-05-08) | ASAM e.V. | Unrestricted | [Spec](https://publications.pages.asam.net/standards/ASAM_OpenDRIVE/ASAM_OpenDRIVE_Specification/latest/specification/index.html) |
 | `asam-openscenario-dsl/` | ASAM OpenSCENARIO® DSL | v2.2.0 (2026-03-19) | ASAM e.V. | Unrestricted | [Spec](https://publications.pages.asam.net/standards/ASAM_OpenSCENARIO/ASAM_OpenSCENARIO_DSL/latest/index.html) |
 | `asam-osi/` | ASAM OSI | v3.7+ | ASAM e.V. | MPL-2.0 | [GitHub](https://github.com/OpenSimulationInterface/open-simulation-interface) |
@@ -44,7 +44,7 @@ docs/specs/references/
 ## Download Date
 
 - **ASAM OpenODD®**: 2026-05-19
-- **ASAM OpenLABEL**: 2026-05-19
+- **ASAM OpenLABEL**: 2026-12-04
 - **ASAM OpenDRIVE®**: 2026-05-19
 - **ASAM OpenSCENARIO® DSL**: 2026-05-19
 - **ASAM OSI**: 2026-05-19
@@ -87,7 +87,8 @@ slots:
 
 To refresh a spec after a new version release:
 
-1. Re-download the relevant chapters from the source URL
+1. Re-download the relevant chapters from the source URL. OpenLABEL comes from ASAM's release
+   files instead. See [asam-openlabel/DELIVERABLES.md](asam-openlabel/DELIVERABLES.md)
 2. Update the version and download date in this README
 3. Update any LinkML schema references that cite changed section numbers
 

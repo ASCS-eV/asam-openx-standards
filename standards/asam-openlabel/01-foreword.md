@@ -2,8 +2,8 @@
 
 - **Source**: ASAM_OpenLABEL_BS_V1-0-0.html
 - **Version**: v1.0.0
-- **Date**: November 9, 2021
-- **License**: Restricted distribution (ASAM e.V. member access)
+- **Date**: 2021-11-12
+- **License**: Unrestricted distribution (ASAM e.V.)
 
 ---
 

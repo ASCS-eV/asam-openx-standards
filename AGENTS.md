@@ -143,9 +143,9 @@ identifiers at all, so it cannot be grepped by type name. Prefer the model, or t
 | Scenario structure | `asam-openscenario-dsl/02-*` through `05-*` | Domain model, actions, triggers |
 | Tagging model & semantics | `asam-openlabel/08-scenario-tagging.md` | Full tagging spec: ontology, subsets, values, use cases |
 | Label taxonomy | `asam-openlabel/09-references.md` | Complete JSON schema class reference |
-| OpenLABEL ontology (source) | `asam-openlabel/Source/ontologies/` | Original scenario tagging ontology (Turtle) |
-| OpenLABEL JSON schema | `asam-openlabel/Source/openlabel_json_schema-v1.0.0.json` | Full JSON schema (draft-07) |
-| OpenLABEL examples | `asam-openlabel/Source/examples/` | 10 annotation examples |
+| OpenLABEL ontology | `asam-openlabel/ontologies/openlabel_ontology_scenario_tags.ttl` | Scenario tagging ontology (Turtle), byte-exact |
+| OpenLABEL JSON schema | `asam-openlabel/schema/openlabel_json_schema.json` | Annotation schema (draft-07), byte-exact |
+| OpenLABEL examples | `asam-openlabel/examples/` | 10 annotation examples |
 
 ### Material / Environment
 
@@ -174,7 +174,7 @@ grep -i "boundary\|subset\|tagging value" standards/asam-openlabel/08-scenario-t
 
 ### Find OpenLABEL ontology class hierarchy
 ```bash
-grep "rdfs:subClassOf" standards/asam-openlabel/Source/ontologies/openlabel_ontology_scenario_tags.ttl
+grep "rdfs:subClassOf" standards/asam-openlabel/ontologies/openlabel_ontology_scenario_tags.ttl
 ```
 
 ### Check version history (introduced/deprecated)
@@ -228,7 +228,8 @@ scripts/
 ├── xsd_content_model.py            # the content-model comparison oracle
 ├── check_toolchain_lock.py         # static: lock <-> provenance consistency (runs in CI)
 ├── check_canonical.py              # committed artifacts are in RDFC-1.0 canonical form
-└── download_asam_specs.py          # refreshes the markdown reference library
+├── download_asam_specs.py          # refreshes the markdown reference library
+└── import_openlabel_release.py     # imports the OpenLABEL release zip, see its DELIVERABLES.md
 
 standards/
 ├── asam-opendrive/          # 95 chapters — road network format (v1.9.0)
@@ -245,7 +246,7 @@ standards/
 ├── asam-openscenario-dsl/   # 59 chapters — scenario language (v2.2.0)
 ├── asam-openodd/            # 62 chapters — operational design domain (v1.0.0)
 ├── asam-openmaterial-3d/    # 27 chapters — material/geometry (BS 1.0.0)
-├── asam-openlabel/          # 13 chapters + Source/ — labeling & tagging (v1.0.0)
+├── asam-openlabel/          # 13 chapters — labeling & tagging (v1.0.0), full release, checked against SHA256SUMS
 ├── asam-osi/                # 1 file — open simulation interface
 ├── asam-opencrg/            # 1 file — road surface profiles
 ├── asam-traffic-participants/ # 1 file — road user types
@@ -279,8 +280,8 @@ must be byte-reproducible and so needs the exact locked JDK — but it does buil
 to measure the gap against ASAM's normative schemas
 ([`measure-gap.yml`](.github/workflows/measure-gap.yml)). The other workflows verify canonical
 form, lock/provenance consistency, the recorded serialization versions, the self-tests of the
-lock and content-model oracles, and the checksums of the committed models, ASAM's schemas and
-the EA projects.
+lock and content-model oracles, the checksums of the committed models, ASAM's schemas and
+the EA projects, and the OpenLABEL files against `SHA256SUMS` and the importer's output.
 
 ## Ontology ↔ Standard Mapping
 

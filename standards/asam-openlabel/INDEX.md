@@ -1,49 +1,41 @@
 # ASAM OpenLABEL® v1.0.0 — Chapter Index
 
-> **Version**: v1.0.0 (November 9, 2021)
-> **License**: Restricted distribution (ASAM e.V.)
-> **Files**: 13 chapters (extracted from HTML specification)
+> **Version**: v1.0.0 (2021-11-12)
+> **License**: Unrestricted distribution (ASAM e.V.)
+> **Files**: 13 chapters, converted from the specification HTML by
+> `scripts/import_openlabel_release.py`. See [DELIVERABLES.md](DELIVERABLES.md)
 
 ## Chapters
 
 | # | File | Title |
 |---|------|-------|
-| 1 | [00-preamble.md](00-preamble.md) | Preamble (0.6 KB) |
-| 2 | [01-foreword.md](01-foreword.md) | 1. Foreword (1.1 KB) |
-| 3 | [02-introduction.md](02-introduction.md) | 2. Introduction (11.9 KB) |
-| 4 | [03-scope.md](03-scope.md) | 3. Scope (2.6 KB) |
-| 5 | [04-normative-references.md](04-normative-references.md) | 4. Normative references (0.7 KB) |
-| 6 | [05-terms-and-definitions.md](05-terms-and-definitions.md) | 5. Terms and definitions (4.2 KB) |
-| 7 | [06-conceptual-overview.md](06-conceptual-overview.md) | 6. Conceptual overview (27.9 KB) |
-| 8 | [07-multi-sensor-data-labeling.md](07-multi-sensor-data-labeling.md) | 7. Multi-sensor data labeling (124.7 KB) |
-| 9 | [08-scenario-tagging.md](08-scenario-tagging.md) | 8. Scenario tagging (57.1 KB) |
-| 10 | [09-references.md](09-references.md) | 9. References (46.8 KB) |
-| 11 | [10-list-of-figures.md](10-list-of-figures.md) | 10. List of figures (6.3 KB) |
-| 12 | [11-list-of-tables.md](11-list-of-tables.md) | 11. List of tables (3.4 KB) |
-| 13 | [12-bibliography.md](12-bibliography.md) | Bibliography (1.9 KB) |
+| 1 | [00-preamble.md](00-preamble.md) | Preamble |
+| 2 | [01-foreword.md](01-foreword.md) | 1. Foreword |
+| 3 | [02-introduction.md](02-introduction.md) | 2. Introduction |
+| 4 | [03-scope.md](03-scope.md) | 3. Scope |
+| 5 | [04-normative-references.md](04-normative-references.md) | 4. Normative references |
+| 6 | [05-terms-and-definitions.md](05-terms-and-definitions.md) | 5. Terms and definitions |
+| 7 | [06-conceptual-overview.md](06-conceptual-overview.md) | 6. Conceptual overview |
+| 8 | [07-multi-sensor-data-labeling.md](07-multi-sensor-data-labeling.md) | 7. Multi-sensor data labeling |
+| 9 | [08-scenario-tagging.md](08-scenario-tagging.md) | 8. Scenario tagging |
+| 10 | [09-references.md](09-references.md) | 9. References |
+| 11 | [10-list-of-figures.md](10-list-of-figures.md) | 10. List of figures |
+| 12 | [11-list-of-tables.md](11-list-of-tables.md) | 11. List of tables |
+| 13 | [12-bibliography.md](12-bibliography.md) | Bibliography |
 
-## Source Material
-
-### Tracked Normative Deliverables
-
-Machine-readable normative deliverables are tracked in this repository:
+## Release files
 
 | Path | Description |
 |------|-------------|
-| [`ontologies/openlabel_ontology_scenario_tags.ttl`](ontologies/openlabel_ontology_scenario_tags.ttl) | Scenario tagging ontology (1357 lines, RDF Turtle) |
-| [`schema/openlabel_json_schema.json`](schema/openlabel_json_schema.json) | Complete JSON Schema (draft-07, 88 KB) |
-| [`schema/openlabel_json_schema-v1.0.0.json`](schema/openlabel_json_schema-v1.0.0.json) | Versioned JSON Schema copy |
+| [`ontologies/openlabel_ontology_scenario_tags.ttl`](ontologies/openlabel_ontology_scenario_tags.ttl) | Scenario tagging ontology (RDF Turtle, 243 classes, 33 properties) |
+| [`schema/openlabel_json_schema.json`](schema/openlabel_json_schema.json) | Annotation schema (JSON Schema draft-07, 46 definitions) |
 | [`examples/`](examples/) | 10 annotation examples (bbox, cuboid, poly2d, point cloud) |
-| [`DELIVERABLES.md`](DELIVERABLES.md) | Deliverables manifest |
-
-### Restricted Source Material (gitignored)
-
-The `Source/` directory contains the original ASAM deliverables (not tracked):
-
-| Path | Description |
-|------|-------------|
-| `Source/specification/ASAM_OpenLABEL_BS_V1-0-0.html` | Full HTML specification (12.6 MB, self-contained) |
-| `Source/release_presentation/` | Release presentation (PDF) |
+| [`figures/`](figures/) | The 120 figures of the specification, numbered as in the text |
+| [`specification/ASAM_OpenLABEL_BS_V1-0-0.html`](specification/ASAM_OpenLABEL_BS_V1-0-0.html) | The specification as ASAM published it, stored in Git LFS |
+| [`release_presentation/`](release_presentation/) | Release slides (PDF), ASAM's public copy |
+| [`README.txt`](README.txt) | ASAM's list of the deliverables |
+| [`SHA256SUMS`](SHA256SUMS) | The SHA-256 hash of each of the 15 release files |
+| [`DELIVERABLES.md`](DELIVERABLES.md) | Provenance, update procedure and errata |
 
 ## Key Sections for ENVITED-X Ontology Work
 
@@ -54,4 +46,5 @@ The `Source/` directory contains the original ASAM deliverables (not tracked):
 | JSON schema structure | `07-multi-sensor-data-labeling.md` | Full annotation schema details |
 | Ontology format | `08-scenario-tagging.md` §8.6 | How ontologies are referenced |
 | Terms/definitions | `05-terms-and-definitions.md` | Normative definitions |
-| Class reference | `09-references.md` | Complete ontology class listing |
+| JSON schema reference | `09-references.md` | Every schema class with its properties |
+| Tag classes | `ontologies/openlabel_ontology_scenario_tags.ttl` | 243 tag classes and 33 properties. All but one class and four properties have a label and a comment |

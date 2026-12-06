@@ -2,12 +2,12 @@
 
 - **Source**: ASAM_OpenLABEL_BS_V1-0-0.html
 - **Version**: v1.0.0
-- **Date**: November 9, 2021
-- **License**: Restricted distribution (ASAM e.V. member access)
+- **Date**: 2021-11-12
+- **License**: Unrestricted distribution (ASAM e.V.)
 
 ---
 
-## 7. Multi-sensor data labeling
+## <a id="top-189cec98-56ed-4d52-b015-fa96db2915f2"></a>7. Multi-sensor data labeling
 
 
 ### 7.1. Introduction
@@ -29,18 +29,18 @@ This chapter covers multi-sensor data labeling in detail, including the followin
 - Provide examples that show how to utilize the schema to produce valid annotation instances in relevant specific cases.
 
 
-_Related deliverables_
+<ins>Related deliverables</ins>
 
 
-- openlabel_json_schema.json
+- [openlabel_json_schema.json](https://openlabel.asam.net/V1-0-0/schema/openlabel_json_schema.json)
 
 
-_Related topics_
+<ins>Related topics</ins>
 
 
-- Introduction
-- Scope
-- Conceptual overview
+- [Introduction](02-introduction.md#top-a22b146f-185f-4e6c-9de3-56c4e241c20c)
+- [Scope](03-scope.md#top-ce564081-e363-48f8-a1d4-99b401282eb7)
+- [Conceptual overview](06-conceptual-overview.md#top-c73c3376-7628-4190-ab79-0e407310822f)
 
 
 #### 7.1.1. Raw data sources for multi-sensor data labeling
@@ -60,7 +60,7 @@ Examples for raw data sources:
 The annotation schema defines the structure of annotations, data types, and conventions needed to unambiguously interpret the annotations. The annotation data format specifies how the annotation data is encoded for storage in computer files.
 
 
-The annotation schema is described and formatted as a JSON schema. It defines the shape which valid JSON annotation instances shall conform to. The structure of the ASAM OpenLABEL annotation schema is serialized in the [ASAM OpenLABEL JSON schema file](https://openlabel.asam.net/V1-0-0/schema/openlabel_json_schema.json). The annotation schema itself conforms to the JSON schema Draft 7 specification [13].
+The annotation schema is described and formatted as a JSON schema. It defines the shape which valid JSON annotation instances shall conform to. The structure of the ASAM OpenLABEL annotation schema is serialized in the [ASAM OpenLABEL JSON schema file](https://openlabel.asam.net/V1-0-0/schema/openlabel_json_schema.json). The annotation schema itself conforms to the JSON schema Draft 7 specification [[13](12-bibliography.md#json)].
 
 
 The annotation schema of ASAM OpenLABEL addresses the following general features related to multi-sensor data labeling:
@@ -82,12 +82,12 @@ The annotation schema of ASAM OpenLABEL addresses the following general features
 The annotation schema defines three main characteristic aspects of annotation data:
 
 
-- Structure: How data is organized, using hierarchies and key-value dictionaries.
-- Types: Primitive data types for key-value items.
-- Conventions: Documented interpretation of data values.
+- **Structure**: How data is organized, using hierarchies and key-value dictionaries.
+- **Types**: Primitive data types for key-value items.
+- **Conventions**: Documented interpretation of data values.
 
 
-The annotation schema for multi-sensor data labeling follows the same principles of the annotation schema for scenario tagging, meaning JSON and JSON schema, as described in chapter Scenario tagging.
+The annotation schema for multi-sensor data labeling follows the same principles of the annotation schema for scenario tagging, meaning JSON and JSON schema, as described in chapter [Scenario tagging](08-scenario-tagging.md#top-403cdd8e-a755-4fef-9026-8e52bb3d7a28).
 
 
 ### 7.3. Structure
@@ -99,7 +99,7 @@ The ASAM OpenLABEL annotation schema for multi-sensor data labeling is structure
 Any ASAM OpenLABEL JSON data shall have a root key named `openlabel.` Its value is a dictionary containing the rest of the structure as described in the next sections. The version of the schema shall be defined inside the `metadata` structure, using the key `schema_version`. All other entries are optional.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -116,7 +116,7 @@ _JSON example_
 The following example shows a JSON payload corresponding to the first level items inside the root `openlabel` value, which are related to multi-sensor data labeling.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -145,27 +145,27 @@ For multi-sensor data labeling, the ASAM OpenLABEL structure defines dictionarie
 Supporting structures define the following:
 
 
-- ontologies that are used.
-- External resources to enable linked data.
-- coordinate_systems to explicitly specify how to transform data.
-- streams which contain information on the data being labeled, for example, sensor information, such as intrinsic calibration parameters of cameras.
+- `ontologies` that are used.
+- External `resources` to enable linked data.
+- `coordinate_systems` to explicitly specify how to transform data.
+- `streams` which contain information on the data being labeled, for example, sensor information, such as intrinsic calibration parameters of cameras.
 
 
 In case time-information is needed, for example, for labeling video sequences, the item `frames` contains a dictionary of containers at frame level. `frame_intervals` summarize the frame intervals that contain information for this ASAM OpenLABEL annotation file.
 
-[Image: fig openlabel format labeling.drawio]
+<a id="fig-78f98af8-dedb-4aa6-a604-89617f5ff7f1"></a>![fig openlabel format labeling.drawio](figures/figure-014.svg)
 
 *Figure 14. ASAM OpenLABEL labeling structure*
 
 
-Figure 14 shows the ASAM OpenLABEL data structure for multi-sensor data labeling.
+[Figure 14](#fig-78f98af8-dedb-4aa6-a604-89617f5ff7f1) shows the ASAM OpenLABEL data structure for multi-sensor data labeling.
 
-[Image: fig openlabel format frames.drawio]
+<a id="fig-8ab94a4d-9869-4a9e-ac4d-ed6876cac377"></a>![fig openlabel format frames.drawio](figures/figure-015.svg)
 
 *Figure 15. ASAM OpenLABEL frame structure*
 
 
-Figure 15 shows the structure of the `frame` value. Its structure is similar to the `openlabel` value as it contains dictionaries for the elements, meaning `objects`, `actions`, `events`, `contexts`, and `relations`. Only the dynamic information inside them is detailed.
+[Figure 15](#fig-8ab94a4d-9869-4a9e-ac4d-ed6876cac377) shows the structure of the `frame` value. Its structure is similar to the `openlabel` value as it contains dictionaries for the elements, meaning `objects`, `actions`, `events`, `contexts`, and `relations`. Only the dynamic information inside them is detailed.
 
 
 In addition, `frame_properties` may contain information about timestamping details, or transforms of specific coordinate systems and other stream properties.
@@ -173,19 +173,19 @@ In addition, `frame_properties` may contain information about timestamping detai
 
 Annotation data is stored as element data, for example, `object_data`, which each element may contain in the form of arrays of structures, organized per data type.
 
-[Image: fig openlabel format attributes generic.drawio]
+<a id="fig-cd03d203-873e-4633-b752-87e70286bd94"></a>![fig openlabel format attributes generic.drawio](figures/figure-016.svg)
 
 *Figure 16. ASAM OpenLABEL attributes*
 
 
-Figure 16 shows the structure of generic attributes (see Data types (generic)).
+[Figure 16](#fig-cd03d203-873e-4633-b752-87e70286bd94) shows the structure of generic attributes (see [Data types (generic)](08-scenario-tagging.md#top-c2f490cc-8030-4b34-a927-49f7011a0984)).
 
-[Image: fig openlabel format attributes geometric.drawio]
+<a id="fig-b58bbf8f-47f7-4376-876d-932b0d9c8d7b"></a>![fig openlabel format attributes geometric.drawio](figures/figure-017.svg)
 
 *Figure 17. ASAM OpenLABEL geometric attributes*
 
 
-Figure 17 shows the structure of the geometric attributes (see Data types (geometric)).
+[Figure 17](#fig-b58bbf8f-47f7-4376-876d-932b0d9c8d7b) shows the structure of the geometric attributes (see [Data types (geometric)](#top-6e2b9ca6-c0f5-4204-b869-97ee9dd222f5)).
 
 
 ### 7.4. Elements
@@ -194,30 +194,33 @@ Figure 17 shows the structure of the geometric attributes (see Data types (geome
 `objects`, `actions`, `events`, `contexts`, and `relations` are elements. These structures share similar properties in terms of attributes, types, and hierarchies.
 
 
-- objects: A structure to represent information about physical entities in scenes. Examples of objects are pedestrians, cars, the ego-vehicle, traffic signs, lane markings, building, and trees.
-- actions: A description of semantically meaningful acts being done. They may be defined for several frame intervals, similar to objects, for example, isWalking.
-- events: Instants in time which have semantic load. events may trigger other events or actions, for example, startsWalking.
-- contexts: Other descriptive information about the scene that contains no spatial or temporal information and therefore is not targeted by actions or events, for example: properties of the scene, such as Urban or Highway. weather conditions, such as Sunny or Cloudy. general information about the location, such as Germany or Spain.
+- `objects`: A structure to represent information about physical entities in scenes. Examples of `objects` are pedestrians, cars, the ego-vehicle, traffic signs, lane markings, building, and trees.
+- `actions`: A description of semantically meaningful acts being done. They may be defined for several frame intervals, similar to `objects`, for example, `isWalking`.
+- `events`: Instants in time which have semantic load. `events` may trigger other `events` or `actions`, for example, `startsWalking`.
+- `contexts`: Other descriptive information about the scene that contains no spatial or temporal information and therefore is not targeted by `actions` or `events`, for example:
+  - properties of the scene, such as `Urban` or `Highway`.
+  - weather conditions, such as `Sunny` or `Cloudy`.
+  - general information about the location, such as `Germany` or `Spain`.
 
 
-_Attributes_
+<ins>Attributes</ins>
 
 
-- uid: A unique identifier that determines the identity of the element. It can be a simple unsigned integer (from 0 upwards, for example 0) or a Universal Unique Identifier (UUID) of 32 hexadecimal characters, for example 123e4567-e89b-12d3-a456-426614174000. uid may not be sequential nor start at 0, which is useful for preserving identifiers from other label files.
-- name: A friendly identifier of the element, is not unique but employed by human users to rapidly identify elements in the scene, for example, Peter.
-- type: A semantic type of the element. It determines which class the element belongs to, for example, Car, Running, see Ontologies.
+- `uid`: A unique identifier that determines the identity of the element. It can be a simple unsigned integer (from 0 upwards, for example `0`) or a Universal Unique Identifier (UUID) of 32 hexadecimal characters, for example `123e4567-e89b-12d3-a456-426614174000`. `uid` may not be sequential nor start at 0, which is useful for preserving identifiers from other label files.
+- `name`: A friendly identifier of the element, is not unique but employed by human users to rapidly identify elements in the scene, for example, `Peter`.
+- `type`: A semantic type of the element. It determines which class the element belongs to, for example, `Car`, `Running`, see [Ontologies](#sec-8f392de0-cb30-4757-94f2-da5f3e84cedd).
 
 
 Optionally, elements may also have the following items:
 
 
-- ontology_uid: A string identifier of the ontology which contains the definition of the type of the element (see Ontologies).
-- Element data, for example object_data: Container of static information about the object (see Data types (geometric)).
-- Element data pointers, for example, object_data_pointers: Pointers to element data at frames (see Frames).
-- frame_intervals: An array of frame intervals where the element exists.
+- `ontology_uid`: A string identifier of the ontology which contains the definition of the `type` of the element (see [Ontologies](#sec-8f392de0-cb30-4757-94f2-da5f3e84cedd)).
+- Element data, for example `object_data`: Container of static information about the object (see [Data types (geometric)](#top-6e2b9ca6-c0f5-4204-b869-97ee9dd222f5)).
+- Element data pointers, for example, `object_data_pointers`: Pointers to element data at frames (see [Frames](#sec-bc6cbe52-ecc9-403b-9c38-0a7d71ca8a31)).
+- `frame_intervals`: An array of frame intervals where the element exists.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -240,32 +243,33 @@ _JSON example_
 The example shows a sample `object` with the mandatory items `name` and `type`.
 
 
-> **NOTE**: JSON only permits keys to be strings. Therefore, the integer unique identifiers shall be stringified: 0. However, carefully written APIs can parse JSON strings into integers for better access efficiency and sorting capabilities.
+> **NOTE**: JSON only permits keys to be strings. Therefore, the integer unique identifiers shall be stringified: `0`. However, carefully written APIs can parse JSON strings into integers for better access efficiency and sorting capabilities.
 
 
-_Rules_
+<ins>Rules</ins>
 
 
-- All elements shall have a uid as key.
-- The uid shall be unique for each element type.
+- All elements shall have a `uid` as key.
+- The `uid` shall be unique for each element type.
 - Each element type (action, object, event, context, and relation) may have its own list of unique identifiers.
-- All elements shall have a type.
-- All elements shall have a name. The entry can be left empty as they are not used to index the elements.
+- All elements shall have a `type`.
+- All elements shall have a `name`. The entry can be left empty as they are not used to index the elements.
 
 
-#### 7.4.1. Element data
+#### <a id="sec-917dfab4-81d4-425e-9bdf-67f75369f3af"></a>7.4.1. Element data
 
 
-The main mechanism to add information about an element is to define element data, using the data types defined in Data types (geometric). Element data can be added statically or dynamically.
+The main mechanism to add information about an element is to define element data, using the data types defined in [Data types (geometric)](#top-6e2b9ca6-c0f5-4204-b869-97ee9dd222f5). Element data can be added statically or dynamically.
 
 
-_Rules_
+<ins>Rules</ins>
 
 
-- Static element data shall be added at the element value, under the corresponding key, for example, object_data. Static element data specifies the type of data used, for example, bbox or vec, which becomes the key for an array of such data types in order to have one or more of those data types.
+- Static element data shall be added at the element value, under the corresponding key, for example, `object_data`.\
+  Static element data specifies the type of data used, for example, `bbox` or `vec`, which becomes the key for an array of such data types in order to have one or more of those data types.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -298,17 +302,17 @@ _JSON example_
 The example shows a single `object` of type `Pedestrian` with two `bbox` items, one to describe the `body` and the other for the `head`.
 
 
-_Rules_
+<ins>Rules</ins>
 
 
-- Dynamic element data shall be added similarly, but inside the corresponding frame (see Frames).
-- Element data may be nested inside other element data as attributes.
+- Dynamic element data shall be added similarly, but inside the corresponding `frame` (see [Frames](#sec-bc6cbe52-ecc9-403b-9c38-0a7d71ca8a31)).
+- Element data may be nested inside other element data as `attributes`.
 
 
-> **NOTE**: Only non-geometrical element data types can be nested (see Data types (geometric)).
+> **NOTE**: Only non-geometrical element data types can be nested (see [Data types (geometric)](#top-6e2b9ca6-c0f5-4204-b869-97ee9dd222f5)).
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -355,13 +359,13 @@ The example shows `string` and `num` attributes added to a `bbox`.
 #### 7.4.2. Universal Unique Identifiers (UUID)
 
 
-UUIDs in this specification are derived by using RFC 4122 [16].
+UUIDs in this specification are derived by using RFC 4122 [[16](12-bibliography.md#rfc4122)].
 
 
 When using UUIDs, the keys are substituted by 32 hexadecimal character strings.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -384,20 +388,22 @@ _JSON example_
 The example shows that the key identifier of an `object` is a string containing 32 hexadecimal characters following the UUID convention.
 
 
-### 7.5. Frames
+### <a id="sec-bc6cbe52-ecc9-403b-9c38-0a7d71ca8a31"></a>7.5. Frames
 
 
 In `frames` all dynamic (temporal) information of the annotations shall be specified at frame level. Each frame is indexed within the ASAM OpenLABEL JSON data with an integer number.
 
 
-The frame number is a ASAM OpenLABEL identifier of a certain instant in time. Properties of the frame can be specified to match specific timestamps or frame indexes in video sequences (see Frame properties).
+The frame number is a ASAM OpenLABEL identifier of a certain instant in time. Properties of the frame can be specified to match specific timestamps or frame indexes in video sequences (see [Frame properties](#sec-d62fa944-0f3c-4c85-a157-d93e1f6751d8)).
 
 
-> **NOTE**: In multi-stream annotation data, a frame may represent several time instants as sensor data might not be perfectly aligned (see Synchronization).
+> **NOTE**: In multi-stream annotation data, a frame may represent several time instants as sensor data might not be perfectly aligned (see [Synchronization](#sec-80744d4f-cd81-4c77-a2c3-a1bc17018f04)).
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-bbb4ad22-e46b-41b8-a5bf-525768b6e59c"></a>
 
 ```
 frame
@@ -407,24 +413,25 @@ frame
 A frame is a container of dynamic, timewise, information.
 
 
-| Additional properties: | false |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | false |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-bbb4ad22-e46b-41b8-a5bf-525768b6e59c"></a>![Diagram](figures/figure-018.svg)
 
 *Figure 18. Diagram of the frame class*
 
 
-*Table 6. Properties of the frame class*
+*<a id="tab-c9adc9e0-9c01-44c2-b539-05379515bc08"></a>Table 6. Properties of the frame class*
 
 | Name | Type | Additional properties | Reference | Description |
 | --- | --- | --- | --- | --- |
-| actions | object | false | #/definitions/action_data | This is a JSON object that contains dynamic information on OpenLABEL actions. Action keys are strings containing numerical UIDs or 32 bytes UUIDs. Action values may contain an "action_data" JSON object. |
-| contexts | object | false | #/definitions/context_data | This is a JSON object that contains dynamic information on OpenLABEL contexts. Context keys are strings containing numerical UIDs or 32 bytes UUIDs. Context values may contain a "context_data" JSON object. |
-| events | object | false | #/definitions/event_data | This is a JSON object that contains dynamic information on OpenLABEL events. Event keys are strings containing numerical UIDs or 32 bytes UUIDs. Event values may contain an "event_data" JSON object. |
-| frame_properties | object | true | #/definitions/stream | This is a JSON object which contains information about this frame. |
-| objects | object | false | #/definitions/object_data | This is a JSON object that contains dynamic information on OpenLABEL objects. Object keys are strings containing numerical UIDs or 32 bytes UUIDs. Object values may contain an "object_data" JSON object. |
+| [actions](09-references.md#top-ecb7e8f1-53db-416c-ae00-583307a969ed) | object | false | #/definitions/action_data | This is a JSON object that contains dynamic information on OpenLABEL actions. Action keys are strings containing numerical UIDs or 32 bytes UUIDs. Action values may contain an "action_data" JSON object. |
+| [contexts](09-references.md#top-bb372eba-7350-49c7-aa21-e27af001f979) | object | false | #/definitions/context_data | This is a JSON object that contains dynamic information on OpenLABEL contexts. Context keys are strings containing numerical UIDs or 32 bytes UUIDs. Context values may contain a "context_data" JSON object. |
+| [events](09-references.md#top-d855d9fd-f437-4b43-af48-192959ef8563) | object | false | #/definitions/event_data | This is a JSON object that contains dynamic information on OpenLABEL events. Event keys are strings containing numerical UIDs or 32 bytes UUIDs. Event values may contain an "event_data" JSON object. |
+| [frame_properties](#top-2ec681d5-3708-447e-9155-8fbdd78b2cf6) | object | true | #/definitions/stream | This is a JSON object which contains information about this frame. |
+| [objects](09-references.md#top-f3db0e61-bda7-4123-8c4f-bfdfa441538a) | object | false | #/definitions/object_data | This is a JSON object that contains dynamic information on OpenLABEL objects. Object keys are strings containing numerical UIDs or 32 bytes UUIDs. Object values may contain an "object_data" JSON object. |
 | relations | object | false |  | This is a JSON object that contains dynamic information of OpenLABEL relations. Relation keys are strings containing numerical UIDs or 32 bytes UUIDs. Relation values are empty. The presence of a key-value relation pair indicates the specified relation exists in this frame. |
 
 
@@ -434,8 +441,10 @@ A frame is a container of dynamic, timewise, information.
 The `frame_intervals` key defines the array of frame intervals for which the ASAM OpenLABEL JSON data contains information.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-823a028e-58a1-4a8a-ab38-10419a947850"></a>
 
 ```
 frame_interval
@@ -445,16 +454,17 @@ frame_interval
 A frame interval defines a starting and ending frame number as a closed interval. That means the interval includes the limit frame numbers.
 
 
-| Additional properties: | false |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | false |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-823a028e-58a1-4a8a-ab38-10419a947850"></a>![Diagram](figures/figure-019.svg)
 
 *Figure 19. Diagram of the frame interval class*
 
 
-*Table 7. Properties of the frame interval class*
+*<a id="tab-d764cd6f-b2ee-4f5d-8985-cc315d5e8329"></a>Table 7. Properties of the frame interval class*
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -462,7 +472,7 @@ A frame interval defines a starting and ending frame number as a closed interval
 | frame_start | integer | Initial frame number of the interval. |
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -498,7 +508,7 @@ The example shows `frames` indexed as `0`, `1`, `5`, `6`, and `7`. The `frame_in
 Inside each `frame`, dynamic information about elements may be included, using the same structure defined for elements.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -537,10 +547,10 @@ The example shows an `object` which exists in frames `0` and `1` but has no spec
 If the specific information of the `object` for a given frame is nothing but its existence, then the `object` information at such frame is just a pointer to its unique identifier, as shown in the example above.
 
 
-When frame-specific information is added, it is enclosed as `object_data` inside the corresponding frame and `object` (see Element data).
+When frame-specific information is added, it is enclosed as `object_data` inside the corresponding frame and `object` (see [Element data](#sec-917dfab4-81d4-425e-9bdf-67f75369f3af)).
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -580,14 +590,16 @@ _JSON example_
 The example shows an `object` which exists in `frames` `0` and `1`. The `object` has specific geometric information, for example, a `bbox` named `shape` at frame 0.
 
 
-#### 7.5.2. Element data pointers
+#### <a id="sec-1735fbce-1b3b-453e-85ba-5114719de1a7"></a>7.5.2. Element data pointers
 
 
 Since element data is not indexed by integer unique identifiers, such as elements, the structure defines a mechanism to have an index over each element data by adding element data pointers. For example, `object_data_pointers` within an `object` contain key-value pairs to identify which `object_data` names are used and which are their associated `frame_intervals`.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-ef79c39a-cd1d-471c-b1e2-f0ad60947ed3"></a>
 
 ```
 element_data_pointers
@@ -597,16 +609,17 @@ element_data_pointers
 This is a JSON object which contains OpenLABEL element data pointers. Element data pointer keys shall be the "name" of the element data this pointer points to.
 
 
-| Additional properties: | false |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | false |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-ef79c39a-cd1d-471c-b1e2-f0ad60947ed3"></a>![Diagram](figures/figure-020.svg)
 
 *Figure 20. Diagram of the element data pointers class*
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -658,18 +671,18 @@ The example shows that the pointers may refer to static (frame-less, `color` att
 This feature is useful for rapidly retrieving element data information from the ASAM OpenLABEL JSON data, without the need to explore the entire set of frames.
 
 
-#### 7.5.3. Frame properties
+#### <a id="sec-d62fa944-0f3c-4c85-a157-d93e1f6751d8"></a>7.5.3. Frame properties
 
 
 Frame properties may include three types of details about the frame:
 
 
-- timestamp: A relative or absolute time reference that specifies the time instant this frame corresponds to.
-- streams (see Streams): Sensors may have dynamic properties for a certain specific instant, such as intrinsic calibration data or sync details (see Synchronization).
-- transforms: Coordinate systems may have changed their relative position with respect to parent coordinate systems for specific frames (see Coordinate Systems and Transforms).
+- `timestamp`: A relative or absolute time reference that specifies the time instant this frame corresponds to.
+- `streams` (see [Streams](#sec-0c3aa8d0-0340-439f-a45e-4e63c1124b41)): Sensors may have dynamic properties for a certain specific instant, such as intrinsic calibration data or `sync` details (see [Synchronization](#sec-80744d4f-cd81-4c77-a2c3-a1bc17018f04)).
+- `transforms`: Coordinate systems may have changed their relative position with respect to parent coordinate systems for specific frames (see [Coordinate Systems](#sec-b81b2b4e-b174-4aad-baec-cc43fbf2eaa9) and [Transforms](#sec-34bf28cd-e8aa-4349-9aa1-05855063ce9c)).
 
 
-_Class_
+<ins>Class</ins>
 
 
 ```
@@ -680,11 +693,12 @@ frame
 A frame is a container of dynamic, timewise, information.
 
 
-| Additional properties: | false |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | false |
+| **Type:** | object |
 
-[Image: Diagram]
+![Diagram](figures/figure-021.svg)
 
 *Figure 21. Diagram of the frame class*
 
@@ -693,15 +707,15 @@ A frame is a container of dynamic, timewise, information.
 
 | Name | Type | Additional properties | Reference | Description |
 | --- | --- | --- | --- | --- |
-| actions | object | false | #/definitions/action_data | This is a JSON object that contains dynamic information on OpenLABEL actions. Action keys are strings containing numerical UIDs or 32 bytes UUIDs. Action values may contain an "action_data" JSON object. |
-| contexts | object | false | #/definitions/context_data | This is a JSON object that contains dynamic information on OpenLABEL contexts. Context keys are strings containing numerical UIDs or 32 bytes UUIDs. Context values may contain a "context_data" JSON object. |
-| events | object | false | #/definitions/event_data | This is a JSON object that contains dynamic information on OpenLABEL events. Event keys are strings containing numerical UIDs or 32 bytes UUIDs. Event values may contain an "event_data" JSON object. |
-| frame_properties | object | true | #/definitions/stream | This is a JSON object which contains information about this frame. |
-| objects | object | false | #/definitions/object_data | This is a JSON object that contains dynamic information on OpenLABEL objects. Object keys are strings containing numerical UIDs or 32 bytes UUIDs. Object values may contain an "object_data" JSON object. |
+| [actions](09-references.md#top-ecb7e8f1-53db-416c-ae00-583307a969ed) | object | false | #/definitions/action_data | This is a JSON object that contains dynamic information on OpenLABEL actions. Action keys are strings containing numerical UIDs or 32 bytes UUIDs. Action values may contain an "action_data" JSON object. |
+| [contexts](09-references.md#top-bb372eba-7350-49c7-aa21-e27af001f979) | object | false | #/definitions/context_data | This is a JSON object that contains dynamic information on OpenLABEL contexts. Context keys are strings containing numerical UIDs or 32 bytes UUIDs. Context values may contain a "context_data" JSON object. |
+| [events](09-references.md#top-d855d9fd-f437-4b43-af48-192959ef8563) | object | false | #/definitions/event_data | This is a JSON object that contains dynamic information on OpenLABEL events. Event keys are strings containing numerical UIDs or 32 bytes UUIDs. Event values may contain an "event_data" JSON object. |
+| [frame_properties](#top-2ec681d5-3708-447e-9155-8fbdd78b2cf6) | object | true | #/definitions/stream | This is a JSON object which contains information about this frame. |
+| [objects](09-references.md#top-f3db0e61-bda7-4123-8c4f-bfdfa441538a) | object | false | #/definitions/object_data | This is a JSON object that contains dynamic information on OpenLABEL objects. Object keys are strings containing numerical UIDs or 32 bytes UUIDs. Object values may contain an "object_data" JSON object. |
 | relations | object | false |  | This is a JSON object that contains dynamic information of OpenLABEL relations. Relation keys are strings containing numerical UIDs or 32 bytes UUIDs. Relation values are empty. The presence of a key-value relation pair indicates the specified relation exists in this frame. |
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -740,10 +754,10 @@ _JSON example_
 The example shows `frame_properties` of frame 0, containing information about a `timestamp` and some properties specific for frame 0 corresponding to stream `Camera1`.
 
 
-> **NOTE**: The sync field within stream_properties defines the frame number of the stream that corresponds to this frame, along with timestamping information, if needed. This feature is useful for annotating multiple cameras which might not be perfectly aligned. In such cases, frame 0 of the ASAM OpenLABEL JSON data corresponds to frame 0 of the first stream to occur. In this way, frame_stream shall identify which frame of this stream corresponds to the frame in which it is enclosed.
+> **NOTE**: The `sync` field within `stream_properties` defines the frame number of the stream that corresponds to this frame, along with timestamping information, if needed. This feature is useful for annotating multiple cameras which might not be perfectly aligned. In such cases, frame 0 of the ASAM OpenLABEL JSON data corresponds to frame 0 of the first stream to occur. In this way, `frame_stream` shall identify which frame of this stream corresponds to the frame in which it is enclosed.
 
 
-#### 7.5.4. Synchronization
+#### <a id="sec-80744d4f-cd81-4c77-a2c3-a1bc17018f04"></a>7.5.4. Synchronization
 
 
 This section provides detail on the synchronization of multiple `streams` and their time information `frames`.
@@ -775,17 +789,17 @@ The simplest use-case for a stream:
 
 - Nothing needs to be specified, for example, sensor names or timestamps.
 - Frame indexes are integers, starting from 0.
-- master frame index coincides with stream-specific frames index. This means stream-specific frame index is not labeled.
+- **master frame index** coincides with **stream-specific frames index**. This means **stream-specific frame index** is not labeled.
 
-[Image: fig streams one stream.drawio]
+<a id="fig-ace5d96a-5a9e-4591-8de1-8f275430f128"></a>![fig streams one stream.drawio](figures/figure-022.svg)
 
 *Figure 22. One stream*
 
 
-Figure 22 shows a simple timeline where `frames` represent discrete samples of time and are indexed using a **master frame index**.
+[Figure 22](#fig-ace5d96a-5a9e-4591-8de1-8f275430f128) shows a simple timeline where `frames` represent discrete samples of time and are indexed using a **master frame index**.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -808,15 +822,15 @@ The example shows the indexing approach in ASAM OpenLABEL where `frames` are ind
 
 It is possible to define a specific frame numbering for **stream-specific frames** inside the **master frame index**, which always starts from 0. This means that these counts are non-coincident, and this reflects the fact that the stream indexes are discontinuous or start at a certain value.
 
-[Image: fig streams one stream not coincident stream index and frame index.drawio]
+<a id="fig-4093de2e-e717-499d-9eca-5d94c11dffee"></a>![fig streams one stream not coincident stream index and frame index.drawio](figures/figure-023.svg)
 
 *Figure 23. One stream (not coincident stream index and frame index)*
 
 
-Figure 23 shows a simple timeline where the **master frame index** starts at `0` and corresponds to a specific frame index of a stream, starting at `45`.
+[Figure 23](#fig-4093de2e-e717-499d-9eca-5d94c11dffee) shows a simple timeline where the **master frame index** starts at `0` and corresponds to a specific frame index of a stream, starting at `45`.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -846,15 +860,15 @@ The example shows how the **master frame index**, for example, `5`, can be linke
 
 Other properties, such as timestamps, may be added for detailed timing information of each stream frame.
 
-[Image: fig streams one stream with timestamps and other properties.drawio]
+<a id="fig-3146aa67-9ed1-4819-a813-1402c8b33ac5"></a>![fig streams one stream with timestamps and other properties.drawio](figures/figure-024.svg)
 
 *Figure 24. One stream (with timestamps and other properties)*
 
 
-Figure 24 shows a simple timeline with defined `frames` which span over a certain period of time, for example, corresponding to the exposure time of a camera.
+[Figure 24](#fig-3146aa67-9ed1-4819-a813-1402c8b33ac5) shows a simple timeline with defined `frames` which span over a certain period of time, for example, corresponding to the exposure time of a camera.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -887,12 +901,12 @@ Complex labeling examples may include multiple streams, for example, labels that
 
 The **master frame index** coincides with each of the stream indexes. It is fully synchronized.
 
-[Image: fig streams several streams same frequency.drawio]
+<a id="fig-a4401348-0323-488b-9d74-7ab3d8a97b7c"></a>![fig streams several streams same frequency.drawio](figures/figure-025.svg)
 
 *Figure 25. Several steams (same frequency and same start and indexes)*
 
 
-Figure 25 shows two timelines corresponding to two streams, `Camera1` and `Camera2`, with **stream-specific frame indexes** coinciding with the **master frame index**.
+[Figure 25](#fig-a4401348-0323-488b-9d74-7ab3d8a97b7c) shows two timelines corresponding to two streams, `Camera1` and `Camera2`, with **stream-specific frame indexes** coinciding with the **master frame index**.
 
 
 ###### Same frequency and different start and indexes
@@ -900,15 +914,15 @@ Figure 25 shows two timelines corresponding to two streams, `Camera1` and `Camer
 
 It is possible to define **stream indexes** independently to reflect, for example, that one stream is delayed by one frame but still synchronized.
 
-[Image: fig streams several streams same frequency different starts.drawio]
+<a id="fig-5c22b454-fc3e-4593-b14a-de68e2a85856"></a>![fig streams several streams same frequency different starts.drawio](figures/figure-026.svg)
 
 *Figure 26. Several streams (same frequency and different start and indexes)*
 
 
-Figure 26 shows how two different timelines corresponding to two different streams can be shifted so the **stream-specific frame indexes** do not match with the **master frame index**. In the example, the **master frame index** = 1 corresponds to `Camera1` in frame 1 and `Camera2` in frame 80. Note, that in this example, for master frame = 0, there is no information about `Camera2` to represent that this stream started producing information after the stream of `Camera1`.
+[Figure 26](#fig-5c22b454-fc3e-4593-b14a-de68e2a85856) shows how two different timelines corresponding to two different streams can be shifted so the **stream-specific frame indexes** do not match with the **master frame index**. In the example, the **master frame index** = 1 corresponds to `Camera1` in frame 1 and `Camera2` in frame 80. Note, that in this example, for master frame = 0, there is no information about `Camera2` to represent that this stream started producing information after the stream of `Camera1`.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -943,12 +957,12 @@ The example shows how different **stream specific frame indexes** can be defined
 
 Other possible differences in synchronization, for example jitter, may be labeled by embedding timestamping information for each stream frame.
 
-[Image: fig streams several streams jitter.drawio]
+<a id="fig-112530e3-8e70-4770-a6e2-9597563d0b86"></a>![fig streams several streams jitter.drawio](figures/figure-027.svg)
 
 *Figure 27. Several streams containing jitter*
 
 
-Figure 27 shows another use-case where frames do not follow a perfectly periodic sampling rate. This feature can be labeled, adding a jitter variable as a `frame_properties`.
+[Figure 27](#fig-112530e3-8e70-4770-a6e2-9597563d0b86) shows another use-case where frames do not follow a perfectly periodic sampling rate. This feature can be labeled, adding a jitter variable as a `frame_properties`.
 
 
 ###### Same frequency and constant shift
@@ -956,15 +970,15 @@ Figure 27 shows another use-case where frames do not follow a perfectly periodic
 
 If the frame shift is constant, a more compact representation is possible by specifying the shift at root `stream_properties` rather than on each frame, as was shown in the previous examples:
 
-[Image: fig streams several streams constant shift.drawio]
+<a id="fig-8245bce6-8b58-433c-80a7-0dc70b43ad72"></a>![fig streams several streams constant shift.drawio](figures/figure-028.svg)
 
 *Figure 28. Several streams (same frequency and constant shift)*
 
 
-Figure 28 shows a specific case where the time shift between two streams (`Camera1` and `Camera2`) is constant and kept fixed for the entire scene.
+[Figure 28](#fig-8245bce6-8b58-433c-80a7-0dc70b43ad72) shows a specific case where the time shift between two streams (`Camera1` and `Camera2`) is constant and kept fixed for the entire scene.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -995,31 +1009,31 @@ The example shows how to represent a fixed time shift between a certain stream a
 
 Streams might represent data coming from sensors with different capturing frequency, for example, a camera at 30 Hz and a LiDAR at 10 Hz. Following the previous examples, it is possible to embed stream frames inside master frames so the frequency information is also included.
 
-[Image: fig streams several streams different frequency.drawio]
+<a id="fig-9c6d29e8-71c9-4fb3-95c4-14beed2ea04f"></a>![fig streams several streams different frequency.drawio](figures/figure-029.svg)
 
 *Figure 29. Several streams (different frequency)*
 
 
-Figure 29 shows a typical configuration where the **master frame index** follows the fastest stream, in this case the `Camera1` stream.
+[Figure 29](#fig-9c6d29e8-71c9-4fb3-95c4-14beed2ea04f) shows a typical configuration where the **master frame index** follows the fastest stream, in this case the `Camera1` stream.
 
-[Image: fig streams several streams different frequency and type.drawio]
+<a id="fig-57b74225-3127-4fd1-93dc-0bb359d6aeaf"></a>![fig streams several streams different frequency and type.drawio](figures/figure-030.svg)
 
 *Figure 30. Several streams (different frequency)*
 
 
-Figure 30 shows a typical configuration where the **master frame index** follows the slowest stream, in this case the `Lidar1` stream.
+[Figure 30](#fig-57b74225-3127-4fd1-93dc-0bb359d6aeaf) shows a typical configuration where the **master frame index** follows the slowest stream, in this case the `Lidar1` stream.
 
 
 ##### Specifying coordinate system for each label
 
 
-After defining the coordinate systems (see Coordinate Systems and Transforms) and the timing information, as shown in the examples above, labels for elements and element data may be declared for specific coordinate systems.
+After defining the coordinate systems (see [Coordinate Systems](#sec-b81b2b4e-b174-4aad-baec-cc43fbf2eaa9) and [Transforms](#sec-34bf28cd-e8aa-4349-9aa1-05855063ce9c)) and the timing information, as shown in the examples above, labels for elements and element data may be declared for specific coordinate systems.
 
 
 Coordinate systems of specific streams can be defined as well. In this way, for each image the information about labels, timings and coordinate systems are given together.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1079,14 +1093,16 @@ _JSON example_
 The example shows that `objects` may be expressed with respect to a specific `coordinate_system`. For example, `objects` = 0 bounding box with the name `shape2D` is expressed with respect to the `Camera1` coordinate system. The cuboid with name `shape3D` is expressed with respect to the `Lidar1` coordinate system.
 
 
-### 7.6. Streams
+### <a id="sec-0c3aa8d0-0340-439f-a45e-4e63c1124b41"></a>7.6. Streams
 
 
 Complex scenes may be observed by several sensing devices, which produce multiple streams of data. Each of these streams might have different properties, for example, intrinsic calibration parameters and frequency. The ASAM OpenLABEL JSON schema defines the option to specify such information for a multi-sensor, and thus a multi-stream, which is set-up by allocating space for such stream-specific descriptions. In addition, it offers the ability to choose for each specific labeled element what stream they correspond to.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-e7b4190f-2e21-4fa7-a85e-175321c0492b"></a>
 
 ```
 streams
@@ -1096,14 +1112,17 @@ streams
 This is a JSON object which contains OpenLABEL streams. Stream keys can be any string, for example, a friendly stream name.
 
 
-| Additional properties: | false |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | false |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-e7b4190f-2e21-4fa7-a85e-175321c0492b"></a>![Diagram](figures/figure-031.svg)
 
 *Figure 31. Diagram of the streams class*
 
+
+<a id="top-2ec681d5-3708-447e-9155-8fbdd78b2cf6"></a>
 
 ```
 stream
@@ -1113,26 +1132,27 @@ stream
 A stream describes the source of a data sequence, usually a sensor.
 
 
-| Additional properties: | false |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | false |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-2ec681d5-3708-447e-9155-8fbdd78b2cf6"></a>![Diagram](figures/figure-032.svg)
 
 *Figure 32. Diagram of the stream class*
 
 
-*Table 9. Properties of the stream class*
+*<a id="tab-e5c3a35c-a726-4505-b23a-046ba910800e"></a>Table 9. Properties of the stream class*
 
 | Name | Type | Reference | Description |
 | --- | --- | --- | --- |
 | description | string |  | Description of the stream. |
-| stream_properties |  | #/definitions/stream_properties | Additional properties of the stream. |
+| [stream_properties](09-references.md#top-11c61541-64a5-4625-adba-582898716b16) |  | #/definitions/stream_properties | Additional properties of the stream. |
 | type | string |  | A string encoding the type of the stream. |
 | uri | string |  | A string encoding the URI, for example, a URL, or file name, for example, a video file name, the stream corresponds to. |
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1166,7 +1186,7 @@ _JSON example_
 The example shows the item `streams`, which contains information about the streams that contain the data to be labeled. In the example, a stream with name `Camera1` is defined to be of `type` `camera` and to have some `stream_properties`, such as intrinsic calibration parameters.
 
 
-### 7.7. Coordinate systems
+### <a id="sec-b81b2b4e-b174-4aad-baec-cc43fbf2eaa9"></a>7.7. Coordinate systems
 
 
 A coordinate system is a numerical system to specify the coordinates of points and other geometric elements in a given space.
@@ -1187,27 +1207,36 @@ Labels may be defined as relative to specific coordinate systems. This is partic
 Coordinate systems shall be declared with a friendly name, used as an index, and in the form of parent-child links to establish their hierarchy:
 
 
-- type: The type of coordinate system is defined so reading applications have a simplified view of the hierarchy: scene_cs, this corresponds to static coordinate systems. local_cs, this is a coordinate system of a rigid body, such as a vehicle, which carries with it the sensors. sensor_cs, a coordinate system attached to a sensor. custom_cs, any other coordinate system defined by the user.
+- `type`: The type of coordinate system is defined so reading applications have a simplified view of the hierarchy:
+  - `scene_cs`, this corresponds to static coordinate systems.
+  - `local_cs`, this is a coordinate system of a rigid body, such as a vehicle, which carries with it the sensors.
+  - `sensor_cs`, a coordinate system attached to a sensor.
+  - `custom_cs`, any other coordinate system defined by the user.
 
 
-> **NOTE**: type does not restrict the definition of complex coordinate system hierarchies. It is only intended to give a hint for parsing applications.
+> **NOTE**: `type` does not restrict the definition of complex coordinate system hierarchies. It is only intended to give a hint for parsing applications.
 
 
-- parent: Each coordinate system can declare its parent coordinate system in the hierarchy.
-- pose_wrt_parent: A default or static pose of this coordinate system with respect to the declared parent. It may be defined in several ways: 4x4 homogeneous matrix quaternion and translation Euler angles and translation
+- `parent`: Each coordinate system can declare its parent coordinate system in the hierarchy.
+- `pose_wrt_parent`: A default or static pose of this coordinate system with respect to the declared parent. It may be defined in several ways:
+  - 4x4 homogeneous matrix
+  - quaternion and translation
+  - Euler angles and translation
 
 
 > **NOTE**: If not defined, the coordinate system is assumed to be exactly the same as its parent coordinate system.
 
 
-- children: The list of children for this coordinate system.
+- `children`: The list of children for this coordinate system.
 
 
 In addition, as multiple coordinate systems may be defined, it is necessary to define mechanisms to declare how to convert values of magnitudes from one coordinate system to another. Therefore, **transforms** between two coordinate systems are also defined.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-01d29b6b-3ec7-47a6-99c1-c9d3bc11225b"></a>
 
 ```
 coordinate_systems
@@ -1217,11 +1246,12 @@ coordinate_systems
 This is a JSON object which contains OpenLABEL coordinate systems. Coordinate system keys can be any string, for example, a friendly coordinate system name.
 
 
-| Additional properties: | false |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | false |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-01d29b6b-3ec7-47a6-99c1-c9d3bc11225b"></a>![Diagram](figures/figure-033.svg)
 
 *Figure 33. Diagram of the coordinate systems class*
 
@@ -1234,25 +1264,26 @@ coordinate_system
 A coordinate system is a 3D reference frame. Spatial information on objects and their properties can be defined with respect to coordinate systems.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
+| **Additional properties:** | true |
 
-[Image: Diagram]
+<a id="fig-60a38d3c-4842-44c0-82a9-c870d50927f5"></a>![Diagram](figures/figure-034.svg)
 
 *Figure 34. Diagram of the coordinate system class*
 
 
-*Table 10. Properties of the coordinate system class*
+*<a id="tab-11258e9b-ea22-4483-b0cc-e8e3cdfb9195"></a>Table 10. Properties of the coordinate system class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
 | children | array |  |  | List of children of this coordinate system. |
 | parent | string | true |  | This is the string UID of the parent coordinate system this coordinate system is referring to. |
-| pose_wrt_parent |  |  | #/definitions/transform_data | JSON object containing the transform data. |
+| [pose_wrt_parent](#top-b654f5a3-913d-4a53-98b7-05dbb0596a37) |  |  | #/definitions/transform_data | JSON object containing the transform data. |
 | type | string | true |  | This is a string that describes the type of the coordinate system, for example, "local", "geo"). |
 
 
-### 7.8. Transforms
+### <a id="sec-34bf28cd-e8aa-4349-9aa1-05855063ce9c"></a>7.8. Transforms
 
 
 A transform is a mathematical expression which determines how a coordinate system relates to another. In ASAM OpenLABEL, transforms are composed of a rotation and a translation component in 3D Euclidean space. Transformations are understood as passive and are thus equivalent to positions between coordinate systems. Different alternatives are supported:
@@ -1263,7 +1294,7 @@ A transform is a mathematical expression which determines how a coordinate syste
 - Vector of Euler angles with sequence code, and translation vector
 
 
-_Class_
+<ins>Class</ins>
 
 
 ```
@@ -1274,23 +1305,26 @@ transform
 This is a JSON object with information about this transform.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-0c163bd9-dcfd-4a58-8ea2-8789895cb4b1"></a>![Diagram](figures/figure-035.svg)
 
 *Figure 35. Diagram of the transform class*
 
 
-*Table 11. Properties of the transform class*
+*<a id="tab-422306a3-e0f2-4ddb-aabb-b4c7f08e86f3"></a>Table 11. Properties of the transform class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
 | dst | string | true |  | The string UID, that is, the name, of the destination coordinate system for geometric data converted with this transform. |
 | src | string | true |  | The string UID, that is, the name, of the source coordinate system of geometrical data this transform converts. |
-| transform_src_to_dst |  | true | #/definitions/transform_data | JSON object containing the transform data. |
+| [transform_src_to_dst](#top-b654f5a3-913d-4a53-98b7-05dbb0596a37) |  | true | #/definitions/transform_data | JSON object containing the transform data. |
 
+
+<a id="top-b654f5a3-913d-4a53-98b7-05dbb0596a37"></a>
 
 ```
 transform_data
@@ -1299,12 +1333,12 @@ transform_data
 
 JSON object containing the transform data.
 
-[Image: Diagram]
+<a id="fig-b654f5a3-913d-4a53-98b7-05dbb0596a37"></a>![Diagram](figures/figure-036.svg)
 
 *Figure 36. Diagram of the transform data class*
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1363,12 +1397,12 @@ The transforms between coordinate systems may also be defined for each frame, ov
 Transforms are defined with a friendly name used as index and the following properties:
 
 
-- src: The name of the source coordinate system. This shall be the name of a valid (declared) coordinate system.
-- dst: The destination coordinate system. This shall be the name of a valid (declared) coordinate system.
-- transform_src_to_dst: This is the transform expressed in algebraic form, for example, as a 4x4 matrix enclosing a 3D rotation and a 3D translation between the coordinate systems.
+- `src`: The name of the source coordinate system. This shall be the name of a valid (declared) coordinate system.
+- `dst`: The destination coordinate system. This shall be the name of a valid (declared) coordinate system.
+- `transform_src_to_dst`: This is the transform expressed in algebraic form, for example, as a 4x4 matrix enclosing a 3D rotation and a 3D translation between the coordinate systems.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1429,13 +1463,13 @@ _JSON example_
 The example shows that the relationship between coordinate systems can be defined with `transforms` which can be defined for specific frames inside `frame_properties`. In the example, the transform between `base` and `world` coordinate systems is defined for frames `10` and `11`.
 
 
-> **NOTE**: In general, coordinate systems associated with sensors may have the same name as the corresponding streams. For instance, Camera1 can be the name of a coordinate system and also the name of a stream. In this way, a sensor, such as a camera or a LiDAR, has internal data, for example intrinsics, defined at streams. External data is set-up with respect to other sensors at coordinate_systems or transforms at frame level.
+> **NOTE**: In general, coordinate systems associated with sensors may have the same name as the corresponding streams. For instance, `Camera1` can be the name of a coordinate system and also the name of a `stream`. In this way, a sensor, such as a camera or a LiDAR, has internal data, for example intrinsics, defined at `streams`. External data is set-up with respect to other sensors at `coordinate_systems` or `transforms` at frame level.
 
 
 With this structure, it is possible to describe particular and typical transformation cases, such as odometry poses of a vehicle with respect to a certain scene coordinate system:
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1467,13 +1501,13 @@ _JSON example_
 ```
 
 
-The example shows a typical use case where the transforms encode the odometry, that is, the accumulated relative pose between a fixed coordinate system (in the example `odom`) and a moving coordinate system. In the example, `vehicle-iso8855` represents the usual coordinate system of a moving vehicle located in the rear axle, following the ISO 8855 convention, specified in [11].
+The example shows a typical use case where the transforms encode the odometry, that is, the accumulated relative pose between a fixed coordinate system (in the example `odom`) and a moving coordinate system. In the example, `vehicle-iso8855` represents the usual coordinate system of a moving vehicle located in the rear axle, following the ISO 8855 convention, specified in [[11](12-bibliography.md#iso8855)].
 
 
-> **NOTE**: By using additional properties, it is possible to embed detailed and customized information about the transforms, such as additional non-linear coefficients. In the example, the entries for raw_gps_data are only exemplary.
+> **NOTE**: By using additional properties, it is possible to embed detailed and customized information about the transforms, such as additional non-linear coefficients. In the example, the entries for `raw_gps_data` are only exemplary.
 
 
-### 7.9. Ontologies
+### <a id="sec-8f392de0-cb30-4757-94f2-da5f3e84cedd"></a>7.9. Ontologies
 
 
 The `ontologies` item shall contain pointers to knowledge repositories, for example, URLs of ontologies that are used in the ASAM OpenLABEL JSON data to define the semantic type of elements. Elements can then point to concepts in these ontologies, so an application may consult an element’s meaning or investigate additional properties.
@@ -1482,8 +1516,10 @@ The `ontologies` item shall contain pointers to knowledge repositories, for exam
 The format of the pointers shall use a key-value structure, where the key is a non-constrained string as a unique identifier, and the value may be the URL of the ontology or knowledge repository.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-f81b9c06-5f7a-4e92-b9a0-b3f9a230b3e5"></a>
 
 ```
 ontologies
@@ -1493,16 +1529,17 @@ ontologies
 This is the JSON object of OpenLABEL ontologies. Ontology keys are strings containing numerical UIDs or 32 bytes UUIDs. Ontology values may be strings, for example, encoding a URI. JSON objects containing a URI string and optional lists of included and excluded terms.
 
 
-| Additional properties: | false |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | false |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-f81b9c06-5f7a-4e92-b9a0-b3f9a230b3e5"></a>![Diagram](figures/figure-037.svg)
 
 *Figure 37. Diagram of the ontologies class*
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1540,7 +1577,7 @@ _JSON example_
 The example shows that the objects `car1` and `person1` are of types `Car` and `Person`. The definition of these types can be found at the ontology with `ontology_uid` = `0`. The definition of object `mobile_phone1` can be found at the ontology with `ontology_uid` = `1`.
 
 
-### 7.10. Data types (geometric)
+### <a id="top-6e2b9ca6-c0f5-4204-b869-97ee9dd222f5"></a>7.10. Data types (geometric)
 
 
 ASAM OpenLABEL defines geometric and non-geometric (generic) data types, which all together add the needed flexibility to represent any kind of information of labels or tags.
@@ -1552,18 +1589,18 @@ This section provides details about geometric data types for the multi-sensor da
 Geometric `object_data` types are more complex and have specific fields. Also, these types may contain generic `object_data` as attributes.
 
 
-_Rules_
+<ins>Rules</ins>
 
 
-- objects shall have a unique identifier.
-- object_data shall have a unique name.
+- `objects` shall have a unique identifier.
+- `object_data` shall have a unique `name`.
 
 
-_Related topics_
+<ins>Related topics</ins>
 
 
-- Data types (generic)
-- Element data pointers
+- [Data types (generic)](08-scenario-tagging.md#top-c2f490cc-8030-4b34-a927-49f7011a0984)
+- [Element data pointers](#sec-1735fbce-1b3b-453e-85ba-5114719de1a7)
 
 
 #### 7.10.1. Bounding boxes
@@ -1589,7 +1626,7 @@ There are three main bounding box types supported by ASAM OpenLABEL:
 A 2D bounding box is defined as a rectangle by an array of four floating point numbers:
 
 
-*Table 12. Attributes of the 2D bounding box*
+*<a id="tab-5abe3198-4995-4bb1-b537-de23d3a1ae8e"></a>Table 12. Attributes of the 2D bounding box*
 
 | Attribute | Unit | Description |
 | --- | --- | --- |
@@ -1599,18 +1636,20 @@ A 2D bounding box is defined as a rectangle by an array of four floating point n
 | h | px | Specify the height of the rectangle in the x/y-coordinate system. |
 
 
-Table 12 shows the available attributes of a 2D bounding box.
+[Table 12](#tab-5abe3198-4995-4bb1-b537-de23d3a1ae8e) shows the available attributes of a 2D bounding box.
 
-[Image: fig bbox definition]
+<a id="fig-7b12952d-fe9c-4e0a-8589-96903f0b192b"></a>![fig bbox definition](figures/figure-038.svg)
 
 *Figure 38. 2D bounding box definition*
 
 
-Figure 38 shows a 2D bounding box on an image, enclosing an entire object defined by its center position (in pixels) and its width and height.
+[Figure 38](#fig-7b12952d-fe9c-4e0a-8589-96903f0b192b) shows a 2D bounding box on an image, enclosing an entire object defined by its center position (in pixels) and its width and height.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-ee2230ca-8220-4455-8f67-620c2e8a2328"></a>
 
 ```
 bbox
@@ -1620,26 +1659,27 @@ bbox
 A 2D bounding box is defined as a 4-dimensional vector [x, y, w, h], where [x, y] is the center of the bounding box and [w, h] represent the width (horizontal, x-coordinate dimension) and height (vertical, y-coordinate dimension), respectively.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-ee2230ca-8220-4455-8f67-620c2e8a2328"></a>![Diagram](figures/figure-039.svg)
 
 *Figure 39. Diagram of the bbox class*
 
 
-*Table 13. Properties of the bbox class*
+*<a id="tab-6e5ca1f6-e304-4cba-9260-395ef7c44a98"></a>Table 13. Properties of the bbox class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
-| attributes |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
+| [attributes](09-references.md#top-a25e09c7-61ad-40f9-b830-af20f685c14a) |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
 | coordinate_system | string |  |  | Name of the coordinate system in respect of which this object data is expressed. |
 | name | string | true |  | This is a string encoding the name of this object data. It is used as index inside the corresponding object data pointers. |
 | val | array | true |  | The array of 4 values that define the [x, y, w, h] values of the bbox. |
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1656,7 +1696,7 @@ The example shows a 2D bounding box serialized in JSON. The center of the rectan
 For complex set-ups, it is possible to define the `coordinate_system` in which these magnitudes are expressed.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 It is also possible to embed non-geometric object data.
@@ -1684,7 +1724,7 @@ It is also possible to embed non-geometric object data.
 The example shows non-geometric object data, such as `visible` and `occluded`, embedded in a bounding box.
 
 
-> **NOTE**: An object can contain multiple bbox entries, for example, to represent the body, head, and arms of a human. The same applies to all other object_data.
+> **NOTE**: An `object` can contain multiple `bbox` entries, for example, to represent the body, head, and arms of a human. The same applies to all other `object_data`.
 
 
 ##### 2D rotated bounding box (rbbox)
@@ -1693,7 +1733,7 @@ The example shows non-geometric object data, such as `visible` and `occluded`, e
 A 2D rotated bounding box is defined as a 5-dimensional vector by five numbers:
 
 
-*Table 14. Attributes of the 2D rotated bounding box*
+*<a id="tab-b74c3238-6ad3-4b30-bea9-fc2488476160"></a>Table 14. Attributes of the 2D rotated bounding box*
 
 | Attribute | Unit | Description |
 | --- | --- | --- |
@@ -1704,18 +1744,20 @@ A 2D rotated bounding box is defined as a 5-dimensional vector by five numbers:
 | alpha | radians | Specifies the rotation of the rotated bounding box. It is defined as a right-handed rotation, meaning positive from x-axes to y-axes. The origin of rotation is placed at the center of the bounding box, meaning x, y. |
 
 
-Table 14 shows the available attributes of a 2D rotated bounding box.
+[Table 14](#tab-b74c3238-6ad3-4b30-bea9-fc2488476160) shows the available attributes of a 2D rotated bounding box.
 
-[Image: fig rbbox definition]
+<a id="fig-6c692763-03a3-46ff-8b9c-387fa480bf80"></a>![fig rbbox definition](figures/figure-040.svg)
 
 *Figure 40. 2D rotated bounding box definition*
 
 
-Figure 40 shows a 2D rotated bounding box on an image, enclosing an entire object defined by its center position (in pixels), its width and height, and the rotation angle.
+[Figure 40](#fig-6c692763-03a3-46ff-8b9c-387fa480bf80) shows a 2D rotated bounding box on an image, enclosing an entire object defined by its center position (in pixels), its width and height, and the rotation angle.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-645f483c-75d8-4d61-89cc-0251f15f46c5"></a>
 
 ```
 rbbox
@@ -1725,26 +1767,27 @@ rbbox
 A 2D rotated bounding box is defined as a 5-dimensional vector [x, y, w, h, alpha], where [x, y] is the center of the bounding box and [w, h] represent the width (horizontal, x-coordinate dimension) and height (vertical, y-coordinate dimension), respectively. The angle alpha, in radians, represents the rotation of the rotated bounding box, and is defined as a right-handed rotation, that is, positive from x to y axes, and with the origin of rotation placed at the center of the bounding box (that is, [x, y]).
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-645f483c-75d8-4d61-89cc-0251f15f46c5"></a>![Diagram](figures/figure-041.svg)
 
 *Figure 41. Diagram of the rbbox class*
 
 
-*Table 15. Properties of the rbbox class*
+*<a id="tab-9107ee5a-dda1-431e-9e68-838086d8173a"></a>Table 15. Properties of the rbbox class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
-| attributes |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
+| [attributes](09-references.md#top-a25e09c7-61ad-40f9-b830-af20f685c14a) |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
 | coordinate_system | string |  |  | Name of the coordinate system in respect of which this object data is expressed. |
 | name | string | true |  | This is a string encoding the name of this object data. It is used as index inside the corresponding object data pointers. |
 | val | array | true |  | The array of 5 values that define the [x, y, w, h, alpha] values of the bbox. |
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1758,7 +1801,7 @@ _JSON example_
 The example shows a 2D rotated bounding box serialized in JSON. The center of the 2D rotated bounding box is specified by the points `x=400` and `y=200`. The dimensions of the 2D rotated bounding box are specified by the `width=100` and `height=120`. The rotation of the 2D rotated bounding box is specified by `alpha=0.785`.
 
 
-##### 3D bounding box (cuboid)
+##### <a id="sec-f461f72f-030e-4dfd-82d6-99dc1e84a2e8"></a>3D bounding box (cuboid)
 
 
 A 3D bounding box is a cuboid in 3D Euclidean space. It is defined by position, rotation, and size. Position and size are defined as 3-vectors, while rotation can be expressed in two alternative forms, using 4-vector quaternion notation or 3-vector Euler notation (to be applied in ZYX order equivalent to yaw-pitch-roll order).
@@ -1767,7 +1810,7 @@ A 3D bounding box is a cuboid in 3D Euclidean space. It is defined by position, 
 One option is that the cuboid is defined as (x, y, z, qa, qb, qc, qd, sx, sy, and sz), where:
 
 
-*Table 16. Attributes of the 3D bounding box (cuboid) using quaternion*
+*<a id="tab-2ee564ee-c43f-4d1d-8fe0-58e1c8d74426"></a>Table 16. Attributes of the 3D bounding box (cuboid) using quaternion*
 
 | Attribute | unit | Description |
 | --- | --- | --- |
@@ -1783,13 +1826,13 @@ One option is that the cuboid is defined as (x, y, z, qa, qb, qc, qd, sx, sy, an
 | sz | m | Specifies the z-dimension of the cuboid or the z-coordinate. |
 
 
-Table 16 shows the available attributes of a 3D bounding box (cuboid) using quaternion. The quaternions conform to the SciPy convention [17].
+[Table 16](#tab-2ee564ee-c43f-4d1d-8fe0-58e1c8d74426) shows the available attributes of a 3D bounding box (cuboid) using quaternion. The quaternions conform to the SciPy convention [[17](12-bibliography.md#scipy)].
 
 
 Another option is that the cuboid is defined as (x, y, z, rx, ry, rz, sx, sy, and sz), where:
 
 
-*Table 17. Attributes of the 3D bounding box (cuboid) using Euler angles*
+*<a id="tab-34dfc570-989c-4f1f-84b9-c11831815bff"></a>Table 17. Attributes of the 3D bounding box (cuboid) using Euler angles*
 
 | Attribute | unit | Description |
 | --- | --- | --- |
@@ -1804,18 +1847,20 @@ Another option is that the cuboid is defined as (x, y, z, rx, ry, rz, sx, sy, an
 | sz | m | Specifies the z-dimension of the cuboid or the z-coordinate. |
 
 
-Table 17 shows the available attributes of a 3D bounding box (cuboid) using Euler angles.
+[Table 17](#tab-34dfc570-989c-4f1f-84b9-c11831815bff) shows the available attributes of a 3D bounding box (cuboid) using Euler angles.
 
-[Image: fig cuboid]
+<a id="fig-7d6dabc4-6a9f-446b-905f-dccd474e733c"></a>![fig cuboid](figures/figure-042.svg)
 
 *Figure 42. 3D bounding box definition*
 
 
-Figure 42 shows a 3D bounding box (cuboid) on 3D space plot. The same cuboid can be expressed using the two defined alternatives: using Euler angles in ZYX order, or with a Quaternion. Note the center of the cuboid is used as origin of the cuboid coordinate system.
+[Figure 42](#fig-7d6dabc4-6a9f-446b-905f-dccd474e733c) shows a 3D bounding box (cuboid) on 3D space plot. The same cuboid can be expressed using the two defined alternatives: using Euler angles in ZYX order, or with a Quaternion. Note the center of the cuboid is used as origin of the cuboid coordinate system.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-bf1607f3-e240-4d41-b841-6d69cf633263"></a>
 
 ```
 cuboid
@@ -1825,26 +1870,27 @@ cuboid
 A cuboid or 3D bounding box. It is defined by the position of its center, the rotation in 3D, and its dimensions.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-bf1607f3-e240-4d41-b841-6d69cf633263"></a>![Diagram](figures/figure-043.svg)
 
 *Figure 43. Diagram of the cuboid class*
 
 
-*Table 18. Properties of the cuboid class*
+*<a id="tab-18883af3-34c8-4924-bd38-bda3ae0b9b25"></a>Table 18. Properties of the cuboid class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
-| attributes |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
+| [attributes](09-references.md#top-a25e09c7-61ad-40f9-b830-af20f685c14a) |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
 | coordinate_system | string |  |  | Name of the coordinate system in respect of which this object data is expressed. |
 | name | string | true |  | This is a string encoding the name of this object data. It is used as index inside the corresponding object data pointers. |
 | val |  | true |  | List of values encoding the position, rotation and dimensions. Two options are supported, using 9 or 10 values. If 9 values are used, the format is (x, y, z, rx, ry, rz, sx, sy, sz), where (x, y, z) encodes the position, (rx, ry, rz) encodes the Euler angles that encode the rotation, and (sx, sy, sz) are the dimensions of the cuboid in its object coordinate system. If 10 values are used, then the format is (x, y, z, qx, qy, qz, qw, sx, sy, sz) with the only difference of the rotation values which are the 4 values of a quaternion. |
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1858,10 +1904,10 @@ _JSON example_
 An alternative is defined by nine numbers, substituting the quaternion vector by 3 Euler angles (`rx`, `ry`, `rz`) and respectively defining the rotation of the object coordinate system in the x-, y- and z-axes. The rotation is assumed to be applied ZYX.
 
 
-#### 7.10.2. Semantic segmentation: image and poly2d
+#### <a id="sec-3f303678-e799-4624-8eb6-fd39d681dc36"></a>7.10.2. Semantic segmentation: image and poly2d
 
 
-Semantic segmentation responds to the need for more detailed annotations by defining one or more labels per pixel of a given image (for details about the different possible use cases and semantic segmentation taxonomy, see concept Semantic segmentation and example Semantic segmentation).
+Semantic segmentation responds to the need for more detailed annotations by defining one or more labels per pixel of a given image (for details about the different possible use cases and semantic segmentation taxonomy, see concept [Semantic segmentation](06-conceptual-overview.md#top-2fc0a4ec-92cf-4cfc-b380-d7a28766f973) and example [Semantic segmentation](#sec-ba6ba4a0-9887-46bd-9fba-506f31a08295)).
 
 
 To facilitate visual perception, a color code for each class may be specified. The information on a certain pixel belonging to a certain category is expressed by assigning a specific RGB value to that pixel, which visually represents that category.
@@ -1870,10 +1916,10 @@ To facilitate visual perception, a color code for each class may be specified. T
 In terms of the data format, such dense information can be tackled with different approaches. Each of them has different purposes or responds to different needs:
 
 
-- Separate images: Historically, semantic segmentation information has been stored as separate images, usually formatted as PNG images (lossless). This is the simplest approach and the one offering the smallest storage footprint. However, there are many separate files in the file system. Therefore, the main ASAM OpenLABEL JSON file may contain one or more URLs/URIs of these images.
+- **Separate images**: Historically, semantic segmentation information has been stored as separate images, usually formatted as PNG images (lossless). This is the simplest approach and the one offering the smallest storage footprint. However, there are many separate files in the file system. Therefore, the main ASAM OpenLABEL JSON file may contain one or more URLs/URIs of these images.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1897,10 +1943,10 @@ _JSON example_
 ```
 
 
-- Embedded images: Image content can be written in code, using any image processing software. The code is expressed as a string in base64 and then embedded within the JSON file. This approach creates large JSON files (base64 adds 4/3 overhead) but mitigate the need to manage multiple files:
+- **Embedded images**: Image content can be written in code, using any image processing software. The code is expressed as a string in base64 and then embedded within the JSON file. This approach creates large JSON files (base64 adds 4/3 overhead) but mitigate the need to manage multiple files:
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1923,10 +1969,10 @@ _JSON example_
 ```
 
 
-- Polygons: Another option is to decompose the entire semantic segmentation mask into different classes or object instances. This approach has the benefit of identifying individual objects directly within the JSON file. Thus, a user application can directly read specific objects, without the need to load the PNG image and find the object of interest. The counterpart is an increased JSON size. Polygons (2D) can be expressed directly as lists of x,y-coordinates, using MODE_POLY2D_ABSOLUTE. However, this may create very large and redundant information. Lossless compression mechanisms can be applied to convert the, possibly long, list of x,y-coordinates into smaller strings:
+- **Polygons**: Another option is to decompose the entire semantic segmentation mask into different classes or object instances. This approach has the benefit of identifying individual objects directly within the JSON file. Thus, a user application can directly read specific objects, without the need to load the PNG image and find the object of interest. The counterpart is an increased JSON size. Polygons (2D) can be expressed directly as lists of x,y-coordinates, using `MODE_POLY2D_ABSOLUTE`. However, this may create very large and redundant information. Lossless compression mechanisms can be applied to convert the, possibly long, list of x,y-coordinates into smaller strings:
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -1957,8 +2003,8 @@ _JSON example_
 The example shows the following:
 
 
-- RLE or Chain Code algorithms can losslessly compress a sequence of x,y-coordinates. The poly2d.py script is used for polyline poly1, and specified using mode MODE_POLY2D_SRF6DCC. Polyline poly2 is encoded with no compression, and thus the specified mode is MODE_POLY2D_ABSOLUTE.
-- Using polygons implies that labels are created at object-level, rather than image-level. This might be useful, for example, for searching applications that locate all objects of type car.
+- RLE or Chain Code algorithms can losslessly compress a sequence of x,y-coordinates. The [poly2d.py](https://openlabel.asam.net/V1-0-0/example_scripts/poly2d.py) script is used for polyline `poly1`, and specified using mode `MODE_POLY2D_SRF6DCC.` Polyline `poly2` is encoded with no compression, and thus the specified mode is `MODE_POLY2D_ABSOLUTE`.
+- Using polygons implies that labels are created at object-level, rather than image-level. This might be useful, for example, for searching applications that locate all objects of type `car`.
 
 
 > **NOTE**: Using PNG masks, either as separate files or embedded inside the JSON file, is the preferred way to store labels for machine-learning applications. They do not search inside the masks, but rather move them directly into training pipelines.
@@ -1970,8 +2016,10 @@ The example shows the following:
 A `poly3d` is an `object_data` that represents a polygon in 3D space. It is defined as a list of 3D points. The array is a concatenation of x,y,z-values, corresponding to the x,y,z-coordinate of each point with respect to the defined coordinate system. Therefore, the array shall always have a number of values multiple of 3.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-99608e7d-3d48-4668-b503-0884adc14636"></a>
 
 ```
 poly3d
@@ -1981,27 +2029,28 @@ poly3d
 A 3D polyline defined as a sequence of 3D points.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-99608e7d-3d48-4668-b503-0884adc14636"></a>![Diagram](figures/figure-044.svg)
 
 *Figure 44. Diagram of the poly3d class*
 
 
-*Table 19. Properties of the poly3d class*
+*<a id="tab-fc12003e-71e4-4977-9062-3c34fb1f1c1e"></a>Table 19. Properties of the poly3d class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
-| attributes |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
+| [attributes](09-references.md#top-a25e09c7-61ad-40f9-b830-af20f685c14a) |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
 | closed | boolean | true |  | A boolean that defines whether the polyline is closed or not. In case it is closed, it is assumed that the last point of the sequence is connected with the first one. |
 | coordinate_system | string |  |  | Name of the coordinate system in respect of which this object data is expressed. |
 | name | string | true |  | This is a string encoding the name of this object data. It is used as index inside the corresponding object data pointers. |
 | val | array | true |  | List of numerical values of the polyline, according to its mode. |
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -2023,8 +2072,10 @@ The example shows a `poly3D` `object_data` specified to have four points, and th
 `mesh` is a special type of `object_data`, which describes a complex structure with point-line-area hierarchies. It is intended to represent 3D meshes, where points, lines, and areas compose the mesh by defining their interrelations. The elements point, line, and area may have their own properties, just like any other `object_data`.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-d35bd330-e747-4c24-8200-6826bf551492"></a>
 
 ```
 mesh
@@ -2034,27 +2085,28 @@ mesh
 A mesh encodes a point-line-area structure. It is intended to represent flat 3D meshes, such as several connected parking lots, where points, lines and areas composing the mesh are interrelated and can have their own properties.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-d35bd330-e747-4c24-8200-6826bf551492"></a>![Diagram](figures/figure-045.svg)
 
 *Figure 45. Diagram of the mesh class*
 
 
-*Table 20. Properties of the mesh class*
+*<a id="tab-61cb3ecc-7842-42c6-934c-553975df89e4"></a>Table 20. Properties of the mesh class*
 
 | Name | Type | Additional properties | Reference | Description |
 | --- | --- | --- | --- | --- |
-| area_reference | object | false | #/definitions/area_reference | This is the JSON object for the areas defined for this mesh. Area keys are strings containing numerical UIDs. |
+| [area_reference](09-references.md#top-6def8b06-2b11-4aaf-9cc6-45029204b1b2) | object | false | #/definitions/area_reference | This is the JSON object for the areas defined for this mesh. Area keys are strings containing numerical UIDs. |
 | coordinate_system | string |  |  | Name of the coordinate system in respect of which this object data is expressed. |
-| line_reference | object | false | #/definitions/line_reference | This is the JSON object for the 3D lines defined for this mesh. Line reference keys are strings containing numerical UIDs. |
+| [line_reference](09-references.md#top-cd24bab8-17be-4910-a444-e3328bc9b947) | object | false | #/definitions/line_reference | This is the JSON object for the 3D lines defined for this mesh. Line reference keys are strings containing numerical UIDs. |
 | name | string |  |  | This is a string encoding the name of this object data. It is used as index inside the corresponding object data pointers. |
-| point3d | object | false | #/definitions/point3d | This is the JSON object for the 3D points defined for this mesh. Point3d keys are strings containing numerical UIDs. |
+| [point3d](#top-7a2fb830-ccab-4af7-ba88-a59ffb21962b) | object | false | #/definitions/point3d | This is the JSON object for the 3D points defined for this mesh. Point3d keys are strings containing numerical UIDs. |
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -2148,7 +2200,7 @@ Mesh contains a dictionary of `point3d`. Their keys may be used to specify lines
 The elements `point3d`, `line_reference`, and `area_reference` are `object_data`. They may have attributes of non-geometric type, that is, `boolean`, `text`, `num` and `vec`. This gives them full flexibility to describe complex meshes.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -2173,7 +2225,7 @@ _JSON example_
 The example shows a `line_reference` with attributes.
 
 
-> **NOTE**: A line_reference shall have only two reference points, as a line is defined by two points. An area_reference may have as many line references as desired as it may represent a complex polyline.
+> **NOTE**: A `line_reference` shall have only two reference points, as a line is defined by two points. An `area_reference` may have as many line references as desired as it may represent a complex polyline.
 
 
 #### 7.10.5. Mat and binary
@@ -2186,11 +2238,13 @@ Matrices and binary data are a special form of data and may be expressed using t
 - Binary data may be defined by an encoding format and data type.
 
 
-> **TIP**: mat is useful to define list of points, such as a 3xN array of N 3D points in homogeneous coordinates, which may be points from a point cloud file.
+> **TIP**: `mat` is useful to define list of points, such as a 3xN array of N 3D points in homogeneous coordinates, which may be points from a point cloud file.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-889c3278-0337-4aec-8651-a1065129f347"></a>
 
 ```
 mat
@@ -2200,20 +2254,21 @@ mat
 A matrix.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-889c3278-0337-4aec-8651-a1065129f347"></a>![Diagram](figures/figure-046.svg)
 
 *Figure 46. Diagram of the mat class*
 
 
-*Table 21. Properties of the mat class*
+*<a id="tab-92d7c34e-5cd5-4f0d-a9dc-b16ac61fa6a5"></a>Table 21. Properties of the mat class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
-| attributes |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
+| [attributes](09-references.md#top-a25e09c7-61ad-40f9-b830-af20f685c14a) |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
 | channels | number | true |  | Number of channels of the matrix. |
 | coordinate_system | string |  |  | Name of the coordinate system in respect of which this object data is expressed. |
 | data_type | string | true |  | This is a string that declares the type of the numerical values of the matrix, for example, "float". |
@@ -2223,6 +2278,8 @@ A matrix.
 | width | number | true |  | Width of the matrix. Expressed in number of columns. |
 
 
+<a id="top-f51c5b1c-dbef-46d4-80d7-efcbd7786947"></a>
+
 ```
 binary
 ```
@@ -2231,20 +2288,21 @@ binary
 A binary payload.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-f51c5b1c-dbef-46d4-80d7-efcbd7786947"></a>![Diagram](figures/figure-047.svg)
 
 *Figure 47. Diagram of the binary class*
 
 
-*Table 22. Properties of the binary class*
+*<a id="tab-ee4a6c63-40bd-4402-a5ef-61a3ba11e4fa"></a>Table 22. Properties of the binary class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
-| attributes |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
+| [attributes](09-references.md#top-a25e09c7-61ad-40f9-b830-af20f685c14a) |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
 | coordinate_system | string |  |  | Name of the coordinate system in respect of which this object data is expressed. |
 | data_type | string | true |  | This is a string that declares the type of the values of the binary object. |
 | encoding | string | true |  | This is a string that declares the encoding type of the bytes for this binary payload, for example, "base64". |
@@ -2264,8 +2322,10 @@ Point2d and Point3d are basic structures to define individual points in 2D and 3
 In addition, `point2d` and `point3d` have an `id` attribute as a numerical identifier. This may be used to integrate them into larger structures, for example, a `mesh`.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-de4b6398-c0df-49f2-b33a-b3080ac39a97"></a>
 
 ```
 point2d
@@ -2275,25 +2335,28 @@ point2d
 A 2D point.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-de4b6398-c0df-49f2-b33a-b3080ac39a97"></a>![Diagram](figures/figure-048.svg)
 
 *Figure 48. Diagram of the point2d class*
 
 
-*Table 23. Properties of the point2d class*
+*<a id="tab-bf140d8c-a901-4144-835d-a54458bbd863"></a>Table 23. Properties of the point2d class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
-| attributes |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
+| [attributes](09-references.md#top-a25e09c7-61ad-40f9-b830-af20f685c14a) |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
 | coordinate_system | string |  |  | Name of the coordinate system in respect of which this object data is expressed. |
 | id | integer |  |  | This is an integer identifier of the point in the context of a set of points. |
 | name | string | true |  | This is a string encoding the name of this object data. It is used as index inside the corresponding object data pointers. |
 | val | array | true |  | List of two coordinates to define the point, for example, x, y. |
 
+
+<a id="top-7a2fb830-ccab-4af7-ba88-a59ffb21962b"></a>
 
 ```
 point3d
@@ -2303,20 +2366,21 @@ point3d
 A 3D point.
 
 
-| Additional properties: | true |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | true |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-7a2fb830-ccab-4af7-ba88-a59ffb21962b"></a>![Diagram](figures/figure-049.svg)
 
 *Figure 49. Diagram of the point3d class*
 
 
-*Table 24. Properties of the point3d class*
+*<a id="tab-e1f72f5b-a501-4b46-a9d6-fbd52f24158f"></a>Table 24. Properties of the point3d class*
 
 | Name | Type | Required | Reference | Description |
 | --- | --- | --- | --- | --- |
-| attributes |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
+| [attributes](09-references.md#top-a25e09c7-61ad-40f9-b830-af20f685c14a) |  |  | #/definitions/attributes | Attributes is the alias of element data that can be nested inside geometric object data. For example, a certain bounding box can have attributes related to its score, visibility, etc. These values can be nested inside the bounding box as attributes. |
 | coordinate_system | string |  |  | Name of the coordinate system in respect of which this object data is expressed. |
 | id | integer |  |  | This is an integer identifier of the point in the context of a set of points. |
 | name | string | true |  | This is a string encoding the name of this object data. It is used as index inside the corresponding object data pointers. |
@@ -2332,8 +2396,10 @@ The `resources` item shall contain pointers to external resources, such as files
 An example is a lane marking labeling task. If an existing high-definition map exists in the form of an ASAM OpenDRIVE file, then road or lane elements labeled in ASAM OpenLABEL may exist in the map. Then, a link to the matched road or lane can be created using a `resource_uid` and a id at the resource.
 
 
-_Class_
+<ins>Class</ins>
 
+
+<a id="top-43118ee0-c4aa-4acc-b314-b53d478030d3"></a>
 
 ```
 resources
@@ -2343,16 +2409,17 @@ resources
 This is the JSON object of OpenLABEL resources. Resource keys are strings containing numerical UIDs or 32 bytes UUIDs. Resource values are strings that describe an external resource, for example, file name, URLs, that may be used to link data of the OpenLABEL annotation content with external existing content.
 
 
-| Additional properties: | false |
+|  |  |
 | --- | --- |
-| Type: | object |
+| **Additional properties:** | false |
+| **Type:** | object |
 
-[Image: Diagram]
+<a id="fig-43118ee0-c4aa-4acc-b314-b53d478030d3"></a>![Diagram](figures/figure-050.svg)
 
 *Figure 50. Diagram of the resources class*
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -2408,19 +2475,19 @@ Single image and sequences of images are presented separately to show the differ
 
 The single image approach aims at adding bounding boxes to define the position and size of objects in a single image. Variants of this labeling task may include adding other properties of the object or attributes to the bounding boxes, for example, confidence values.
 
-[Image: fig sample bbox]
+<a id="fig-4a8e9085-f1d0-4b42-8788-b3fc3784c30c"></a>![fig sample bbox](figures/figure-051.png)
 
 *Figure 51. Example image*
 
 
-Figure 51 shows an exemplary traffic situation.
+[Figure 51](#fig-4a8e9085-f1d0-4b42-8788-b3fc3784c30c) shows an exemplary traffic situation.
 
-[Image: fig bboxes]
+<a id="fig-8692c5a8-3892-4823-9512-361ea80ff68d"></a>![fig bboxes](figures/figure-052.png)
 
 *Figure 52. Example image with resulting bounding boxes*
 
 
-Figure 52 shows the target dictionary of classes and their bounding boxes, including `Car`, `Bus`, `Semaphore`, and `ZebraCross`. Only some objects are marked with their respective class for demonstration purpose.
+[Figure 52](#fig-8692c5a8-3892-4823-9512-361ea80ff68d) shows the target dictionary of classes and their bounding boxes, including `Car`, `Bus`, `Semaphore`, and `ZebraCross`. Only some objects are marked with their respective class for demonstration purpose.
 
 
 The ASAM OpenLABEL [openlabel100_test_bbox_simple.json](https://openlabel.asam.net/V1-0-0/examples/openlabel100_test_bbox_simple.json) file contains basic bounding boxes defined for each object.
@@ -2434,15 +2501,15 @@ The ASAM OpenLABEL [openlabel100_test_bbox_simple_attributes.json](https://openl
 
 This use case shows an example of 3D bounding boxes (or cuboids) labels. The example shows the creation of `object` labels in a sequence of point clouds obtained from a LiDAR sensor. Labels correspond to physical objects, that is, cars and pedestrians.
 
-[Image: fig example cuboid lidar view]
+<a id="fig-7bd9feca-c588-4c84-b2d8-114e59c16b55"></a>![fig example cuboid lidar view](figures/figure-053.png)
 
 *Figure 53. Example visualization of a cuboid in a point cloud view*
 
 
-Cuboids have been produced automatically using a 3D object detector on the point cloud. Figure 53 shows several cuboids which enclose the 3D points that correspond to physical objects, that is, cars and a pedestrian, in the point cloud.
+Cuboids have been produced automatically using a 3D object detector on the point cloud. [Figure 53](#fig-7bd9feca-c588-4c84-b2d8-114e59c16b55) shows several cuboids which enclose the 3D points that correspond to physical objects, that is, cars and a pedestrian, in the point cloud.
 
 
-In this example, the cuboids are expressed using the preferred quaternion-translation vector form, which implies that ten values define the cuboid data, as explained in 3D bounding box (cuboid).
+In this example, the cuboids are expressed using the preferred quaternion-translation vector form, which implies that ten values define the cuboid data, as explained in [3D bounding box (cuboid)](#sec-f461f72f-030e-4dfd-82d6-99dc1e84a2e8).
 
 
 The ASAM OpenLABEL [openlabel100_example_cuboids.json](https://openlabel.asam.net/V1-0-0/examples/openlabel100_example_cuboids.json) file contains the labels for the entire scene, including transform entries for all frames representing the odometry values obtained with a differential GPS.
@@ -2478,7 +2545,7 @@ In ASAM OpenLABEL two approaches are defined to represent such a list of labels.
 One is to use an external file, for example, an external file which contains the data values, possibly in binary form.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -2514,7 +2581,7 @@ Considering the nature of the labels of point clouds, that is, many repeated lab
 As an example, `11122222222000000000000` is converted into `#3V1#8V2#13V0`, where the number after character `#` defines the count of the repeated value, defined after character `V`. In this example, there are three consecutive `1` labels, then eight consecutive `2` labels. Using this approach, the compression ratio depends on the data but is always superior to 1.0 if in average the count of repeated values is at least four.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -2543,24 +2610,24 @@ In this example, a pseudo JSON object is shown with a RLE encoded payload of a l
 > **NOTE**: The RLE-based encoding and decoding process can be implemented very efficiently and can be thought as an equivalent to embedding PNG images payloads for 2D semantic segmentation.
 
 
-> **NOTE**: The RLE-based compression ratio is about 1:1000 for the examples of the dataset, where labels are provided as CSV files [18]. For example, point cloud bildstein_station1 contains ~29 million points. The labels file (CSV) has 3 bytes per point (label, whitespace, and separator) which makes ~89 MB (if whitespace is removed, this is ~58 MB). The ASAM OpenLABEL RLE-based approach produces a 88 kB JSON file.
+> **NOTE**: The RLE-based compression ratio is about 1:1000 for the examples of the dataset, where labels are provided as CSV files [[18](12-bibliography.md#semantic3d)]. For example, point cloud `bildstein_station1` contains ~29 million points. The labels file (CSV) has 3 bytes per point (label, whitespace, and separator) which makes ~89 MB (if whitespace is removed, this is ~58 MB). The ASAM OpenLABEL RLE-based approach produces a 88 kB JSON file.
 
-[Image: fig point cloud rgb]
+<a id="fig-51a57051-d9d6-411d-b97b-3caf83959c43"></a>![fig point cloud rgb](figures/figure-054.png)
 
-*Figure 54. 3D point cloud bildstein_station1 [18]*
+*Figure 54. 3D point cloud bildstein_station1 [[18](12-bibliography.md#semantic3d)]*
 
-[Image: fig point cloud class]
+<a id="fig-6447dab7-110c-4886-b2fc-541d0508665d"></a>![fig point cloud class](figures/figure-055.png)
 
-*Figure 55. 3D point cloud segmentation bildstein_station1 [18]*
+*Figure 55. 3D point cloud segmentation bildstein_station1 [[18](12-bibliography.md#semantic3d)]*
 
 
-Figure 54 shows a render of a 3D point cloud, colored according to RGB values obtained with a camera sensor. Figure 55 shows the same render coloring 3D points according to their associated class.
+[Figure 54](#fig-51a57051-d9d6-411d-b97b-3caf83959c43) shows a render of a 3D point cloud, colored according to RGB values obtained with a camera sensor. [Figure 55](#fig-6447dab7-110c-4886-b2fc-541d0508665d) shows the same render coloring 3D points according to their associated class.
 
 
 The ASAM OpenLABEL [openlabel100_point_cloud_labels_rle.json](https://openlabel.asam.net/V1-0-0/examples/openlabel100_point_cloud_labels_rle.json) file contains the 3D point cloud segmentation of `bildstein_station1` using RLE encoding.
 
 
-#### 7.12.4. Semantic segmentation
+#### <a id="sec-ba6ba4a0-9887-46bd-9fba-506f31a08295"></a>7.12.4. Semantic segmentation
 
 
 This use case shows a complete ASAM OpenLABEL JSON file corresponding to a semantic segmentation of an image labeled at pixel-level. Two variants are considered:
@@ -2579,22 +2646,22 @@ The input data are PNG images from existing open-source datasets which contain s
 The class label approach is to label an image in a way that each pixel is categorized as belonging to a certain class.
 
 
-The example image and dictionary of classes are derived from the Mapillary Vistas Dataset (image `-3-MmXdwhyIQhtb4-8NqHQ`) [19].
+The example image and dictionary of classes are derived from the Mapillary Vistas Dataset (image `-3-MmXdwhyIQhtb4-8NqHQ`) [[19](12-bibliography.md#mapillary)].
 
-[Image: fig sample segmentation class]
+<a id="fig-bfff0511-0cb1-4c98-b8b3-0588a8e09483"></a>![fig sample segmentation class](figures/figure-056.png)
 
-*Figure 56. Example of a PNG-colored image [19]*
+*Figure 56. Example of a PNG-colored image [[19](12-bibliography.md#mapillary)]*
 
 
-These types of labels are represented as PNG images, where each pixel is painted with a certain RGB color according to its class, as shown in Figure 56. To parse the labels, a PNG image is needed, along with a configuration file which contains the class dictionary. This dictionary maps RGB colors to classes.
+These types of labels are represented as PNG images, where each pixel is painted with a certain RGB color according to its class, as shown in [Figure 56](#fig-bfff0511-0cb1-4c98-b8b3-0588a8e09483). To parse the labels, a PNG image is needed, along with a configuration file which contains the class dictionary. This dictionary maps RGB colors to classes.
 
 
 There are three example JSON files for this use case:
 
 
-- ASAM OpenLABEL openlabel-3-MmXdwhyIQhtb4-8NqHQ_class_b64.json file with the base64 codification of the PNG payload.
-- ASAM OpenLABEL openlabel-3-MmXdwhyIQhtb4-8NqHQ_class_MODE_POLY2D_ABSOLUTE.json file with each segmented class encoded as a polygon, described in absolute mode.
-- ASAM OpenLABEL openlabel-3-MmXdwhyIQhtb4-8NqHQ_class_MODE_POLY2D_SRF6DCC.json file with each segmented class encoded as a polygon, described in chain-code.
+- ASAM OpenLABEL [openlabel-3-MmXdwhyIQhtb4-8NqHQ_class_b64.json](https://openlabel.asam.net/V1-0-0/examples/openlabel-3-MmXdwhyIQhtb4-8NqHQ_class_b64.json) file with the base64 codification of the PNG payload.
+- ASAM OpenLABEL [openlabel-3-MmXdwhyIQhtb4-8NqHQ_class_MODE_POLY2D_ABSOLUTE.json](https://openlabel.asam.net/V1-0-0/examples/openlabel-3-MmXdwhyIQhtb4-8NqHQ_class_MODE_POLY2D_ABSOLUTE.json) file with each segmented class encoded as a polygon, described in absolute mode.
+- ASAM OpenLABEL [openlabel-3-MmXdwhyIQhtb4-8NqHQ_class_MODE_POLY2D_SRF6DCC.json](https://openlabel.asam.net/V1-0-0/examples/openlabel-3-MmXdwhyIQhtb4-8NqHQ_class_MODE_POLY2D_SRF6DCC.json) file with each segmented class encoded as a polygon, described in chain-code.
 
 
 ##### Instance labels
@@ -2602,20 +2669,20 @@ There are three example JSON files for this use case:
 
 These labels are frequently represented as PNG images with instance-coded classes. That means that each RGB color value corresponds to a class in a dictionary and an instance identifier.
 
-[Image: fig sample segmentation instance]
+<a id="fig-c81f7349-0000-4c7f-82b3-c6354908aaad"></a>![fig sample segmentation instance](figures/figure-057.png)
 
-*Figure 57. Example of an image with contrast enhanced [19]*
+*Figure 57. Example of an image with contrast enhanced [[19](12-bibliography.md#mapillary)]*
 
 
-Figure 57 shows an example instance image from the Mapillary Vistas Dataset (image `-3-MmXdwhyIQhtb4-8NqHQ`) with contrast enhanced for better visualization [19].
+[Figure 57](#fig-c81f7349-0000-4c7f-82b3-c6354908aaad) shows an example instance image from the Mapillary Vistas Dataset (image `-3-MmXdwhyIQhtb4-8NqHQ`) with contrast enhanced for better visualization [[19](12-bibliography.md#mapillary)].
 
 
 There are three example JSON files for this use case:
 
 
-- ASAM OpenLABEL openlabel-3-MmXdwhyIQhtb4-8NqHQ_instances_b64.json file with the base64 codification of the PNG payload.
-- ASAM OpenLABEL openlabel-3-MmXdwhyIQhtb4-8NqHQ_instances_MODE_POLY2D_ABSOLUTE.json file with each segmented class encoded as a polygon, described in absolute mode.
-- ASAM OpenLABEL openlabel-3-MmXdwhyIQhtb4-8NqHQ_instances_MODE_POLY2D_SRF6DCC.json file with each segmented class encoded as a polygon, described in chain-code.
+- ASAM OpenLABEL [openlabel-3-MmXdwhyIQhtb4-8NqHQ_instances_b64.json](https://openlabel.asam.net/V1-0-0/examples/openlabel-3-MmXdwhyIQhtb4-8NqHQ_instances_b64.json) file with the base64 codification of the PNG payload.
+- ASAM OpenLABEL [openlabel-3-MmXdwhyIQhtb4-8NqHQ_instances_MODE_POLY2D_ABSOLUTE.json](https://openlabel.asam.net/V1-0-0/examples/openlabel-3-MmXdwhyIQhtb4-8NqHQ_instances_MODE_POLY2D_ABSOLUTE.json) file with each segmented class encoded as a polygon, described in absolute mode.
+- ASAM OpenLABEL [openlabel-3-MmXdwhyIQhtb4-8NqHQ_instances_MODE_POLY2D_SRF6DCC.json](https://openlabel.asam.net/V1-0-0/examples/openlabel-3-MmXdwhyIQhtb4-8NqHQ_instances_MODE_POLY2D_SRF6DCC.json) file with each segmented class encoded as a polygon, described in chain-code.
 
 
 ##### Full and partial scene segmentation
@@ -2623,12 +2690,12 @@ There are three example JSON files for this use case:
 
 This use case shows examples for partial and full scene segmentation.
 
-[Image: fig example semantic segmentation original image]
+<a id="fig-30988ff3-233d-4509-b84e-445a3c25048b"></a>![fig example semantic segmentation original image](figures/figure-058.png)
 
 *Figure 58. Example of an original image used for semantic segmentation*
 
 
-Figure 58 shows an example image of a typical traffic scene.
+[Figure 58](#fig-30988ff3-233d-4509-b84e-445a3c25048b) shows an example image of a typical traffic scene.
 
 
 Note the following:
@@ -2638,19 +2705,19 @@ Note the following:
 - It contains non-instantiable objects (sky, vegetation, …​).
 - The two main cars overlap.
 
-[Image: fig example semantic segmentation non instance aware]
+<a id="fig-8064a1dc-43be-45b9-9429-ecc815a03b9a"></a>![fig example semantic segmentation non instance aware](figures/figure-059.png)
 
 *Figure 59. Example of a semantic segmentation that is non instance-aware*
 
 
-Figure 59 shows a partial segmentation of the image which is non-instance aware.
+[Figure 59](#fig-8064a1dc-43be-45b9-9429-ecc815a03b9a) shows a partial segmentation of the image which is non-instance aware.
 
 
 - It is partially segmented because only some parts of the image have been labeled, for example, the cars. Other parts of the image are left grayed and unlabeled.
-- It is non-instance aware because pixels are labeled according only to their class. In this way, a big blob of pixels in the center of the image is assigned the same label because they correspond to the class car. Thus, the overlapping cars cannot be separated from this information alone.
+- It is non-instance aware because pixels are labeled according only to their class. In this way, a big blob of pixels in the center of the image is assigned the same label because they correspond to the class `car`. Thus, the overlapping cars cannot be separated from this information alone.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -2687,15 +2754,15 @@ The example shows the JSON objects corresponding to class `car`. It contains two
 - A contour for the small car at the right of the image.
 - A contour for the center blob. It corresponds to two cars that are not distinguished in this type of non-instance aware semantic segmentation.
 
-[Image: fig example semantic segmentation instance aware]
+<a id="fig-f4f5100f-2d3c-4f13-9c0c-18c742eebc2a"></a>![fig example semantic segmentation instance aware](figures/figure-060.png)
 
 *Figure 60. Example of a semantic segmentation that is instance-aware*
 
 
-Figure 60 shows the instance-aware semantic segmentation of the partial segmentation example. In this case, the source PNG image contains different colors for each instance of the class `car`.
+[Figure 60](#fig-f4f5100f-2d3c-4f13-9c0c-18c742eebc2a) shows the instance-aware semantic segmentation of the partial segmentation example. In this case, the source PNG image contains different colors for each instance of the class `car`.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
@@ -2753,12 +2820,12 @@ _JSON example_
 
 The example shows the JSON objects that represent each of the instances of the class `car`.
 
-[Image: fig example semantic segmentation full scene segmentation non instance aware]
+<a id="fig-ce6193d3-55fe-4887-afd1-15aa8acfe385"></a>![fig example semantic segmentation full scene segmentation non instance aware](figures/figure-061.png)
 
 *Figure 61. Example of a full scene segmentation that is non instance-aware*
 
 
-Figure 61 shows a complete scene segmentation example. All pixels of the image have been labeled with a certain class value.
+[Figure 61](#fig-ce6193d3-55fe-4887-afd1-15aa8acfe385) shows a complete scene segmentation example. All pixels of the image have been labeled with a certain class value.
 
 
 For simplification, a reduced dictionary has been used:
@@ -2774,18 +2841,18 @@ For simplification, a reduced dictionary has been used:
 
 Note that each class is given a certain RGB value at the PNG image.
 
-[Image: fig example semantic segmentation full scene segmentation instance aware]
+<a id="fig-3dbf047c-b313-49ca-b107-374e2e2077f4"></a>![fig example semantic segmentation full scene segmentation instance aware](figures/figure-062.png)
 
 *Figure 62. Example of a full scene segmentation that is instance-aware*
 
 
-Figure 62 shows the same complete scene segmentation example but with instance-aware coloring of instantiable classes. That means that pixels corresponding to class `car` are colored according to the instance they correspond to.
+[Figure 62](#fig-3dbf047c-b313-49ca-b107-374e2e2077f4) shows the same complete scene segmentation example but with instance-aware coloring of instantiable classes. That means that pixels corresponding to class `car` are colored according to the instance they correspond to.
 
 
 Both non-instance aware and instance-aware segmentations can be encoded together into a single ASAM OpenLABEL JSON payload. Class-level polygons, that is, non-instance aware, can be encoded as ASAM OpenLABEL objects with names that include the word `class`, and the type `car`. In addition, instance-aware shapes can be encoded as other ASAM OpenLABEL objects with names that include the name `instance` and the type `car`.
 
 
-_JSON example_
+<ins>JSON example</ins>
 
 
 ```json
