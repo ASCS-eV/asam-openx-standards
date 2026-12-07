@@ -88,22 +88,27 @@
           <!--
             NOT enabled: rule-owl-cls-unionAlternativesFromAssociations.
 
-            ASAM stereotypes a class «union» when its element children form an xs:choice,
-            even when the class also carries XML attributes outside that choice. Seven of
-            the 48 unions in this model do so, and in four of them - Action (name), Color
-            (colorType), Condition (conditionEdge, delay, name) and
-            ControllerDistributionEntry (weight) - the attribute is use="required", so
-            rule-owl-cls-union folds it in as another alternative and the disjunction
-            becomes unsatisfiable: the union asserts cardinality 0 on that attribute in
-            every other member while its own multiplicity requires it always. The other
-            three - AssignControllerAction, ObjectController, TrafficAction - carry only
-            optional attributes, so their disjunction is satisfiable but still misshapen.
+            Every «union» class in this model has an xs:choice content model in the
+            schema. Ten of the 48 unions also carry XML attributes outside that choice.
+            In seven of them the attribute is use="required": Action (name), Color
+            (colorType), Condition (conditionEdge, delay, name),
+            ControllerDistributionEntry (weight), EntityAction (entityRef),
+            ParameterAction (parameterRef) and VariableAction (variableRef). The model
+            declares the last three as association ends. rule-owl-cls-union folds each such
+            attribute in as another alternative, and every other alternative asserts
+            cardinality 0 on it. The schema requires the attribute and one alternative
+            together, so the encoding rejects every instance the schema accepts. The
+            other three, AssignControllerAction, ObjectController and TrafficAction,
+            carry only optional attributes. Their encoding rejects every valid instance
+            that sets one of those attributes together with another property.
 
             We proposed a rule for this upstream (ShapeChange/ShapeChange#768) and it was
             declined, correctly: treating only a «union» class's association ends as its
             alternatives changes what «union» means for every ISO 19109 model, and the
-            ISO 19150-2 reading is that all of a union's properties are alternatives -
-            which is how the other 41 unions in this model are built.
+            ISO 19150-2 reading is that all of a union's properties are alternatives. The
+            other 38 unions in this model are built that way. The rule would not have
+            fixed EntityAction, ParameterAction or VariableAction either, because it
+            treats every association end as an alternative.
 
             The maintainer's position is that the fix belongs in the model: a class like
             Action should be «dataType» rather than «union», with its alternatives either
@@ -114,9 +119,10 @@
 
             So this is an ASAM modelling defect, raised as request 10 in
             pipeline/asam-change-requests.md, and it is deliberately NOT worked around
-            here. The generated OWL therefore encodes those seven unions the way the
-            model describes them, unsatisfiable disjunctions included, and the gap to the
-            normative schema is wider by exactly that amount until ASAM changes the model.
+            here. The generated OWL therefore encodes those ten unions the way the model
+            describes them, including the seven encodings that reject every valid
+            instance, and the gap to the normative schema is wider by exactly that amount
+            until ASAM changes the model.
           -->
           <rule name="rule-owl-prop-general"/>
           <rule name="rule-owl-prop-localScopeAll"/>

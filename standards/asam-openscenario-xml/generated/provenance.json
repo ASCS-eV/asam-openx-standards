@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-15T07:10:56+00:00",
+  "generated": "2026-12-07T16:14:15+00:00",
   "standard": "asam-openscenario-xml",
   "source_model": {
     "path": "standards/asam-openscenario-xml/uml/openscenario.scxml",
@@ -7,7 +7,7 @@
   },
   "configuration": {
     "path": "pipeline/openscenario-owl.config.xml",
-    "sha256": "0a78bf5c61a1c8d5aa5bad331d7ad942cf817a9792744e45010e5be3b6b9c5d2"
+    "sha256": "027b3827f6fb67470ea4ff72f050f8af21c5f34a6c27fb5d0d0be5f27a93746a"
   },
   "tools": {
     "shapechange": {

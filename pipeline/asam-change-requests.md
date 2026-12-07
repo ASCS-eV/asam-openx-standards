@@ -40,7 +40,7 @@ turned out to describe defects in our own pipeline.
 | [7](#7-the-two-standards-use-different-names-for-the-same-concepts) | Both | Harmonisation | Divergent tag and stereotype names |
 | [8](#8-do-all-seven-sub-packages-need-the-same-targetnamespace) | OpenDRIVE | Question | Seven packages share one `targetNamespace` |
 | [9](#9-does-openscenario-xml-intend-to-carry-no-constraints) | OpenSCENARIO | Question | No constraints, where OpenDRIVE has 24 |
-| [10](#10-seven-union-classes-carry-a-property-outside-the-choice) | OpenSCENARIO | Defect | 7 `«union»` classes mix a property with the choice; 4 are unsatisfiable |
+| [10](#10-ten-union-classes-carry-a-property-outside-the-choice) | OpenSCENARIO | Defect | 10 `«union»` classes mix a property with the choice, and 7 of their encodings reject every valid instance |
 | [11](#11-openlabel-declares-its-properties-as-rdfsproperty) | OpenLABEL | Defect | 33 properties typed with a term that RDFS does not define |
 | [12](#12-the-openlabel-roundabout-labels-contradict-the-class-names) | OpenLABEL | Defect | 10 roundabout labels say the opposite of the class name |
 | [13](#13-openlabel-misspells-a-class-name-and-joins-words-in-18-labels) | OpenLABEL | Defect | A misspelled class name and label, and 18 labels with joined words |
@@ -98,13 +98,13 @@ document previously did — but the two are **not the same construct**: OpenSCEN
 `xsd:complexType`/`xsd:group` with an `xs:choice` of *elements*, whereas OpenDRIVE's are simple-type
 unions of *datatypes* used as attribute types. Re-encoding `e_unit` as a complex type would make
 it unusable as the type of `<xs:attribute name="unit">`. The OpenSCENARIO encoding is also not
-defect-free: `pipeline/openscenario-owl.config.xml` records seven classes that carry XML
-attributes outside the choice, and in four of them — `Action`, `Color`, `Condition` and
-`ControllerDistributionEntry` — that attribute is `use="required"`, so the choice is
-unsatisfiable. Those four are the source of 6 of the 20 accepted `CONTRADICTS` in
-`openscenario-xsd-content-baseline.json`; three more come from `EntityAction`,
-`ParameterAction` and `VariableAction`, where the schema's required attribute is modelled as an
-association end instead — the pattern of [request 5](#5-activatecontrolleractionobjectcontrollerref-is-an-association-where-the-schema-says-attribute).
+defect-free. `pipeline/openscenario-owl.config.xml` records ten classes that carry a property
+outside the choice. In seven of them the property is `use="required"`, so the encoding rejects
+every instance the schema accepts ([request 10](#10-ten-union-classes-carry-a-property-outside-the-choice)).
+Four of the seven, `Action`, `Color`, `Condition` and `ControllerDistributionEntry`, are the
+source of 6 of the 20 accepted `CONTRADICTS` in `openscenario-xsd-content-baseline.json`.
+`EntityAction`, `ParameterAction` and `VariableAction` add three more. In those three the model
+declares the schema's required attribute as an association end, the pattern of [request 5](#5-activatecontrolleractionobjectcontrollerref-is-an-association-where-the-schema-says-attribute).
 
 ## 2. The root element has no content model
 
@@ -238,35 +238,52 @@ constraint is presumably being enforced somewhere outside the model.
 *Note: an earlier version of this request asked ASAM whether either model carried constraints at
 all. That was our own configuration discarding OpenDRIVE's — see the withdrawn section below.*
 
-## 10. Seven `«union»` classes carry a property outside the choice
+## 10. Ten `«union»` classes carry a property outside the choice
 
-**Source: the export and the normative schema.** Seven of the model's 48 `«union»` classes own a
-plain attribute alongside their choice of alternatives. Re-derived from the committed export
-rather than taken from an earlier count:
+**Source: the export and the normative schema.** Ten of the model's 48 `«union»` classes own a
+property alongside their choice of alternatives. In `EntityAction`, `ParameterAction` and
+`VariableAction` that property is an association end. The model declares `entityRef`,
+`parameterRef` and `variableRef` as associations, and the schema declares each as a required
+`String` attribute. In the other seven classes the property is an attribute.
 
-| Class | Property outside the choice | `use` in the schema |
-|---|---|---|
-| `Action` | `name` | **required** |
-| `Color` | `colorType` | **required** |
-| `Condition` | `conditionEdge`, `delay`, `name` | **required** |
-| `ControllerDistributionEntry` | `weight` | **required** |
-| `AssignControllerAction` | `activateAnimation`, `activateLateral`, `activateLighting`, `activateLongitudinal` | optional |
-| `ObjectController` | `name` | optional |
-| `TrafficAction` | `trafficName` | optional |
+| Class | Property outside the choice | Modelled as | `use` in the schema |
+|---|---|---|---|
+| `Action` | `name` | attribute | **required** |
+| `Color` | `colorType` | attribute | **required** |
+| `Condition` | `conditionEdge`, `delay`, `name` | attribute | **required** |
+| `ControllerDistributionEntry` | `weight` | attribute | **required** |
+| `EntityAction` | `entityRef` | association end | **required** |
+| `ParameterAction` | `parameterRef` | association end | **required** |
+| `VariableAction` | `variableRef` | association end | **required** |
+| `AssignControllerAction` | `activateAnimation`, `activateLateral`, `activateLighting`, `activateLongitudinal` | attribute | optional |
+| `ObjectController` | `name` | attribute | optional |
+| `TrafficAction` | `trafficName` | attribute | optional |
 
 **Why it matters.** ISO 19150-2 reads a union as "every property of the class is an alternative",
-so a derived ontology encodes each member as asserting cardinality 0 on all the others. For the
-four classes whose extra property is `use="required"`, that makes the disjunction **unsatisfiable**
-— no instance can both carry the required attribute and choose an alternative, because every
-alternative forbids it. The remaining three are satisfiable but still misshapen.
+so a derived ontology encodes each member as asserting cardinality 0 on all the others. The
+schema requires nine of the ten classes to choose one alternative. In `AssignControllerAction`
+all three elements of the choice have `minOccurs="0"`, so the schema also accepts an instance
+with no alternative. For the seven classes whose extra property is `use="required"`, the
+encoding rejects every instance the schema accepts. A valid `EntityAction` carries `entityRef`
+and one action, and every alternative of the union forbids one of the two. In
+`AssignControllerAction`, `ObjectController` and `TrafficAction`, the encoding rejects every
+valid instance that sets an optional attribute together with another property. It accepts the
+other valid instances.
 
 **This is not a tooling gap, and we verified that rather than assuming it.** We proposed a
 ShapeChange rule that would treat only a union's association ends as its alternatives
 ([ShapeChange#768](https://github.com/ShapeChange/ShapeChange/pull/768)). It was declined, and
-correctly: it would change what `«union»` means for every ISO 19109 model, including the other 41
-unions in this same standard, which use the stereotype exactly as ISO intends.
+correctly: it would change what `«union»` means for every ISO 19109 model, including the other 38
+unions in this same standard, which use the stereotype exactly as ISO intends. The rule would
+also have left three of the seven broken, because it treats every association end as an
+alternative. Until [#48](https://github.com/ASCS-eV/asam-openx-standards/pull/48) dropped the
+rule, the committed OWL was generated with it enabled.
+[The OWL at bebfdbd](https://github.com/ASCS-eV/asam-openx-standards/blob/bebfdbdcb1440b756db7022000a32a1fb460d9e4/standards/asam-openscenario-xml/generated/openscenario.owl.ttl),
+the last commit before #48 merged, gives `Action.name` its own cardinality. It still makes
+`entityRef`, `parameterRef` and `variableRef` alternatives that every other alternative forbids.
 
-Testing the maintainer's suggested alternatives on his own regression fixture:
+Testing the maintainer's suggested alternatives on the regression fixture of
+[ShapeChange#768](https://github.com/ShapeChange/ShapeChange/pull/768):
 
 | Approach | Result |
 |---|---|
@@ -276,14 +293,14 @@ Testing the maintainer's suggested alternatives on his own regression fixture:
 So there is no configuration-only fix while the class remains `«union»`, and stock ShapeChange
 already handles the corrected model.
 
-**Requested change.** Reclassify the seven classes from `«union»` to `«dataType»`, and express
+**Requested change.** Reclassify the ten classes from `«union»` to `«dataType»`, and express
 their alternatives either as a nested `«union»` sub-type or as properties tagged `SC_UNION_SET`.
 Both are standard ISO 19109 modelling; neither needs a tool change.
 
 **What we do meanwhile.** Nothing. The rule is not carried, the fork is pinned at plain upstream,
-and the generated OWL encodes these seven unions exactly as the model describes them —
-unsatisfiable disjunctions included. Working around an ASAM modelling defect locally would hide
-it, and this register exists so it is visible instead. Tracked in
+and the generated OWL encodes these ten unions exactly as the model describes them. That includes
+the seven encodings that reject every valid instance. Working around an ASAM modelling defect
+locally would hide it, and this register exists so it is visible instead. Tracked in
 [#47](https://github.com/ASCS-eV/asam-openx-standards/issues/47).
 
 ## 11. OpenLABEL declares its properties as `rdfs:Property`

@@ -8,7 +8,7 @@
       "upstream": "ShapeChange/ShapeChange",
       "upstream_branch": "next",
       "upstream_base": "62c30807194aebbf61ddf119d6003f046939a4b6",
-      "_carried_comment": "None: the fork is pinned at plain upstream. PR 756 (owl:onDataRange for datatype qualified cardinality), 757 (optional EA module), 764 (ModelExport honours sortedOutput) and 766 (data property when the value type is an enumeration) all merged. PR 768 (rule-owl-cls-unionAlternativesFromAssociations) was declined, and correctly so: it would have changed what the «union» stereotype means for every ISO 19109 model, where all of a union's properties are its alternatives. The defect it addressed is real but belongs in ASAM's model - see issue 47 and request 10 in pipeline/asam-change-requests.md - so it is no longer carried and the generated OWL encodes those seven unions as the model describes them.",
+      "_carried_comment": "None: the fork is pinned at plain upstream. PR 756 (owl:onDataRange for datatype qualified cardinality), 757 (optional EA module), 764 (ModelExport honours sortedOutput) and 766 (data property when the value type is an enumeration) all merged. PR 768 (rule-owl-cls-unionAlternativesFromAssociations) was declined, and correctly so: it would have changed what the «union» stereotype means for every ISO 19109 model, where all of a union's properties are its alternatives. The defect it addressed is real but belongs in ASAM's model - see issue 47 and request 10 in pipeline/asam-change-requests.md - so it is no longer carried and the generated OWL encodes those unions as the model describes them.",
       "carried_commits": [],
       "build": {
         "tool": "maven",
