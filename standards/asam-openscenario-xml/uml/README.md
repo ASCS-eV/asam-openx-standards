@@ -154,11 +154,17 @@ Every one of the model's 343 classes reaches the ontology — 304 as `owl:Class`
 and warnings, so the pipeline tolerates none for this standard. See the coverage table in
 [`pipeline/README.md`](../../../pipeline/README.md).
 
-One modelling issue is known, and it is visible only in the XSD comparison:
+[`pipeline/asam-change-requests.md`](../../../pipeline/asam-change-requests.md) lists the known
+modelling issues. One is visible only in the XSD comparison:
 `ActivateControllerAction.objectControllerRef` is modelled as an association to
 `ObjectController`, a `<<union>>`, while ASAM's normative schema declares it `type="String"` — a
 reference by name. 34 `*Ref` properties share that shape; this one fails loudly because a union
 has no identity for a reference to point at. Filed as an ASAM change request.
+
+Another is visible in the OWL and the SHACL. Some `<<union>>` classes own a plain attribute next
+to their choice, such as `Action.name`. ShapeChange reads every property of a union as an
+alternative, as ISO 19150-2 does, so the generated disjunction makes that attribute one more
+alternative instead of a property beside the choice. Request 10 asks ASAM to fix the model.
 
 ## Reproducing the export (requires EA once)
 
