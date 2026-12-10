@@ -270,7 +270,7 @@ that upstream has not merged yet:
 
 | Tool | Role | Fork status |
 |---|---|---|
-| ShapeChange | UML → OWL, and UML → XSD for verification | forked; carries the unmerged OWL union fix |
+| ShapeChange | UML → OWL, and UML → XSD for verification | ✅ pinned at plain upstream. Upstream declined the union fix, and the model defect it worked around is [request 10](pipeline/asam-change-requests.md) to ASAM |
 | SHACL Play! | OWL → SHACL | ✅ fully upstreamed; pinned at plain upstream |
 | owl2shacl | the OWL→SHACL conversion *rules* (`owl2sh-closed.ttl`) | ✅ fully upstreamed; pinned at plain upstream |
 | diffable-rdf | RDFC-1.0 canonicalization, so regeneration is byte-stable | ASCS-eV-owned, consumed from PyPI |

@@ -27,8 +27,8 @@ generated artifact is wrong, exactly one of three things is wrong — the **mode
 **configuration**, or the **tool** — and the fix belongs there.
 
 Every fix the pipeline depends on was written as a self-contained upstream contribution rather
-than a local patch, so a tool is only forked for as long as its contributions are unmerged. Two of
-the three are now plain upstream:
+than a local patch, so a tool is only forked for as long as its contributions are unmerged. All
+three are now plain upstream:
 
 - **owl2shacl** — ✅ **upstream.** `owl:onDataRange` cardinality rules as the data-property
   counterpart of `owl:onClass` ([#7]), datatype ranges decided structurally and `owl:oneOf` mapped
@@ -38,10 +38,12 @@ the three are now plain upstream:
   `sh:ignoredProperties` gathered into an RDF list so closed shapes are honoured outside the web
   UI ([#346]), and every *other* list-valued constraint gathered too, so the `sh:or` above is a
   well-formed SHACL list rather than repeated bare values ([#347]).
-- **ShapeChange** — ⏳ still forked, consumed from `feature/asam-pipeline` on the `ASCS-eV` fork:
-  `ModelExport` honouring the `sortedOutput` parameter ([#764]), the OWL target declaring a data
-  property when a property's value type is an enumeration ([#766]), and a `«union»`'s alternatives
-  being its association ends so an attribute of the union keeps its own cardinality ([#768]).
+- **ShapeChange** — ✅ **upstream.** `owl:onDataRange` for a datatype's qualified cardinality
+  ([#756]), an optional Enterprise Architect module ([#757]), `ModelExport` honouring the
+  `sortedOutput` parameter ([#764]), and the OWL target declaring a data property when a
+  property's value type is an enumeration ([#766]). Upstream declined [#768], which would have let
+  a `«union»`'s alternatives be its association ends only, and the fork dropped it. The defect it
+  worked around is in ASAM's model, and [request 10](asam-change-requests.md) asks ASAM to fix it.
 
 [#7]: https://github.com/sparna-git/owl2shacl/pull/7
 [#8]: https://github.com/sparna-git/owl2shacl/pull/8
@@ -50,15 +52,17 @@ the three are now plain upstream:
 [#345]: https://github.com/sparna-git/shacl-play/pull/345
 [#346]: https://github.com/sparna-git/shacl-play/pull/346
 [#347]: https://github.com/sparna-git/shacl-play/pull/347
+[#756]: https://github.com/ShapeChange/ShapeChange/pull/756
+[#757]: https://github.com/ShapeChange/ShapeChange/pull/757
 [#764]: https://github.com/ShapeChange/ShapeChange/pull/764
 [#766]: https://github.com/ShapeChange/ShapeChange/pull/766
 [#768]: https://github.com/ShapeChange/ShapeChange/pull/768
 
 A tool that carries nothing is still pinned to an exact commit — being upstream is not the same as
-being unpinned, and the two `ASCS-eV` forks remain the checkouts the pipeline reads, now sitting at
-plain upstream. [`pipeline/toolchain-lock.json`](toolchain-lock.json) records that exact commit for
-each tool and, for anything still carried, the upstream contribution it implements. Moving a tool to
-a released upstream commit is a lock update, described under
+being unpinned, and the three `ASCS-eV` forks remain the checkouts the pipeline reads, now sitting
+at plain upstream. [`pipeline/toolchain-lock.json`](toolchain-lock.json) records that exact commit
+for each tool and, for anything still carried, the upstream contribution it implements. Moving a
+tool to a released upstream commit is a lock update, described under
 [The toolchain lock](#the-toolchain-lock) — never a silent branch drift.
 
 ## The toolchain lock
@@ -289,9 +293,14 @@ Reading the numbers:
   but **two** SHACL triples, `sh:minCount` and `sh:maxCount` with the same value. Read the SHACL
   figure as a triple count.
 - **OpenSCENARIO's 1664 restrictions** are dominated by its 48 `<<union>>` classes. A union of
-  *n* options is encoded as a disjunction of *n* alternatives, each asserting
-  `owl:qualifiedCardinality 1` on its own property and `owl:cardinality 0` on the other *n-1* —
-  the standard "exactly one of these" encoding, and 840 of the restrictions are those zeros.
+  *n* properties is encoded as a disjunction of *n* alternatives. Each alternative asserts
+  `owl:cardinality 0` on the other *n-1* properties, and 840 of the restrictions are those
+  zeros. On its own property, an alternative asserts that property's UML multiplicity. For 166
+  of the 177 alternatives the multiplicity is 1, so they assert `owl:qualifiedCardinality 1`.
+  Nine are for a property of multiplicity 0..1 and assert `owl:maxQualifiedCardinality 1`. They
+  make the `AssignControllerAction`, `ObjectController` and `TrafficAction` unions mean "at most
+  one of these", not "exactly one". The two alternatives of `SelectedEntities` are for properties
+  of multiplicity 1..* and assert `owl:minQualifiedCardinality 1`.
 - **Names are normalised by ShapeChange**, so the model's `e_laneType` appears as
   `odr:E_laneType`. Checking for a model name verbatim will report a false absence.
 
@@ -629,11 +638,14 @@ bugs.
   [`measure-gap.yml`](../.github/workflows/measure-gap.yml), so the gap to the normative
   schemas is measured on every change. What remains missing here is the OWL/SHACL half.
 
-  For the OWL/SHACL side the blocker has narrowed to one tool. owl2shacl and SHACL Play! are now
-  pinned at plain upstream commits, which a workflow can clone directly; **ShapeChange is the last
-  fork dependency**, and it is what still stops a workflow from building the toolchain from
-  released sources. Once [#764], [#766] and [#768] land, every stage runs from upstream and this
-  becomes a question of CI cost — a JDK, Maven and two tool builds — rather than of access.
+  For the OWL/SHACL side, access is no longer the blocker. All three tools are pinned at plain
+  upstream commits, which a workflow can clone directly. Two problems remain. The first is CI
+  cost, because a workflow needs a JDK, Maven and two tool builds. The second is a moving
+  dependency. ShapeChange depends on `ldproxy-cfg:4.9.0-SNAPSHOT`, and the snapshot repository
+  that hosts it serves only its latest build. When a new build has different bytes,
+  `shapechange_runtime_fingerprint` no longer matches the lock, and regeneration stops. A
+  [comment on issue #40](https://github.com/ASCS-eV/asam-openx-standards/issues/40#issuecomment-7488778415)
+  records the builds and their hashes.
 - **The remaining ASAM standards.** OpenDRIVE and OpenSCENARIO XML both run end to end.
   `standards/` holds directories for OpenCRG, OpenLABEL, OpenMATERIAL 3D, OpenODD,
   OpenSCENARIO DSL, OSI, traffic participants and ISO 345xx; none of those has a committed UML
