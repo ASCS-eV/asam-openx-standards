@@ -152,6 +152,22 @@ asam-openx-standards/
 git submodule add https://github.com/ASCS-eV/asam-openx-standards.git submodules/asam-openx-standards
 ```
 
+Pin the submodule to a tag. A tag marks a `main` commit whose CI passed, and tags never
+move. A tag's name is the UTC date it was made, `YYYY.MM.DD`. A second tag on the same day
+is `YYYY.MM.DD.2`.
+
+```bash
+cd submodules/asam-openx-standards
+git fetch --tags origin
+git tag --list --sort=-v:refname   # newest first
+git checkout 2026.12.07
+cd ../..
+git add submodules/asam-openx-standards
+```
+
+Tags are annotated and signed. A tag's message says what changed since the previous tag.
+Read it with `git tag --list -n99 2026.12.07`.
+
 ### For AI/LLM Context
 
 The markdown files are optimized for AI agent consumption:

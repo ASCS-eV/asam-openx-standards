@@ -82,6 +82,14 @@ These are not style preferences. Each one has cost real debugging time.
    and the standards-based reason. Where the *standard itself* looks wrong, open an issue so
    it can be reported to ASAM — do not silently work around it.
 
+7. **Tags are dated snapshots for other repositories to pin. Never move or delete a tag.**
+   `git fetch` does not overwrite a tag that a clone already has. After a move, old clones
+   and new clones check out different commits under the same name. After a delete, new
+   clones cannot check the tag out at all. Name a tag for the UTC date you make it,
+   `YYYY.MM.DD`. A second tag on the same day is `YYYY.MM.DD.2`, and a third is
+   `YYYY.MM.DD.3`. Tag only a `main` commit whose CI passed. Make the tag annotated and
+   signed with `git tag -s`. Say in its message what changed since the previous tag.
+
 ## Where things are decided
 
 | Question | Authoritative file |
