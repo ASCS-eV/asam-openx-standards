@@ -11,7 +11,8 @@ Standards available:
     openodd, opendrive, openscenario-dsl, osi, opencrg, openmaterial-3d, traffic-participants
 
 OpenLABEL 1.0.0 is not published there. scripts/import_openlabel_release.py imports it
-from ASAM's release zip and public release slides.
+from ASAM's release zip and public release slides. Neither is OpenXOntology 1.0.0 Concept.
+scripts/import_openxontology_release.py imports it from ASAM's release zip.
 
 Requirements:
     pip install requests beautifulsoup4 markdownify

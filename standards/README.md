@@ -18,6 +18,7 @@ docs/specs/references/
 ├── README.md                          # This file
 ├── asam-openodd/                      # ASAM OpenODD® v1.0.0 (2025-04-03)
 ├── asam-openlabel/                    # ASAM OpenLABEL v1.0.0 (2021-11-12)
+├── asam-openxontology/                # ASAM OpenXOntology 1.0.0 Concept (2022-01-24)
 ├── asam-opendrive/                    # ASAM OpenDRIVE® v1.9.0 (2026-05-08)
 ├── asam-openscenario-dsl/             # ASAM OpenSCENARIO® DSL v2.2.0 (2026-03-19)
 ├── asam-osi/                          # ASAM OSI (Open Simulation Interface)
@@ -33,6 +34,7 @@ docs/specs/references/
 |-----------|----------|---------|--------------|---------|-----------|
 | `asam-openodd/` | ASAM OpenODD® | v1.0.0 (2025-04-03) | ASAM e.V. | Unrestricted | [Spec](https://publications.pages.asam.net/standards/ASAM_OpenODD/ASAM_OpenODD/latest/specification/index.html) |
 | `asam-openlabel/` | ASAM OpenLABEL | v1.0.0 (2021-11-12) | ASAM e.V. | Unrestricted | [Spec](https://www.asam.net/standards/detail/openlabel/) |
+| `asam-openxontology/` | ASAM OpenXOntology | 1.0.0 Concept (2022-01-24) | ASAM e.V. | Unrestricted | [Overview](https://www.asam.net/standards/asam-openxontology/) |
 | `asam-opendrive/` | ASAM OpenDRIVE® | v1.9.0 (2026-05-08) | ASAM e.V. | Unrestricted | [Spec](https://publications.pages.asam.net/standards/ASAM_OpenDRIVE/ASAM_OpenDRIVE_Specification/latest/specification/index.html) |
 | `asam-openscenario-dsl/` | ASAM OpenSCENARIO® DSL | v2.2.0 (2026-03-19) | ASAM e.V. | Unrestricted | [Spec](https://publications.pages.asam.net/standards/ASAM_OpenSCENARIO/ASAM_OpenSCENARIO_DSL/latest/index.html) |
 | `asam-osi/` | ASAM OSI | v3.7+ | ASAM e.V. | MPL-2.0 | [GitHub](https://github.com/OpenSimulationInterface/open-simulation-interface) |
@@ -45,6 +47,7 @@ docs/specs/references/
 
 - **ASAM OpenODD®**: 2026-05-19
 - **ASAM OpenLABEL**: 2026-12-04
+- **ASAM OpenXOntology**: 2026-12-22
 - **ASAM OpenDRIVE®**: 2026-05-19
 - **ASAM OpenSCENARIO® DSL**: 2026-05-19
 - **ASAM OSI**: 2026-05-19
@@ -87,8 +90,9 @@ slots:
 
 To refresh a spec after a new version release:
 
-1. Re-download the relevant chapters from the source URL. OpenLABEL comes from ASAM's release
-   files instead. See [asam-openlabel/DELIVERABLES.md](asam-openlabel/DELIVERABLES.md)
+1. Re-download the relevant chapters from the source URL. OpenLABEL and OpenXOntology come from
+   ASAM's release files instead. See [asam-openlabel/DELIVERABLES.md](asam-openlabel/DELIVERABLES.md)
+   and [asam-openxontology/DELIVERABLES.md](asam-openxontology/DELIVERABLES.md)
 2. Update the version and download date in this README
 3. Update any LinkML schema references that cite changed section numbers
 
@@ -98,6 +102,7 @@ To refresh a spec after a new version release:
 |---------------|---------------------|--------------|
 | OpenODD | openlabel-v2 | Shared ISO 34503 taxonomy; OpenODD adds logic rules |
 | OpenLABEL | openlabel, openlabel-v2 | Direct source standard |
+| OpenXOntology | — | Concept-status ontology of the concepts that OpenDRIVE, OpenSCENARIO, OpenODD, OSI and OpenLABEL share. No ENVITED-X domain imports it |
 | OpenDRIVE | hdmap | HD map format definition |
 | OpenSCENARIO DSL | scenario | Scenario description language |
 | OSI | ositrace | Sensor data interface format |
@@ -111,6 +116,7 @@ Always refer to the original sources for the most up-to-date and legally binding
 
 - **ASAM OpenODD®**: https://www.asam.net/standards/detail/openodd/
 - **ASAM OpenLABEL**: https://www.asam.net/standards/detail/openlabel/
+- **ASAM OpenXOntology**: https://www.asam.net/standards/asam-openxontology/
 - **ASAM OpenDRIVE®**: https://www.asam.net/standards/detail/opendrive/
 - **ASAM OpenSCENARIO® DSL**: https://www.asam.net/standards/detail/openscenario-dsl/
 - **ASAM OSI**: https://www.asam.net/standards/detail/osi/

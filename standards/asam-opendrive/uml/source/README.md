@@ -47,7 +47,7 @@ git lfs pull
 ```
 
 The same applies to tarball downloads — `git archive` and GitHub's *Download ZIP* contain
-pointers. CI must check out with `lfs: true`.
+pointers. CI must fetch the real bytes with `git lfs pull`.
 
 ## Reading it without Enterprise Architect
 

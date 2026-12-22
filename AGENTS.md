@@ -141,6 +141,9 @@ identifiers at all, so it cannot be grepped by type name. Prefer the model, or t
 | Junctions | `asam-opendrive/12-*` chapters | Junction connections, types |
 | Signals | `asam-opendrive/14-*` chapters | Traffic signs, signals, markings |
 | Objects | `asam-opendrive/13-*` chapters | Roadside objects, tunnels, bridges |
+| Concepts shared across OpenX | `asam-openxontology/08-the-core-ontology.md`, `09-the-domain-ontology.md` | Core and domain classes of OpenXOntology (1.0.0 Concept) |
+| OpenXOntology class reference | `asam-openxontology/12-appendix-a-asam-openxontology-model-reference.md` | Definition and restrictions of each core and domain class and property |
+| OpenXOntology ontology | `asam-openxontology/ontology/OpenXOntology.ttl` | OWL ontology (Turtle), byte-exact, status Concept |
 
 ### ODD / Scenario Concepts
 
@@ -237,7 +240,8 @@ scripts/
 ├── check_toolchain_lock.py         # static: lock <-> provenance consistency (runs in CI)
 ├── check_canonical.py              # committed artifacts are in RDFC-1.0 canonical form
 ├── download_asam_specs.py          # refreshes the markdown reference library
-└── import_openlabel_release.py     # imports the OpenLABEL release zip, see its DELIVERABLES.md
+├── import_openlabel_release.py     # imports the OpenLABEL release zip, see its DELIVERABLES.md
+└── import_openxontology_release.py # imports the OpenXOntology release zip, see its DELIVERABLES.md
 
 standards/
 ├── asam-opendrive/          # 95 chapters — road network format (v1.9.0)
@@ -255,6 +259,7 @@ standards/
 ├── asam-openodd/            # 62 chapters — operational design domain (v1.0.0)
 ├── asam-openmaterial-3d/    # 27 chapters — material/geometry (BS 1.0.0)
 ├── asam-openlabel/          # 13 chapters — labeling & tagging (v1.0.0), full release, checked against SHA256SUMS
+├── asam-openxontology/      # 16 chapters — shared OpenX concepts (1.0.0 Concept), full release, checked against pinned SHA-256
 ├── asam-osi/                # 1 file — open simulation interface
 ├── asam-opencrg/            # 1 file — road surface profiles
 ├── asam-traffic-participants/ # 1 file — road user types
@@ -289,7 +294,8 @@ to measure the gap against ASAM's normative schemas
 ([`measure-gap.yml`](.github/workflows/measure-gap.yml)). The other workflows verify canonical
 form, lock/provenance consistency, the recorded serialization versions, the self-tests of the
 lock and content-model oracles, the checksums of the committed models, ASAM's schemas and
-the EA projects, and the OpenLABEL files against `SHA256SUMS` and the importer's output.
+the EA projects, and the OpenLABEL and OpenXOntology files against `SHA256SUMS` and their
+importers' output.
 
 ## Ontology ↔ Standard Mapping
 

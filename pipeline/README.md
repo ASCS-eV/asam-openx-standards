@@ -648,5 +648,5 @@ bugs.
   records the builds and their hashes.
 - **The remaining ASAM standards.** OpenDRIVE and OpenSCENARIO XML both run end to end.
   `standards/` holds directories for OpenCRG, OpenLABEL, OpenMATERIAL 3D, OpenODD,
-  OpenSCENARIO DSL, OSI, traffic participants and ISO 345xx; none of those has a committed UML
-  model yet, which is the prerequisite for a configuration.
+  OpenSCENARIO DSL, OpenXOntology, OSI, traffic participants and ISO 345xx; none of those has a
+  committed UML model yet, which is the prerequisite for a configuration.
