@@ -14,7 +14,9 @@ on:
       - "standards/*/uml/**"
       - "standards/*/schema/**"
       - "standards/asam-openlabel/**"
+      - "standards/asam-openxontology/**"
       - "scripts/import_openlabel_release.py"
+      - "scripts/import_openxontology_release.py"
       - ".gitattributes"
       - ".github/workflows/verify-models.yml"
 
@@ -23,10 +25,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          # The specification HTML is stored in Git LFS. Without the real file the importer
-          # stops with "is a Git LFS pointer".
-          lfs: true
+
+      # The specification HTML is stored in Git LFS. Without the real file the importer stops
+      # with "is a Git LFS pointer". The job fetches only this file, not the LFS files of the
+      # other standards.
+      - name: Fetch the specification HTML from Git LFS
+        run: git lfs pull --include="standards/asam-openlabel/specification/*.html"
 
       - uses: actions/setup-python@v5
         with:
@@ -37,6 +41,26 @@ jobs:
 
       - name: Release files match SHA256SUMS, and the chapters and figures match the HTML
         run: python scripts/import_openlabel_release.py --check
+
+  openxontology-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The four documentation files are stored in Git LFS. Without them the importer stops
+      # with "is a Git LFS pointer".
+      - name: Fetch the release documentation from Git LFS
+        run: git lfs pull --include="standards/asam-openxontology/documentation/**"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the importer's dependency
+        run: pip install beautifulsoup4==4.15.0
+
+      - name: Release files have the pinned SHA-256, and the chapters and figures match the user guide HTML
+        run: python scripts/import_openxontology_release.py --check
 
   scxml-matches-zip:
     runs-on: ubuntu-latest
@@ -99,11 +123,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          # *.qeax is stored in Git LFS. Without this the checkout yields ~130-byte pointer
-          # files, the step below hashes the pointers, and the job passes without ever having
-          # looked at an ASAM deliverable.
-          lfs: true
+
+      # *.qeax is stored in Git LFS. Without this the checkout yields ~130-byte pointer files,
+      # the step below hashes the pointers, and the job passes without ever having looked at
+      # an ASAM deliverable. The job fetches only the EA projects, not the LFS files of the
+      # other standards.
+      - name: Fetch the EA projects from Git LFS
+        run: git lfs pull --include="*.qeax"
 
       - name: Published schema SHA-256 checksums still match
         run: |
@@ -146,10 +172,10 @@ jobs:
           for readme in standards/*/uml/source/README.md; do
             dir=$(dirname "$readme")
             for artifact in "$dir"/*.qeax; do
-              # A pointer file means the LFS checkout above did not take effect. Hashing it
+              # A pointer file means the LFS pull above did not take effect. Hashing it
               # would "pass" against nothing, so fail loudly instead.
               if head -c 40 "$artifact" | grep -q 'git-lfs.github.com'; then
-                echo "::error file=$artifact::is a Git LFS pointer, not the model. The checkout needs lfs: true."
+                echo "::error file=$artifact::is a Git LFS pointer, not the model. The job needs git lfs pull."
                 exit 1
               fi
               actual=$(sha256sum "$artifact" | cut -c1-16)
